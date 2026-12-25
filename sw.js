@@ -1,4 +1,4 @@
-// v2 Online-only Service Worker — zero CacheStorage of app data or assets
+// v3 Online-only Service Worker — zero CacheStorage of app data or assets
 self.addEventListener('install', () => {
   self.skipWaiting();
 });

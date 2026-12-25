@@ -135,10 +135,10 @@
     }
 
     /* Inline Note-Making Highlight Pills (UP_Special.html DNA) */
-    .yr-pill { background: var(--pill-yr-bg); color: var(--pill-yr-tx); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.93em; }
-    .kw-pill { background: var(--pill-kw-bg); color: var(--pill-kw-tx); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.93em; }
-    .mp-pill { background: var(--pill-mp-bg); color: var(--pill-mp-tx); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.93em; }
-    mark.perm-hl { background: var(--hl-yellow); color: var(--hl-text); padding: 0 3px; border-radius: 3px; cursor: pointer; font-weight: 600; }
+    .yr-pill { background: var(--pill-yr-bg); color: var(--pill-yr-tx); border: 1px solid rgba(37, 99, 235, 0.35); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.92em; white-space: nowrap; }
+    .kw-pill { background: var(--pill-kw-bg); color: var(--pill-kw-tx); border: 1px solid rgba(124, 58, 237, 0.35); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.92em; }
+    .mp-pill { background: var(--pill-mp-bg); color: var(--pill-mp-tx); border: 1px solid rgba(5, 150, 105, 0.35); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.92em; }
+    mark.perm-hl { background: var(--hl-yellow); color: var(--hl-text); border: 1px solid #CA8A04; padding: 0 3px; border-radius: 3px; cursor: pointer; font-weight: 600; }
 
     /* Blur Recall */
     .blur-on .recall-blur { filter: blur(5.5px); transition: filter 0.16s ease; cursor: pointer; user-select: none; }
@@ -2063,15 +2063,16 @@
     }
 
     // Auto-pill formatter matching UP_Special.html notemaking text presentation
-    const MP_ENTITIES = /\b(Madhya Pradesh|Balaghat|Umaria|Shajapur|Ujjain|Indore|Bhopal|Jabalpur|Gwalior|Rewa|Satna|Maihar|Mauganj|Pandhurna|Chhindwara|Dindori|Mandla|Sheopur|Shivpuri|Datia|Alirajpur|Jhabua|Barwani|Khargone|Khandwa|Burhanpur|Dhar|Raisen|Sehore|Vidisha|Sagar|Chhatarpur|Panna|Damoh|Niwari|Shahdol|Anuppur|Singrauli|Sidhi|Narmadapuram|Betul|Morena|Bhind|Ratapani|Madhav|Veerangana Durgavati|Kanha|Bandhavgarh|Satpura|Kuno|Narmada|Chambal|Betwa|Tapti|Mahi|Tawa|Bhil|Gond|Baiga|Bharia|Sahariya|Korku|Sanchi|Bhimbetka|Khajuraho|Mandu|Orchha)\b/g;
+    const MP_ENTITIES = /\b(Achanakmar\-Amarkantak|Veerangana\ Durgavati|Dinosaur\ Fossils|National\ Chambal|Madhya\ Pradesh|Tawa\ Reservoir|Yashwant\ Sagar|Bhoj\ Wetland|Narmadapuram|Sakhya\ Sagar|Sanjay\-Dubri|Baghelkhand|Bandhavgarh|Bundelkhand|Hoshangabad|Narsinghpur|Omkareshwar|Agar\ Malwa|Amarkantak|Ashoknagar|Chhatarpur|Chhindwara|East\ Nimar|Ralamandal|Siddhababa|West\ Nimar|Alirajpur|Bawangaja|Bhedaghat|Bhimbetka|Burhanpur|Dhuandhar|Ghatigaon|Khajuraho|Maheshwar|Pachmarhi|Pandhurna|Patalpani|Sadbhawna|Sardarpur|Singrauli|Tikamgarh|Udayagiri|Van\ Vihar|Wainganga|Asirgarh|Balaghat|Chanderi|Dhupgarh|Jabalpur|Janapawa|Khargone|Mandsaur|Ratapani|Sahariya|Shajapur|Shivpuri|Sonagiri|Agariya|Anuppur|Barwani|Bharhut|Bhojpur|Chachai|Chambal|Dindori|Ghughua|Gwalior|Khandwa|Kshipra|Mauganj|Narmada|Neemuch|Rajgarh|Sailana|Satpura|Shahdol|Sheopur|Vidisha|Bahuti|Bharia|Bhopal|Indore|Jhabua|Karera|Madhav|Mahana|Maihar|Mandla|Morena|Niwari|Orchha|Panika|Raisen|Ratlam|Sanchi|Sanjay|Sehore|Sellar|Shipra|Sirpur|Ujjain|Umaria|Baiga|Betul|Betwa|Bhind|Bihad|Damoh|Datia|Dewas|Halba|Harda|Kanha|Katni|Kevti|Korku|Malwa|Mandu|Nimar|Panna|Pench|Raneh|Sagar|Satna|Seoni|Sidhi|Sigar|Sindh|Tapti|Bhil|Bori|Dhar|Gond|Guna|Kuno|Mahi|Mhow|Rewa|Tawa|Tons|Ken|Kol|Son)\b/g;
     const KW_PAT = /\b(Article\s+\d+[A-Z]?(?:\(\d+\))?|Section\s+\d+[A-Z]?|\d+(?:st|nd|rd|th)\s+Amendment|PESA|ISFR\s+\d{4}|Census\s+2011|PVTGs?|GI[\s-]tagged|ODOP|UNESCO|Ramsar|Maharatna|NITI Aayog|NHRC|SHRC|NCST|NCSC|CAG|NGT)\b/g;
-    const YR_PAT = /(₹[\d,\.]+\s*(?:lakh\s+crore|crore|Cr)?|\b(?:1[4-9]\d{2}|20[0-2]\d)(?:–\d{2,4})?\b|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|km²|km|MW|Mt|m)\b)/g;
+    const YR_PAT = /(₹[\d,\.]+\s*(?:lakh\s+crore|crore|Cr)?|[+−-]?\s*\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|km²|km|MW|GW|Mt|ha|m)(?![A-Za-z0-9²])|\b(?:1[4-9]\d{2}|20[0-2]\d)(?:–\d{2,4})?\b)/g;
 
     function formatNotesText(text) {
       let s = esc(text);
-      s = s.replace(KW_PAT, '<span class="kw-pill">$1</span>');
-      s = s.replace(YR_PAT, '<span class="yr-pill">$1</span>');
-      s = s.replace(MP_ENTITIES, '<span class="mp-pill">$1</span>');
+      const wrapSafe = (html, rx, tpl) => html.split(/(<[^>]+>)/g).map((part, i) => (i % 2 === 1 ? part : part.replace(rx, tpl))).join('');
+      s = wrapSafe(s, KW_PAT, '<span class="kw-pill">$1</span>');
+      s = wrapSafe(s, YR_PAT, (m) => `<span class="yr-pill">${m.trim()}</span>`);
+      s = wrapSafe(s, MP_ENTITIES, '<span class="mp-pill">$1</span>');
       return s;
     }
 
@@ -4257,7 +4258,7 @@
                   return `<button class="${cls}" ${isAns ? 'disabled' : ''} data-js-drill="${key}" data-oi="${oi}"><strong>${letters[oi]}.</strong> ${esc(opt)}</button>`;
                 }).join('')}
               </div>
-              ${isAns ? `<div class="js-drill-exp"><strong>${picked === q.ans ? '✓ Spot on!' : '✗ Revise:'}</strong> ${esc(q.exp)}</div>` : ''}
+              ${isAns ? `<div class="js-drill-exp"><strong>${picked === q.ans ? '✓ Spot on!' : '✗ Revise:'}</strong> ${formatNotesText(q.exp)}</div>` : ''}
             </div>`;
           }).join('')}
         </div>
@@ -5253,7 +5254,7 @@
           ${isRev ? `
             <div class="tb-exp">
               <strong>Key: ${letters[item.a]} — ${esc(item.o[item.a])}</strong><br/>
-              ${esc(item.exp)}
+              ${formatNotesText(item.exp)}
               ${renderPyqVisualStrip(item.q + ' ' + item.o[item.a] + ' ' + item.exp, 2)}
             </div>
           ` : ''}
