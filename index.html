@@ -607,7 +607,7 @@
     .map-zoom-fabs button:hover { background: var(--comic-yellow); color: #181E34; }
     .map-legend-bar {
       padding: 8px 12px; border-top: 2px solid var(--ink); background: var(--bg-elev);
-      font-size: 11.2px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 9px; align-items: center;
+      font-size: 11.2px; font-weight: 400; display: flex; flex-wrap: wrap; gap: 9px; align-items: center;
     }
     .map-tooltip {
       position: fixed; pointer-events: none; z-index: 95;
@@ -620,7 +620,7 @@
     html.dark .map-tooltip { background: rgba(250, 204, 21, 0.96); color: #0F172A; border-color: #0F172A; }
     .dist-label {
       font-family: system-ui, -apple-system, 'Segoe UI', Inter, sans-serif;
-      font-size: 7.3px; font-weight: 600; letter-spacing: 0.02em; fill: #1E293B;
+      font-size: 7.3px; font-weight: 400; letter-spacing: 0.02em; fill: #1E293B;
       text-anchor: middle; dominant-baseline: middle; pointer-events: none;
       paint-order: stroke fill; stroke: rgba(255, 255, 255, 0.92); stroke-width: 1.6px;
       stroke-linejoin: round; stroke-linecap: round; text-rendering: geometricPrecision;
@@ -628,11 +628,12 @@
     html.dark .dist-label { fill: #F8FAFC; stroke: rgba(13, 17, 29, 0.88); }
     .js-dist-lbl {
       font-family: system-ui, -apple-system, 'Segoe UI', Inter, sans-serif;
-      font-weight: 600 !important; letter-spacing: 0.02em;
+      font-weight: 400 !important; letter-spacing: 0.02em;
       paint-order: stroke fill; stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.4px;
       stroke-linejoin: round; stroke-linecap: round; text-rendering: geometricPrecision;
     }
     html.dark .js-dist-lbl { stroke: rgba(13, 17, 29, 0.88); }
+    html.dark #jsMapDay1 .js-dist-lbl { stroke: rgba(255, 255, 255, 0.88); fill: #181E34; }
     .site-marker { cursor: pointer; }
     .site-marker:hover { opacity: 0.9; filter: drop-shadow(0 0 3px rgba(0,0,0,0.4)); }
     .dos-meta-pills { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 8px; }
@@ -724,7 +725,7 @@
       gap: 7px;
     }
     .js-layer-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-    .js-layer-lbl { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-right: 3px; }
+    .js-layer-lbl { font-size: 10px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-right: 3px; }
     .js-chip {
       padding: 4px 9px;
       font-size: 11.5px;
@@ -797,7 +798,7 @@
     .js-map-info { padding: 12px; background: var(--bg-card); display: flex; flex-direction: column; gap: 7px; max-height: 520px; overflow-y: auto; }
     .js-map-info img.jmi-hero { width: 100%; height: 155px; object-fit: cover; border: 2px solid var(--ink); border-radius: 9px; cursor: zoom-in; background: var(--bg-elev); }
     .js-legend-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-    .js-leg-item { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg-elev); color: var(--text-primary); }
+    .js-leg-item { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 400; padding: 2px 6px; border: 1px solid var(--ink); border-radius: 6px; background: var(--bg-elev); color: var(--text-primary); }
     .js-leg-dot { width: 9px; height: 9px; border-radius: 3px; border: 1px solid #181E34; display: inline-block; }
 
     /* Subtopic Prelims Accordions */
@@ -2542,7 +2543,7 @@
       background: var(--accent);
       color: #fff;
       font-size: 11.8px;
-      font-weight: 800;
+      font-weight: 400;
       line-height: 1.25;
       box-shadow: 1.5px 1.5px 0 var(--ink);
       cursor: pointer;
@@ -7698,7 +7699,7 @@
         g.selectAll('text.js-dist-lbl').data(mpGeoFeatures.features).join('text')
           .attr('class', 'js-dist-lbl')
           .attr('x', f => path.centroid(f)[0]).attr('y', f => path.centroid(f)[1] + 2)
-          .attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 800)
+          .attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 400)
           .attr('fill', '#181E34').attr('pointer-events', 'none')
           .attr('stroke', 'rgba(255,255,255,0.8)').attr('stroke-width', 2).attr('paint-order', 'stroke')
           .text(f => normDist(f.properties.district));
@@ -7717,7 +7718,7 @@
         if (L.pinLbl) {
           const mid = rv.pts[Math.floor(rv.pts.length / 2)];
           const pt = proj([mid[1], mid[0]]);
-          g.append('text').attr('x', pt[0]).attr('y', pt[1] - 5).attr('text-anchor', 'middle').attr('font-size', '8.5px').attr('font-weight', 900)
+          g.append('text').attr('x', pt[0]).attr('y', pt[1] - 5).attr('text-anchor', 'middle').attr('font-size', '8.5px').attr('font-weight', 400)
             .attr('fill', rv.color).attr('stroke', '#fff').attr('stroke-width', 2.4).attr('paint-order', 'stroke').attr('pointer-events', 'none').text(rv.name);
         }
       });
@@ -7742,7 +7743,7 @@
           else if (shape === 'dia') pg.append('polygon').attr('points', '0,-6.5 6,0 0,6.5 -6,0').attr('fill', fill).attr('stroke', '#fff').attr('stroke-width', 1.5);
           else pg.append('rect').attr('x', -5.5).attr('y', -5.5).attr('width', 11).attr('height', 11).attr('rx', 2).attr('fill', fill).attr('stroke', '#fff').attr('stroke-width', 1.5);
           if (jsState.selectedD1 && jsState.selectedD1.title === it.name) pg.append('circle').attr('class','js-pin-pulse').attr('r', 8).attr('stroke', fill);
-          if (L.pinLbl) pg.append('text').attr('x', it.ldx || 0).attr('y', it.ldy !== undefined ? it.ldy : -9).attr('text-anchor', 'middle').attr('font-size', '7.6px').attr('font-weight', 900).attr('fill', '#181E34').attr('stroke', 'rgba(255,255,255,0.92)').attr('stroke-width', 2.5).attr('paint-order', 'stroke').text(it.name.replace(' Falls','').replace(' (Keoti)','').replace(' (Jamuna)','').replace(' (Rahatgarh)','').replace(' Dam','').replace(' Reservoir','').replace(' (Bhimagarh)',''));
+          if (L.pinLbl) pg.append('text').attr('x', it.ldx || 0).attr('y', it.ldy !== undefined ? it.ldy : -9).attr('text-anchor', 'middle').attr('font-size', '7.6px').attr('font-weight', 400).attr('fill', '#181E34').attr('stroke', 'rgba(255,255,255,0.92)').attr('stroke-width', 2.5).attr('paint-order', 'stroke').text(it.name.replace(' Falls','').replace(' (Keoti)','').replace(' (Jamuna)','').replace(' (Rahatgarh)','').replace(' Dam','').replace(' Reservoir','').replace(' (Bhimagarh)',''));
           pg.append('title').text(`${it.name} (${it.dist}) — ${it.note}`);
         });
       };
@@ -7769,7 +7770,7 @@
       if (L.distLbl) {
         g.selectAll('text.js-dist-lbl').data(mpGeoFeatures.features).join('text')
           .attr('class', 'js-dist-lbl').attr('x', f => path.centroid(f)[0]).attr('y', f => path.centroid(f)[1] + 2)
-          .attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 700).attr('fill', 'var(--text-muted)').attr('pointer-events', 'none')
+          .attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 400).attr('fill', 'var(--text-muted)').attr('pointer-events', 'none')
           .text(f => normDist(f.properties.district));
       }
 
@@ -7791,7 +7792,7 @@
           });
         if (jsState.selectedD2 && jsState.selectedD2.name === s.name) pg.append('circle').attr('class','js-pin-pulse').attr('r', 8).attr('stroke', colorFor(s));
         pg.append('circle').attr('r', 6.8).attr('fill', colorFor(s)).attr('stroke', '#fff').attr('stroke-width', 1.8);
-        if (L.pinLbl) pg.append('text').attr('y', -9).attr('text-anchor', 'middle').attr('font-size', '7.6px').attr('font-weight', 900).attr('fill', 'var(--text-primary)').attr('stroke', 'var(--bg-card)').attr('stroke-width', 2.4).attr('paint-order', 'stroke').text(s.name.replace(' TR & NP','').replace(' (Ramsar)','').replace(' National Park',' NP').replace(' Wildlife Sanctuary',' WLS'));
+        if (L.pinLbl) pg.append('text').attr('y', -9).attr('text-anchor', 'middle').attr('font-size', '7.6px').attr('font-weight', 400).attr('fill', 'var(--text-primary)').attr('stroke', 'var(--bg-card)').attr('stroke-width', 2.4).attr('paint-order', 'stroke').text(s.name.replace(' TR & NP','').replace(' (Ramsar)','').replace(' National Park',' NP').replace(' Wildlife Sanctuary',' WLS'));
         pg.append('title').text(`${s.name} (${s.dist}) — ${s.year}`);
       });
       attachJsZoom('jsMapDay2', g, proj);
@@ -7815,7 +7816,7 @@
         if (jsState.d3DistLbl) {
           g.selectAll('text.js-dist-lbl').data(mpGeoFeatures.features).join('text')
             .attr('class', 'js-dist-lbl').attr('x', f => path.centroid(f)[0]).attr('y', f => path.centroid(f)[1] + 2)
-            .attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 700).attr('fill', 'var(--text-muted)').attr('pointer-events', 'none')
+            .attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 400).attr('fill', 'var(--text-muted)').attr('pointer-events', 'none')
             .text(f => normDist(f.properties.district));
         }
         d3Data.symbols.forEach(sym => {
@@ -7826,7 +7827,7 @@
               document.getElementById('jsDay3Info').innerHTML = renderD3InfoHtml(null);
             });
           pg.append('circle').attr('r', 7.2).attr('fill', '#7C3AED').attr('stroke', '#fff').attr('stroke-width', 1.8);
-          pg.append('text').attr('y', -10).attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 900).attr('fill', 'var(--text-primary)').attr('stroke', 'var(--bg-card)').attr('stroke-width', 2.4).attr('paint-order', 'stroke').text(sym.name.split(' (')[0]);
+          pg.append('text').attr('y', -10).attr('text-anchor', 'middle').attr('font-size', '8px').attr('font-weight', 400).attr('fill', 'var(--text-primary)').attr('stroke', 'var(--bg-card)').attr('stroke-width', 2.4).attr('paint-order', 'stroke').text(sym.name.split(' (')[0]);
           pg.append('title').text(`${sym.cat}: ${sym.name} (${sym.dist})`);
         });
       } else {
@@ -7855,11 +7856,11 @@
           const c = path.centroid(f);
           if (isNaN(c[0])) return;
           if (info) {
-            g.append('text').attr('x', c[0]).attr('y', c[1] + 2).attr('text-anchor', 'middle').attr('font-size', '9.5px').attr('font-weight', 900)
+            g.append('text').attr('x', c[0]).attr('y', c[1] + 2).attr('text-anchor', 'middle').attr('font-size', '9.5px').attr('font-weight', 400)
               .attr('fill', '#fff').attr('stroke', '#181E34').attr('stroke-width', 2.5).attr('paint-order', 'stroke').attr('pointer-events', 'none')
               .text(`${nm} ${info.val}`);
           } else if (jsState.d3DistLbl) {
-            g.append('text').attr('class', 'js-dist-lbl').attr('x', c[0]).attr('y', c[1] + 2).attr('text-anchor', 'middle').attr('font-size', '7.5px').attr('font-weight', 700)
+            g.append('text').attr('class', 'js-dist-lbl').attr('x', c[0]).attr('y', c[1] + 2).attr('text-anchor', 'middle').attr('font-size', '7.5px').attr('font-weight', 400)
               .attr('fill', 'var(--text-muted)').attr('pointer-events', 'none').text(nm);
           }
         });
