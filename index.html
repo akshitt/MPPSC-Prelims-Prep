@@ -135,10 +135,10 @@
     }
 
     /* Inline Note-Making Highlight Pills (UP_Special.html DNA) */
-    .yr-pill { background: var(--pill-yr-bg); color: var(--pill-yr-tx); border: 1px solid rgba(37, 99, 235, 0.35); padding: 0 3.5px; border-radius: 3.5px; font-weight: 700; font-size: 0.9em; line-height: 1.22; white-space: nowrap; box-decoration-break: clone; }
-    .kw-pill { background: var(--pill-kw-bg); color: var(--pill-kw-tx); border: 1px solid rgba(124, 58, 237, 0.35); padding: 0 3.5px; border-radius: 3.5px; font-weight: 700; font-size: 0.9em; line-height: 1.22; box-decoration-break: clone; }
-    .mp-pill { background: var(--pill-mp-bg); color: var(--pill-mp-tx); border: 1px solid rgba(5, 150, 105, 0.35); padding: 0 3.5px; border-radius: 3.5px; font-weight: 700; font-size: 0.9em; line-height: 1.22; box-decoration-break: clone; }
-    mark.perm-hl { background: var(--hl-yellow); color: var(--hl-text); border: 1px solid #CA8A04; padding: 0 3px; border-radius: 3px; cursor: pointer; font-weight: 600; }
+    .yr-pill { display: inline-block; background: var(--pill-yr-bg); color: var(--pill-yr-tx); border: 1px solid rgba(37, 99, 235, 0.35); padding: 0 2.5px; border-radius: 3px; font-weight: 700; font-size: 0.86em; line-height: 1.12; vertical-align: baseline; white-space: nowrap; }
+    .kw-pill { display: inline-block; background: var(--pill-kw-bg); color: var(--pill-kw-tx); border: 1px solid rgba(124, 58, 237, 0.35); padding: 0 2.5px; border-radius: 3px; font-weight: 700; font-size: 0.86em; line-height: 1.12; vertical-align: baseline; max-width: 100%; }
+    .mp-pill { display: inline-block; background: var(--pill-mp-bg); color: var(--pill-mp-tx); border: 1px solid rgba(5, 150, 105, 0.35); padding: 0 2.5px; border-radius: 3px; font-weight: 700; font-size: 0.86em; line-height: 1.12; vertical-align: baseline; max-width: 100%; }
+    mark.perm-hl { background: var(--hl-yellow); color: var(--hl-text); border: 1px solid #CA8A04; padding: 0 2px; border-radius: 2.5px; line-height: 1.12; cursor: pointer; font-weight: 600; }
 
     /* Blur Recall */
     .blur-on .recall-blur { filter: blur(5.5px); transition: filter 0.16s ease; cursor: pointer; user-select: none; }
@@ -1282,15 +1282,16 @@
 
     /* ==================== V3 VISUAL UPGRADES & SEMANTIC HIGHLIGHT FILLS ==================== */
     .hl-must, .hl-pair, .hl-trap, .hl-yr {
-      display: inline;
-      padding: 0 3.5px;
+      display: inline-block;
+      padding: 0 2.5px;
       margin: 0;
-      border-radius: 3.5px;
+      border-radius: 3px;
       font-weight: 800;
-      font-size: 0.91em;
-      line-height: 1.22;
+      font-size: 0.86em;
+      line-height: 1.12;
+      vertical-align: baseline;
       border: 1px solid;
-      box-decoration-break: clone;
+      max-width: 100%;
     }
     .hl-must { background: #FEF08A; color: #713F12; border-color: #CA8A04; }
     .hl-pair { background: #D1FAE5; color: #064E3B; border-color: #059669; }
@@ -1422,9 +1423,9 @@
 
     /* === High-Retention Visual Upgrade (Calm 4-Color Semantic System) === */
     .hl-trap-auto {
-      display: inline; padding: 0 3.5px; margin: 0; border-radius: 3.5px; font-weight: 800; font-size: 0.91em;
-      background: #FFE4E6; color: #881337; border: 1px solid #E11D48; line-height: 1.22;
-      box-decoration-break: clone;
+      display: inline-block; padding: 0 2.5px; margin: 0; border-radius: 3px; font-weight: 800; font-size: 0.86em;
+      background: #FFE4E6; color: #881337; border: 1px solid #E11D48; line-height: 1.12;
+      vertical-align: baseline; max-width: 100%;
     }
     html.dark .hl-trap-auto { background: #4C0519; color: #FECDD3; border-color: #FB7185; }
 
