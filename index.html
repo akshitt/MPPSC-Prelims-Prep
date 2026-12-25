@@ -135,9 +135,9 @@
     }
 
     /* Inline Note-Making Highlight Pills (UP_Special.html DNA) */
-    .yr-pill { background: var(--pill-yr-bg); color: var(--pill-yr-tx); border: 1px solid rgba(37, 99, 235, 0.35); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.92em; white-space: nowrap; }
-    .kw-pill { background: var(--pill-kw-bg); color: var(--pill-kw-tx); border: 1px solid rgba(124, 58, 237, 0.35); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.92em; }
-    .mp-pill { background: var(--pill-mp-bg); color: var(--pill-mp-tx); border: 1px solid rgba(5, 150, 105, 0.35); padding: 1px 6px; border-radius: 5px; font-weight: 700; font-size: 0.92em; }
+    .yr-pill { background: var(--pill-yr-bg); color: var(--pill-yr-tx); border: 1px solid rgba(37, 99, 235, 0.35); padding: 0 3.5px; border-radius: 3.5px; font-weight: 700; font-size: 0.9em; line-height: 1.22; white-space: nowrap; box-decoration-break: clone; }
+    .kw-pill { background: var(--pill-kw-bg); color: var(--pill-kw-tx); border: 1px solid rgba(124, 58, 237, 0.35); padding: 0 3.5px; border-radius: 3.5px; font-weight: 700; font-size: 0.9em; line-height: 1.22; box-decoration-break: clone; }
+    .mp-pill { background: var(--pill-mp-bg); color: var(--pill-mp-tx); border: 1px solid rgba(5, 150, 105, 0.35); padding: 0 3.5px; border-radius: 3.5px; font-weight: 700; font-size: 0.9em; line-height: 1.22; box-decoration-break: clone; }
     mark.perm-hl { background: var(--hl-yellow); color: var(--hl-text); border: 1px solid #CA8A04; padding: 0 3px; border-radius: 3px; cursor: pointer; font-weight: 600; }
 
     /* Blur Recall */
@@ -1282,14 +1282,15 @@
 
     /* ==================== V3 VISUAL UPGRADES & SEMANTIC HIGHLIGHT FILLS ==================== */
     .hl-must, .hl-pair, .hl-trap, .hl-yr {
-      display: inline-block;
-      padding: 1px 6px;
-      margin: 1px 1px;
-      border-radius: 5px;
+      display: inline;
+      padding: 0 3.5px;
+      margin: 0;
+      border-radius: 3.5px;
       font-weight: 800;
-      font-size: 11.5px;
-      line-height: 1.35;
+      font-size: 0.91em;
+      line-height: 1.22;
       border: 1px solid;
+      box-decoration-break: clone;
     }
     .hl-must { background: #FEF08A; color: #713F12; border-color: #CA8A04; }
     .hl-pair { background: #D1FAE5; color: #064E3B; border-color: #059669; }
@@ -1421,8 +1422,9 @@
 
     /* === High-Retention Visual Upgrade (Calm 4-Color Semantic System) === */
     .hl-trap-auto {
-      display: inline-block; padding: 0 5px; border-radius: 5px; font-weight: 800; font-size: 0.91em;
-      background: #FFE4E6; color: #881337; border: 1px solid #E11D48; line-height: 1.3;
+      display: inline; padding: 0 3.5px; margin: 0; border-radius: 3.5px; font-weight: 800; font-size: 0.91em;
+      background: #FFE4E6; color: #881337; border: 1px solid #E11D48; line-height: 1.22;
+      box-decoration-break: clone;
     }
     html.dark .hl-trap-auto { background: #4C0519; color: #FECDD3; border-color: #FB7185; }
 
@@ -2290,7 +2292,7 @@
 
     // Auto-pill formatter matching UP_Special.html notemaking text presentation
     const MP_ENTITIES = /\b(Achanakmar\-Amarkantak|Veerangana\ Durgavati|Dinosaur\ Fossils|National\ Chambal|Madhya\ Pradesh|Tawa\ Reservoir|Yashwant\ Sagar|Bhoj\ Wetland|Narmadapuram|Sakhya\ Sagar|Sanjay\-Dubri|Baghelkhand|Bandhavgarh|Bundelkhand|Hoshangabad|Narsinghpur|Omkareshwar|Agar\ Malwa|Amarkantak|Ashoknagar|Chhatarpur|Chhindwara|East\ Nimar|Ralamandal|Siddhababa|West\ Nimar|Alirajpur|Bawangaja|Bhedaghat|Bhimbetka|Burhanpur|Dhuandhar|Ghatigaon|Khajuraho|Maheshwar|Pachmarhi|Pandhurna|Patalpani|Sadbhawna|Sardarpur|Singrauli|Tikamgarh|Udayagiri|Van\ Vihar|Wainganga|Asirgarh|Balaghat|Chanderi|Dhupgarh|Jabalpur|Janapawa|Khargone|Mandsaur|Ratapani|Sahariya|Shajapur|Shivpuri|Sonagiri|Agariya|Anuppur|Barwani|Bharhut|Bhojpur|Chachai|Chambal|Dindori|Ghughua|Gwalior|Khandwa|Kshipra|Mauganj|Narmada|Neemuch|Rajgarh|Sailana|Satpura|Shahdol|Sheopur|Vidisha|Bahuti|Bharia|Bhopal|Indore|Jhabua|Karera|Madhav|Mahana|Maihar|Mandla|Morena|Niwari|Orchha|Panika|Raisen|Ratlam|Sanchi|Sanjay|Sehore|Sellar|Shipra|Sirpur|Ujjain|Umaria|Baiga|Betul|Betwa|Bhind|Bihad|Damoh|Datia|Dewas|Halba|Harda|Kanha|Katni|Kevti|Korku|Malwa|Mandu|Nimar|Panna|Pench|Raneh|Sagar|Satna|Seoni|Sidhi|Sigar|Sindh|Tapti|Bhil|Bori|Dhar|Gond|Guna|Kuno|Mahi|Mhow|Rewa|Tawa|Tons|Ken|Kol|Son)\b/g;
-    const TRAP_PAT = /\b(Smallest|Largest|Highest|Lowest|Longest|Driest|Wettest|Denotified(?:\s+20\d{2})?!?|ONLY\s+(?:river|edict|site|park|state)|TRAP|Decline|Lost)\b/gi;
+    const TRAP_PAT = /\b(Smallest|Largest|Highest|Lowest|Longest|Driest|Wettest|Denotified(?:\s+20\d{2})?!?|ONLY\s+(?:river|edict|site|park|state)|Exam\s+Trap|Decline|Lost)\b/gi;
     const KW_PAT = /\b(Article\s+\d+[A-Z]?(?:\(\d+\))?|Section\s+\d+[A-Z]?|\d+(?:st|nd|rd|th)\s+Amendment|PESA|ISFR\s+\d{4}|Census\s+2011|PVTGs?|GI[\s-]tagged|ODOP|UNESCO|Ramsar|Maharatna|NITI Aayog|NHRC|SHRC|NCST|NCSC|CAG|NGT)\b/g;
     const STAT_PAT = /(₹[\d,\.]+\s*(?:lakh\s+crore|crore|Cr)?|#\d+\s*(?:India|MP|ST|Largest|Smallest)?|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|km²|km|MW|GW|Mt|ha|m|cm)(?![A-Za-z0-9²]))/g;
     const YR_ONLY_PAT = /(\b(?:1[4-9]\d{2}|20[0-2]\d)(?:[–-]\d{2,4})?\b|[−-]\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|km²|cm)?)/g;
