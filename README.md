@@ -2,10 +2,10 @@
 
 Live online-only PWA for MPPSC SSE Prelims: **https://akshitt.github.io/MPPSC-Prelims-Prep/**
 
-100% static web app (HTML + D3/TopoJSON + 172 visually audited Wikimedia WebP photos). Installable on laptop & mobile via Chrome/Safari with zero device data caching (network-only Service Worker).
+100% static web app (HTML + D3/TopoJSON + 173 visually audited Wikimedia WebP photos). Installable on laptop & mobile via Chrome/Safari with zero device data caching (network-only Service Worker).
 
 ## File Map
-- `index.html` (~1.07 MB) — Main 9-tab app: **Jumpstarter (4-Day)**, **PYQ Bank (900)**, **Theme Bank (450)**, **2027 Drill (25)**, **Trap Arena (24)**, **Trends & Radar**, **Data Bank (12)**, **MP Vault (23)**, **MP Map (55)**. **Warning: large data-embedded file — inspect/patch via Python scripts, do not `read_file` in full.**
+- `index.html` (~1.07 MB) — Main 10-tab app: **Jumpstarter (4-Day)**, **Syllabus (10)**, **PYQ Bank (900)**, **Theme Bank (450)**, **2027 Drill (25)**, **Trap Arena (24)**, **Trends & Radar**, **Data Bank (12)**, **MP Vault (23)**, **MP Map (55)**. **Warning: large data-embedded file — inspect/patch via Python scripts, do not `read_file` in full.**
 - `manifest.webmanifest` — Full mobile + desktop PWA manifest with shortcuts, icons & screenshots.
 - `sw.js` — Network-only Service Worker (purges legacy caches on activate; zero CacheStorage).
 - `.nojekyll` — Disables Jekyll on GitHub Pages.
@@ -17,6 +17,6 @@ Live online-only PWA for MPPSC SSE Prelims: **https://akshitt.github.io/MPPSC-Pr
 ## Data Structures (inside `index.html`)
 - `DATA` — `{ units[10], pyqs[900], predicted[25], traps[24], tables[12], districts[55], mapQuiz[25], mpGkTrend[9], isfrVisual[5], mapExtra, vaultCards[23] }`.
 - `THEME_META` (30 themes) & `THEME_BANK` (450 original PYQ-inspired MCQs, 15/theme).
-- `IMG_CATALOG` (172 entries), `VAULT_IMAGES` (all 23 Vault cards), `DISTRICT_IMAGES` (55/55), `RIVER_IMAGES` (11), `ENTITY_IMG_RULES` (190 rules, revealed-only thumbnails on PYQ/Theme Bank/Drill/Traps).
+- `IMG_CATALOG` (216 entries), `VAULT_IMAGES` (all 23 Vault cards), `DISTRICT_IMAGES` (55/55), `RIVER_IMAGES` (11), `ENTITY_IMG_RULES` (190 rules, revealed-only thumbnails on PYQ/Theme Bank/Drill/Traps).
 - `JUMPSTARTER_DATA` — 4-Day interactive workbench (Days 1–3 zoomable D3 maps + Day 4 pure filterable Polity workbench; zero pen diagrams).
 - `localStorage` key: `mppsc_master_v1`.
