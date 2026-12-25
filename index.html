@@ -1475,8 +1475,7 @@
     <section id="tab-pyq">
       <div class="toolbar">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <button class="comic-btn sm active" id="btnModeZen">Zen Mode</button>
-          <button class="comic-btn sm" id="btnModeList">List Mode (20/pg)</button>
+          <button class="comic-btn sm active" id="btnTogglePyqMode" title="Toggle between Zen Mode and List Mode (20/pg)">Zen Mode</button>
           <button class="comic-btn sm" id="btnToggleFilters">🔍 Filters</button>
           <button class="comic-btn sm" id="btnToggleUnits">📚 Units (1–10)</button>
           <button class="comic-btn sm" id="btnToggleHL">★ HL (<span id="hlCount">0</span>)</button>
@@ -2408,8 +2407,10 @@
       computeFilteredPyqs();
       updateStatsBar();
       document.getElementById('pyqCountLabel').textContent = `Showing ${filteredPyqs.length} of ${DATA.pyqs.length} PYQs`;
-      document.getElementById('btnModeZen').classList.toggle('active', state.pyqMode === 'zen');
-      document.getElementById('btnModeList').classList.toggle('active', state.pyqMode === 'list');
+      const isZen = state.pyqMode === 'zen';
+      const modeBtn = document.getElementById('btnTogglePyqMode');
+      modeBtn.classList.toggle('active', isZen);
+      modeBtn.textContent = isZen ? 'Zen Mode' : 'List Mode (20/pg)';
       document.getElementById('btnToggleHL').classList.toggle('yellow', state.hlOnly);
       document.getElementById('btnToggleReask').classList.toggle('yellow', state.reaskOnly);
       document.getElementById('btnBlurPyq').textContent = `👁 Blur Facts: ${state.blurPyq ? 'ON' : 'OFF'}`;
@@ -3966,8 +3967,7 @@
     document.getElementById('btnResetModal').addEventListener('click', () => document.getElementById('modalReset').classList.remove('hidden'));
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.close).classList.add('hidden')));
 
-    document.getElementById('btnModeZen').addEventListener('click', () => { state.pyqMode = 'zen'; saveState(); renderPyqs(); });
-    document.getElementById('btnModeList').addEventListener('click', () => { state.pyqMode = 'list'; saveState(); renderPyqs(); });
+    document.getElementById('btnTogglePyqMode').addEventListener('click', () => { state.pyqMode = state.pyqMode === 'zen' ? 'list' : 'zen'; saveState(); renderPyqs(); });
     document.getElementById('btnToggleFilters').addEventListener('click', () => document.getElementById('pyqFiltersDrawer').classList.toggle('hidden'));
     document.getElementById('btnToggleUnits').addEventListener('click', () => document.getElementById('pyqUnitsDrawer').classList.toggle('hidden'));
     document.getElementById('btnToggleHL').addEventListener('click', () => { state.hlOnly = !state.hlOnly; state.pyqIndex = 0; state.pyqPage = 0; saveState(); renderPyqs(); });
@@ -5574,8 +5574,7 @@
 
         <div class="comic-panel tb-bar">
           <div class="tb-row">
-            <button type="button" class="comic-btn sm ${(state.tbMode||'zen')==='zen'?'active':''}" data-tb-mode="zen">Zen Mode</button>
-            <button type="button" class="comic-btn sm ${state.tbMode==='list'?'active':''}" data-tb-mode="list">List Mode</button>
+            <button type="button" class="comic-btn sm ${(state.tbMode||'zen')==='zen'?'active':''}" id="btnToggleTbMode" title="Toggle between Zen Mode and List Mode">${(state.tbMode||'zen')==='zen'?'Zen Mode':'List Mode'}</button>
             ${units.map(u => `<button type="button" class="comic-btn sm ${(state.tbUnit||'ALL')===u?'active':''}" data-tb-unit="${u}">${u==='ALL'?'All Units':u}</button>`).join('')}
           </div>
           <div class="tb-row">
@@ -5608,9 +5607,9 @@
         window.__tbGridOpen = false;
         saveState(); renderThemeBank();
       }));
-      box.querySelectorAll('[data-tb-mode]').forEach(b => b.addEventListener('click', () => {
-        state.tbMode = b.dataset.tbMode; saveState(); renderThemeBank();
-      }));
+      document.getElementById('btnToggleTbMode').addEventListener('click', () => {
+        state.tbMode = (state.tbMode || 'zen') === 'zen' ? 'list' : 'zen'; saveState(); renderThemeBank();
+      });
       box.querySelectorAll('[data-tb-unit]').forEach(b => b.addEventListener('click', () => {
         state.tbUnit = b.dataset.tbUnit; state.tbTheme = 0; state.tbIdx = 0; state.tbPage = 0; saveState(); renderThemeBank();
       }));
