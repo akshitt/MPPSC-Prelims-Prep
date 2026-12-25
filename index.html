@@ -3280,7 +3280,7 @@
       document.getElementById('dosTitle').textContent = name;
 
       const pills = [];
-      if (m.reg) pills.push(`<span class="dos-meta-pill">${esc(m.reg)}</span>`);
+      if (m.reg) pills.push(`<span class="dos-meta-pill" style="background:${PHYSIO_COLORS[m.reg] || ''};color:${PHYSIO_COLORS[m.reg] ? '#181E34' : ''}">${esc(m.reg)}</span>`);
       if (m.stTxt) pills.push(`<span class="dos-meta-pill">ST: ${esc(m.stTxt)}</span>`);
       if (m.borders && m.borders.length) pills.push(`<span class="dos-meta-pill">Borders: ${esc(m.borders.join(', '))}</span>`);
       if (m.tropic) pills.push('<span class="dos-meta-pill tropic">☀ Tropic of Cancer</span>');
@@ -4880,7 +4880,7 @@
         const im = getImgObj(sel.img);
         return `
           <div class="js-side-hdr">
-            <span class="comic-badge" style="background:${sel.badgeCol || 'var(--accent)'};color:#fff;">${esc(sel.badge)}</span>
+            <span class="comic-badge" style="background:${sel.badgeCol || 'var(--accent)'};color:${sel.badgeTxt || '#fff'};">${esc(sel.badge)}</span>
             <button type="button" class="comic-btn sm" data-d1-back="1" style="padding:2px 8px;font-size:11px;">← Layer Card</button>
           </div>
           <h4 style="font-size:15px;font-weight:900;">${esc(sel.title)}</h4>
@@ -4898,10 +4898,10 @@
           <div class="js-side-hdr"><span class="comic-badge" style="background:#CA8A04;color:#fff;">SOIL BELTS</span>${jsSideChkBtn('d1_c1')}</div>
           <h4 style="font-size:15px;font-weight:900;">MP Soils — Exam Hierarchy</h4>
           <div class="js-step-list">
-            <div class="js-step-row"><span class="js-step-num">1</span><div class="js-step-body"><span class="hl-must">Black / Regur · 47.6%</span><div class="js-step-sub">Malwa &amp; Narmada · Cotton, Wheat, Soybean</div></div></div>
-            <div class="js-step-row"><span class="js-step-num mint">2</span><div class="js-step-body"><span class="hl-pair">Red–Yellow · 37%</span><div class="js-step-sub">Baghelkhand &amp; E. MP · Paddy/Rice belt</div></div></div>
-            <div class="js-step-row"><span class="js-step-num sky">3</span><div class="js-step-body"><span class="hl-yr">Alluvial · 7.6%</span><div class="js-step-sub">Chambal–Gwalior · Most fertile (mustard)</div></div></div>
-            <div class="js-step-row"><span class="js-step-num rose">4</span><div class="js-step-body"><span class="hl-trap">Mixed Red–Black</span><div class="js-step-sub">Bundelkhand · Coarse grains &amp; pulses</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:${d1.soilColors['Black (Regur)']};color:#181E34">1</span><div class="js-step-body"><span class="hl-must">Black / Regur · 47.6%</span><div class="js-step-sub">Malwa &amp; Narmada · Cotton, Wheat, Soybean</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:${d1.soilColors['Red-Yellow']};color:#181E34">2</span><div class="js-step-body"><span class="hl-pair">Red–Yellow · 37%</span><div class="js-step-sub">Baghelkhand &amp; E. MP · Paddy/Rice belt</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:${d1.soilColors['Alluvial']};color:#181E34">3</span><div class="js-step-body"><span class="hl-yr">Alluvial · 7.6%</span><div class="js-step-sub">Chambal–Gwalior · Most fertile (mustard)</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:${d1.soilColors['Mixed Red-Black']};color:#181E34">4</span><div class="js-step-body"><span class="hl-trap">Mixed Red–Black</span><div class="js-step-sub">Bundelkhand · Coarse grains &amp; pulses</div></div></div>
           </div>
           <div class="js-side-card rose"><div style="font-size:11.5px;"><span class="hl-trap">Trap</span> Chambal <strong>Beehad</strong> = gully erosion in alluvial soil (Morena · Bhind).</div></div>
         `;
@@ -4912,8 +4912,8 @@
           <div class="js-side-hdr"><span class="comic-badge" style="background:#1D4ED8;color:#fff;">RAINFALL ZONES</span>${jsSideChkBtn('d1_c1')}</div>
           <h4 style="font-size:15px;font-weight:900;">MP Climate &amp; Rain Extremes</h4>
           <div class="js-step-list">
-            <div class="js-step-row"><span class="js-step-num">1</span><div class="js-step-body"><span class="hl-must">Max Rain: Pachmarhi</span><div class="js-step-sub">Satpura/Mahadeo orographic peak (~199 cm)</div></div></div>
-            <div class="js-step-row"><span class="js-step-num rose">2</span><div class="js-step-body"><span class="hl-trap">Min Rain: Bhind / Gohad</span><div class="js-step-sub">Semi-arid Chambal belt (~55 cm)</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:${d1.rainColors['>125 cm (High)']};color:#fff">1</span><div class="js-step-body"><span class="hl-must">Max Rain: Pachmarhi</span><div class="js-step-sub">Satpura/Mahadeo orographic peak (~199 cm)</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:${d1.rainColors['<75 cm (Low)']};color:#181E34">2</span><div class="js-step-body"><span class="hl-trap">Min Rain: Bhind / Gohad</span><div class="js-step-sub">Semi-arid Chambal belt (~55 cm)</div></div></div>
             <div class="js-step-row"><span class="js-step-num mint">3</span><div class="js-step-body"><span class="hl-pair">3 Local Seasons</span><div class="js-step-sub">Unala (summer) · Chaumasa (rain) · Siyala (winter)</div></div></div>
             <div class="js-step-row"><span class="js-step-num sky">4</span><div class="js-step-body"><span class="hl-yr">Mavtha</span><div class="js-step-sub">Winter rain from Western Disturbances (NW MP)</div></div></div>
           </div>
@@ -4929,7 +4929,7 @@
           <div class="js-step-list">
             ${d1.peaks.map((p, i) => `
               <div class="js-step-row">
-                <span class="js-step-num ${i===0?'':'mint'}">${i+1}</span>
+                <span class="js-step-num" style="background:#E11D48;color:#fff">${i+1}</span>
                 <div class="js-step-body">
                   <div class="js-step-title">${esc(p.name)} ${p.elev ? `<span class="hl-must">${esc(p.elev)}</span>` : ''}</div>
                   <div class="js-step-sub"><span class="hl-pair">${esc(p.range)}</span> · ${esc(p.dist)}</div>
@@ -4951,7 +4951,7 @@
           <div class="js-step-list">
             ${d1.waterfalls.slice(2, 9).map((w, i) => `
               <div class="js-step-row">
-                <span class="js-step-num violet">${i+3}</span>
+                <span class="js-step-num" style="background:#7C3AED;color:#fff">${i+3}</span>
                 <div class="js-step-body"><span class="js-step-title">${esc(w.name.replace(' Falls',''))}</span> <span class="hl-pair">${esc(w.river)}</span><div class="js-step-sub">${esc(w.dist)}</div></div>
               </div>`).join('')}
           </div>
@@ -4964,12 +4964,12 @@
           <div class="js-side-hdr"><span class="comic-badge" style="background:#059669;color:#fff;">DAMS &amp; PROJECTS</span>${jsSideChkBtn('d1_c6')}</div>
           <h4 style="font-size:15px;font-weight:900;">High-Yield Dam Traps</h4>
           <div class="js-step-list">
-            <div class="js-step-row"><span class="js-step-num">1</span><div class="js-step-body"><span class="hl-must">Indira Sagar</span> → Narmada · Largest India storage</div></div>
-            <div class="js-step-row"><span class="js-step-num mint">2</span><div class="js-step-body"><span class="hl-must">Tawa Dam</span> → Longest MP dam · <span class="hl-yr">Ramsar 2024</span></div></div>
-            <div class="js-step-row"><span class="js-step-num sky">3</span><div class="js-step-body"><span class="hl-pair">Bansagar</span> → Son · MP + UP + Bihar</div></div>
-            <div class="js-step-row"><span class="js-step-num violet">4</span><div class="js-step-body"><span class="hl-pair">Gandhi Sagar</span> → Chambal · MP + RJ</div></div>
-            <div class="js-step-row"><span class="js-step-num mint">5</span><div class="js-step-body"><span class="hl-pair">Rajghat / Matatila</span> → Betwa · MP + UP</div></div>
-            <div class="js-step-row"><span class="js-step-num rose">6</span><div class="js-step-body"><span class="hl-pair">Sanjay Sarovar</span> → Wainganga · Asia's largest earthen</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">1</span><div class="js-step-body"><span class="hl-must">Indira Sagar</span> → Narmada · Largest India storage</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">2</span><div class="js-step-body"><span class="hl-must">Tawa Dam</span> → Longest MP dam · <span class="hl-yr">Ramsar 2024</span></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">3</span><div class="js-step-body"><span class="hl-pair">Bansagar</span> → Son · MP + UP + Bihar</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">4</span><div class="js-step-body"><span class="hl-pair">Gandhi Sagar</span> → Chambal · MP + RJ</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">5</span><div class="js-step-body"><span class="hl-pair">Rajghat / Matatila</span> → Betwa · MP + UP</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">6</span><div class="js-step-body"><span class="hl-pair">Sanjay Sarovar</span> → Wainganga · Asia's largest earthen</div></div>
           </div>
           ${renderMiniStrip(['indira_sagar','bansagar_dam','gandhi_sagar','dam_omkareshwar'])}
         `;
@@ -4989,7 +4989,7 @@
           <div class="js-step-list">
             ${rvs.map((r, i) => `
               <div class="js-step-row">
-                <span class="js-step-num sky">${i+1}</span>
+                <span class="js-step-num" style="background:${r.color};color:#fff">${i+1}</span>
                 <div class="js-step-body"><span class="js-step-title">${esc(r.name)}</span> · <span class="hl-pair">${esc(r.origin)}</span><div class="js-step-sub">${esc(r.note)}</div></div>
               </div>`).join('')}
           </div>
@@ -5005,7 +5005,7 @@
         <div class="js-step-list">
           ${d1.regions.map((r, i) => `
             <div class="js-step-row">
-              <span class="js-step-num ${i===0?'':i===6?'rose':'mint'}">${i+1}</span>
+              <span class="js-step-num" style="background:${r.color};color:#181E34">${i+1}</span>
               <div class="js-step-body">
                 <span class="js-step-title">${esc(r.name)}</span>
                 ${i===0 ? '<span class="hl-must">28.6% Largest</span>' : i===6 ? '<span class="hl-trap">7% Smallest</span>' : `<span class="hl-yr">${esc(r.share.split(' ')[0])}</span>`}
@@ -5022,6 +5022,7 @@
       const sel = jsState.selectedD2;
       if (sel) {
         const col = { tr:'#EA580C', np:'#059669', br:'#7C3AED', ramsar:'#0284C7', wls:'#E11D48' }[sel.kind] || '#059669';
+        const cardCls = { tr:'amber', np:'mint', br:'violet', ramsar:'sky', wls:'rose' }[sel.kind] || 'mint';
         const im = getImgObj(sel.img);
         return `
           <div class="js-side-hdr">
@@ -5030,7 +5031,7 @@
           </div>
           <h4 style="font-size:15px;font-weight:900;">${esc(sel.name)}</h4>
           ${im ? `<img class="jmi-hero" src="${esc(im.src)}" alt="${esc(sel.name)}" data-lightbox-img="${sel.img}" />` : ''}
-          <div class="js-side-card mint" style="font-size:12px;">
+          <div class="js-side-card ${cardCls}" style="font-size:12px;">
             <div><span class="hl-pair">District</span> ${esc(sel.dist)}</div>
             <div><span class="hl-yr">Status</span> ${esc(sel.year)}</div>
             <div>${esc(sel.note)}</div>
@@ -5047,7 +5048,7 @@
           <div class="js-step-list">
             ${rs.map((s, i) => `
               <div class="js-step-row">
-                <span class="js-step-num sky">${i+1}</span>
+                <span class="js-step-num" style="background:#0284C7;color:#fff">${i+1}</span>
                 <div class="js-step-body"><span class="js-step-title">${esc(s.name.replace(' (Ramsar)',''))}</span> <span class="hl-yr">${esc(s.year.split(' (')[0])}</span><div class="js-step-sub"><span class="hl-pair">${esc(s.dist)}</span>${s.name.includes('Tawa')?' <span class="hl-must">5th &amp; Largest</span>':s.name.includes('Bhoj')?' <span class="hl-must">1st in MP</span>':''}</div></div>
               </div>`).join('')}
           </div>
@@ -5060,9 +5061,9 @@
           <div class="js-side-hdr"><span class="comic-badge" style="background:#7C3AED;color:#fff;">3 BIOSPHERE RESERVES</span>${jsSideChkBtn('d2_c3')}</div>
           <h4 style="font-size:15px;font-weight:900;">Notification vs UNESCO MAB Year</h4>
           <div class="js-step-list">
-            <div class="js-step-row"><span class="js-step-num violet">1</span><div class="js-step-body"><span class="js-step-title">Pachmarhi BR</span> <span class="hl-yr">1999</span> → <span class="hl-must">MAB 2009</span><div class="js-step-sub">Narmadapuram · Betul · Chhindwara</div></div></div>
-            <div class="js-step-row"><span class="js-step-num violet">2</span><div class="js-step-body"><span class="js-step-title">Achanakmar–Amarkantak</span> <span class="hl-yr">2005</span> → <span class="hl-must">MAB 2012</span><div class="js-step-sub">Anuppur · Dindori (+ CG)</div></div></div>
-            <div class="js-step-row"><span class="js-step-num violet">3</span><div class="js-step-body"><span class="js-step-title">Panna BR</span> <span class="hl-yr">2011</span> → <span class="hl-must">MAB 2020</span><div class="js-step-sub">Panna · Chhatarpur (Ken basin)</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#7C3AED;color:#fff">1</span><div class="js-step-body"><span class="js-step-title">Pachmarhi BR</span> <span class="hl-yr">1999</span> → <span class="hl-must">MAB 2009</span><div class="js-step-sub">Narmadapuram · Betul · Chhindwara</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#7C3AED;color:#fff">2</span><div class="js-step-body"><span class="js-step-title">Achanakmar–Amarkantak</span> <span class="hl-yr">2005</span> → <span class="hl-must">MAB 2012</span><div class="js-step-sub">Anuppur · Dindori (+ CG)</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#7C3AED;color:#fff">3</span><div class="js-step-body"><span class="js-step-title">Panna BR</span> <span class="hl-yr">2011</span> → <span class="hl-must">MAB 2020</span><div class="js-step-sub">Panna · Chhatarpur (Ken basin)</div></div></div>
           </div>
           ${renderMiniStrip(['pachmarhi_hills','amarkantak','panna_tr'])}
         `;
@@ -5072,11 +5073,11 @@
           <div class="js-side-hdr"><span class="comic-badge" style="background:#E11D48;color:#fff;">KEY SANCTUARIES (10)</span>${jsSideChkBtn('d2_c5')}</div>
           <h4 style="font-size:15px;font-weight:900;">Species ↔ Sanctuary Cheat Card</h4>
           <div class="js-step-list">
-            <div class="js-step-row"><span class="js-step-num mint">1</span><div class="js-step-body"><span class="hl-pair">Gharial Trio</span><div class="js-step-sub">Chambal · Ken · Son</div></div></div>
-            <div class="js-step-row"><span class="js-step-num">2</span><div class="js-step-body"><span class="hl-pair">Kharmor (Lesser Florican)</span><div class="js-step-sub">Sailana (Ratlam) · Sardarpur (Dhar)</div></div></div>
-            <div class="js-step-row"><span class="js-step-num rose">3</span><div class="js-step-body"><span class="hl-trap">Great Indian Bustard</span><div class="js-step-sub">Ghatigaon (Active) · Karera (Denotified 2022!)</div></div></div>
-            <div class="js-step-row"><span class="js-step-num sky">4</span><div class="js-step-body"><span class="hl-must">Smallest WLS</span> Ralamandal · <span class="hl-must">Oldest</span> Bori (1865)</div></div>
-            <div class="js-step-row"><span class="js-step-num violet">5</span><div class="js-step-body"><span class="hl-yr">2nd Cheetah Home</span> Gandhi Sagar WLS</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#E11D48;color:#fff">1</span><div class="js-step-body"><span class="hl-pair">Gharial Trio</span><div class="js-step-sub">Chambal · Ken · Son</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#E11D48;color:#fff">2</span><div class="js-step-body"><span class="hl-pair">Kharmor (Lesser Florican)</span><div class="js-step-sub">Sailana (Ratlam) · Sardarpur (Dhar)</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#E11D48;color:#fff">3</span><div class="js-step-body"><span class="hl-trap">Great Indian Bustard</span><div class="js-step-sub">Ghatigaon (Active) · Karera (Denotified 2022!)</div></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#E11D48;color:#fff">4</span><div class="js-step-body"><span class="hl-must">Smallest WLS</span> Ralamandal · <span class="hl-must">Oldest</span> Bori (1865)</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#E11D48;color:#fff">5</span><div class="js-step-body"><span class="hl-yr">2nd Cheetah Home</span> Gandhi Sagar WLS</div></div>
           </div>
           ${renderMiniStrip(['chambal_gharial','wls_florican','wls_gib','wls_bori'])}
         `;
@@ -5086,10 +5087,10 @@
           <div class="js-side-hdr"><span class="comic-badge" style="background:#059669;color:#fff;">11 NATIONAL PARKS</span>${jsSideChkBtn('d2_c2')}</div>
           <h4 style="font-size:15px;font-weight:900;">Non-TR Standout NPs</h4>
           <div class="js-step-list">
-            <div class="js-step-row"><span class="js-step-num">1</span><div class="js-step-body"><span class="hl-must">Kuno NP</span> (Sheopur) · <span class="hl-yr">Project Cheetah 2022</span></div></div>
-            <div class="js-step-row"><span class="js-step-num mint">2</span><div class="js-step-body"><span class="hl-must">Ghughua Fossil</span> (Dindori) · <span class="hl-yr">Smallest 0.27 km²</span></div></div>
-            <div class="js-step-row"><span class="js-step-num sky">3</span><div class="js-step-body"><span class="hl-pair">Dinosaur Fossils NP</span> (Dhar) · Cretaceous eggs</div></div>
-            <div class="js-step-row"><span class="js-step-num violet">4</span><div class="js-step-body"><span class="hl-pair">Van Vihar NP</span> (Bhopal) · Urban rescue park</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">1</span><div class="js-step-body"><span class="hl-must">Kuno NP</span> (Sheopur) · <span class="hl-yr">Project Cheetah 2022</span></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">2</span><div class="js-step-body"><span class="hl-must">Ghughua Fossil</span> (Dindori) · <span class="hl-yr">Smallest 0.27 km²</span></div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">3</span><div class="js-step-body"><span class="hl-pair">Dinosaur Fossils NP</span> (Dhar) · Cretaceous eggs</div></div>
+            <div class="js-step-row"><span class="js-step-num" style="background:#059669;color:#fff">4</span><div class="js-step-body"><span class="hl-pair">Van Vihar NP</span> (Bhopal) · Urban rescue park</div></div>
           </div>
           <div class="js-side-card amber" style="font-size:11.5px;"><span class="hl-must">Plus 7 TR-overlap NPs</span> Kanha · Pench · Bandhavgarh · Panna · Satpura · Sanjay · Madhav.</div>
           ${renderMiniStrip(['kuno_cheetah','ghughua_fossil','van_vihar','madhav_np'])}
@@ -5173,7 +5174,7 @@
           const soil = d1.soilMap[nm] || d1.soilMap[f.properties.district] || 'Black (Regur)';
           const rain = d1.rainMap[nm] || d1.rainMap[f.properties.district] || '75–100 cm';
           const dImg = (DISTRICT_IMAGES[nm] && DISTRICT_IMAGES[nm][0]) || rObj.img;
-          jsState.selectedD1 = { badge: reg, badgeCol: '#2563EB', title: `${nm} District`, img: dImg, rows: [['Area Share', rObj.share], ['Soil Belt', soil], ['Rainfall Zone', rain], ['Key Peak', rObj.peak], ['Hook', rObj.hook]] };
+          jsState.selectedD1 = { badge: reg, badgeCol: PHYSIO_COLORS[reg] || '#2563EB', badgeTxt: PHYSIO_COLORS[reg] ? '#181E34' : '#fff', title: `${nm} District`, img: dImg, rows: [['Area Share', rObj.share], ['Soil Belt', soil], ['Rainfall Zone', rain], ['Key Peak', rObj.peak], ['Hook', rObj.hook]] };
           info.innerHTML = renderD1InfoHtml();
         }).append('title').text(f => normDist(f.properties.district));
 
