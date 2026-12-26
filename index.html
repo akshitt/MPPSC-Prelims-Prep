@@ -6194,7 +6194,8 @@
         tabs: [
           { id: 'jumpstarter', label: 'Jumpstarter · 4-Day' },
           { id: 'syllabus', label: 'Syllabus · 10' },
-          { id: 'vault', label: 'MP Vault · 23' }
+          { id: 'vault', label: 'MP Vault · 23' },
+          { id: 'thematic-notes', label: 'Thematic Notes · 30', href: 'thematic-notes.html' }
         ]
       },
       memory: {
@@ -6233,9 +6234,13 @@
       wrap.classList.remove('hidden');
       const cur = p.tabs.find(t => t.id === activeTab) || p.tabs[0];
       lbl.textContent = cur.label;
-      menu.innerHTML = p.tabs.map(t => `<button type="button" role="menuitem" class="subnav-dd-item${t.id === activeTab ? ' active' : ''}" data-subtab="${t.id}">${t.label}</button>`).join('');
-      menu.querySelectorAll('.subnav-dd-item').forEach(btn => {
-        btn.addEventListener('click', () => { closeSubNavDd(); switchTab(btn.dataset.subtab); });
+      menu.innerHTML = p.tabs.map(t => t.href
+        ? `<a href="${t.href}" target="_blank" rel="noopener" role="menuitem" class="subnav-dd-item" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;">${t.label}</a>`
+        : `<button type="button" role="menuitem" class="subnav-dd-item${t.id === activeTab ? ' active' : ''}" data-subtab="${t.id}">${t.label}</button>`
+      ).join('');
+      menu.querySelectorAll('.subnav-dd-item').forEach(el => {
+        if (el.tagName === 'A') el.addEventListener('click', () => closeSubNavDd());
+        else el.addEventListener('click', () => { closeSubNavDd(); switchTab(el.dataset.subtab); });
       });
     }
 

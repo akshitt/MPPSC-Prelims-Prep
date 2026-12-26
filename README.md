@@ -6,6 +6,7 @@ Live online-only PWA for MPPSC SSE Prelims: **https://akshitt.github.io/MPPSC-Pr
 
 ## File Map
 - `index.html` (~1.79 MB) — Main **5-pillar app** (`Practice`, `Atlas`, `Vault`, `Memory`, `Mastery`) with sub-mode strips covering all 11 views: **Jumpstarter (4-Day)**, **Syllabus (10 / 175 Keywords · 1,268+ Fact Rows · 503 Traps)**, **PYQ Bank (900)**, **Theme Bank (450)**, **2027 Drill (25)**, **Trap Arena (24)**, **Trends & Radar** (with Stats & JSON Backup), **Data Bank (12)**, **MP Vault (23)**, **MP Map (55)** (full-width canvas, horizontal collapsible Themes + inline Legend bar, floating overlay Dossier), and **Drainage (8)**. Styled in a **Gond & Bhimbetka Tribal Illuminated** theme (`Fraunces` + `Plus Jakarta Sans`, sandstone/geru/sal-forest/brass palette, Maheshwari geometric trim, tribal medallion & compass rose). Includes a **Global Command Palette** (`#cmdPaletteModal`). **Warning: large data-embedded file — inspect/patch via Python scripts, do not `read_file` in full.**
+- `thematic-notes.html` (~1.16 MB) — Standalone consolidated Pastel Comic notes page covering all **30 recurring themes** & **450 interactive MCQs**, linked from **Vault → Thematic Notes · 30** (opens in a new tab).
 - `manifest.webmanifest` — Full mobile + desktop PWA manifest with shortcuts, icons & screenshots.
 - `sw.js` — Network-only Service Worker (purges legacy caches on activate; zero CacheStorage).
 - `.nojekyll` — Disables Jekyll on GitHub Pages.
