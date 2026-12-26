@@ -15,7 +15,7 @@ Live online-only PWA for MPPSC SSE Prelims: **https://akshitt.github.io/MPPSC-Pr
 - `assets/screenshots/` — Real desktop (`1280x800`) & mobile (`390x844`) PWA Rich Install screenshots.
 
 ## Data Structures (inside `index.html`)
-- `DATA` — `{ units[10], pyqs[900], predicted[25], traps[24], tables[12], districts[55], mapQuiz[25], mpGkTrend[9], isfrVisual[5], mapExtra, vaultCards[23] }`.
+- `DATA` — `{ units[10], pyqs[900], predicted[25], traps[24], tables[12], districts[55], mapQuiz[25], mpGkTrend[9], isfrVisual[5], mapExtra, vaultCards[23] }` (`mapExtra` includes `MP_RIVERS[9]`, `MP_RANGES[4]` for Vindhya/Kaimur/Satpura/Maikal, and `MAP_PINS[51]`).
 - `THEME_META` (30 themes) & `THEME_BANK` (450 original PYQ-inspired MCQs, 15/theme).
 - `IMG_CATALOG` (216 entries), `VAULT_IMAGES` (all 23 Vault cards), `DISTRICT_IMAGES` (55/55), `RIVER_IMAGES` (11), `ENTITY_IMG_RULES` (190 rules, revealed-only thumbnails on PYQ/Theme Bank/Drill/Traps).
 - `JUMPSTARTER_DATA` — 4-Day interactive workbench (Days 1–3 zoomable D3 maps + Day 4 pure filterable Polity workbench; zero pen diagrams).
