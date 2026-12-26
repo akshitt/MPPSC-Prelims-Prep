@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" id="metaThemeColor" content="#F5F2E8" />
+  <meta name="theme-color" id="metaThemeColor" content="#F7F1E6" />
   <meta name="description" content="MPPSC SSE Prelims hub: 4-Day Jumpstarter, 450 Theme Bank, 900 PYQs, Visual Atlas & 55-District Map." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2947,61 +2950,919 @@
       .drain-meta-grid { grid-template-columns: 1fr; }
     }
 
+
+    /* ============================================================================
+       MPPSC ATLAS — GOND & BHIMBETKA TRIBAL ILLUMINATED REMIX
+       Warm sandstone parchment, Geru terracotta, Satpura Sal forest & Dhokra brass
+       + 5-Pillar Nav + Floating 3-Pane Map Stage + Global Command Palette
+       ============================================================================ */
+    :root {
+      --bg-canvas: #F7F1E6;
+      --bg-dot: rgba(143, 62, 38, 0.085);
+      --bg-card: #FFFDF8;
+      --bg-elev: #F2E9DB;
+      --bg-elev-2: #E6D9C5;
+      --ink: #2A1E17;
+      --border-soft: #DACAB2;
+      --border-strong: #C2AE92;
+      --text-primary: #261B14;
+      --text-secondary: #544236;
+      --text-muted: #7F6B5C;
+      --accent: #B5442A;
+      --accent-hover: #983620;
+      --accent-soft: #F9E6DF;
+      --forest: #1F5E4B;
+      --forest-soft: #E3F2EC;
+      --comic-yellow: #D99B26;
+      --comic-yellow-bg: #FDF4DF;
+      --comic-red: #B83227;
+      --comic-green: #1E6B52;
+      --comic-violet: #6D4C7D;
+      --hl-yellow: #FDE99F;
+      --hl-text: #5B3708;
+      --pill-yr-bg: #E5EFF5; --pill-yr-tx: #1D4E6E;
+      --pill-kw-bg: #EFE8F3; --pill-kw-tx: #5B3C6E;
+      --pill-mp-bg: #E1F1EA; --pill-mp-tx: #18513F;
+      --ok-bg: #E3F3EC; --ok-bd: #1E6B52; --ok-tx: #144938;
+      --bad-bg: #FAE6E3; --bad-bd: #B83227; --bad-tx: #7B1E17;
+      --shadow-sm: 0 1px 3px rgba(42, 30, 23, 0.08), 0 1px 2px rgba(42, 30, 23, 0.04);
+      --shadow-md: 0 8px 24px rgba(42, 30, 23, 0.09), 0 2px 6px rgba(42, 30, 23, 0.04);
+      --shadow-float: 0 14px 36px rgba(42, 30, 23, 0.16), 0 3px 10px rgba(42, 30, 23, 0.08);
+      --glass-bg: rgba(255, 253, 248, 0.90);
+      --tribal-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6' viewBox='0 0 48 6'%3E%3Crect width='48' height='6' fill='%23F2E9DB'/%3E%3Cpolygon points='0,6 6,0 12,6' fill='%23B5442A'/%3E%3Cpolygon points='12,0 18,6 24,0' fill='%23D99B26'/%3E%3Cpolygon points='24,6 30,0 36,6' fill='%231F5E4B'/%3E%3Cpolygon points='36,0 42,6 48,0' fill='%23B5442A'/%3E%3Ccircle cx='12' cy='4' r='1' fill='%232A1E17'/%3E%3Ccircle cx='36' cy='4' r='1' fill='%232A1E17'/%3E%3C/svg%3E");
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    html.dark {
+      --bg-canvas: #14110F;
+      --bg-dot: rgba(224, 170, 96, 0.065);
+      --bg-card: #1D1815;
+      --bg-elev: #27201C;
+      --bg-elev-2: #332A24;
+      --ink: #E6D5BF;
+      --border-soft: #3A2F28;
+      --border-strong: #514237;
+      --text-primary: #F6EFE6;
+      --text-secondary: #CBBBA8;
+      --text-muted: #9A8775;
+      --accent: #E06B4F;
+      --accent-hover: #EB7F64;
+      --accent-soft: #361E18;
+      --forest: #3FA384;
+      --forest-soft: #152E26;
+      --comic-yellow: #E5AF44;
+      --comic-yellow-bg: #2D2312;
+      --comic-red: #F06A5E;
+      --comic-green: #43B58F;
+      --comic-violet: #B695C9;
+      --hl-yellow: #463512;
+      --hl-text: #F9D97A;
+      --pill-yr-bg: #172C38; --pill-yr-tx: #8FD0F0;
+      --pill-kw-bg: #2D2136; --pill-kw-tx: #D7BFE6;
+      --pill-mp-bg: #133026; --pill-mp-tx: #7FD4B7;
+      --ok-bg: #132F25; --ok-bd: #3FA384; --ok-tx: #8CE0C3;
+      --bad-bg: #361A17; --bad-bd: #E06B4F; --bad-tx: #F5ABA2;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+      --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.62);
+      --glass-bg: rgba(29, 24, 21, 0.90);
+      --tribal-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6' viewBox='0 0 48 6'%3E%3Crect width='48' height='6' fill='%2327201C'/%3E%3Cpolygon points='0,6 6,0 12,6' fill='%23E06B4F'/%3E%3Cpolygon points='12,0 18,6 24,0' fill='%23E5AF44'/%3E%3Cpolygon points='24,6 30,0 36,6' fill='%233FA384'/%3E%3Cpolygon points='36,0 42,6 48,0' fill='%23E06B4F'/%3E%3Ccircle cx='12' cy='4' r='1' fill='%23F6EFE6'/%3E%3Ccircle cx='36' cy='4' r='1' fill='%23F6EFE6'/%3E%3C/svg%3E");
+    }
+
+    /* Typography & Canvas */
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(var(--bg-dot) 1.15px, transparent 1.15px);
+      background-size: 18px 18px;
+      color: var(--text-primary);
+    }
+    h1, h2, h3, .col-head-title, #dosTitle, .syl-modal-hdr h3, .drain-name {
+      font-family: var(--font-serif);
+      letter-spacing: -0.015em;
+    }
+
+    /* Replace Neo-Brutalist primitives with soft Tribal Illuminated surfaces */
+    .comic-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+    }
+    .tab-hero-col {
+      position: relative;
+      overflow: hidden;
+      border-left: 4px solid var(--accent);
+    }
+    .comic-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; font-weight: 600; font-size: 12.5px;
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      background: var(--bg-card); color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .comic-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 3px 8px rgba(42, 30, 23, 0.1);
+    }
+    .comic-btn:active { transform: translateY(0); box-shadow: none; }
+    .comic-btn.active, .comic-btn.primary {
+      background: var(--accent); color: #FFFDF8; border-color: var(--accent);
+    }
+    .comic-btn.active:hover, .comic-btn.primary:hover {
+      background: var(--accent-hover); color: #FFFDF8; border-color: var(--accent-hover);
+    }
+    .comic-btn.yellow {
+      background: var(--comic-yellow-bg); color: #6E4708; border-color: rgba(217, 155, 38, 0.55);
+    }
+    html.dark .comic-btn.yellow { color: #F5CE75; border-color: rgba(229, 175, 68, 0.45); }
+    .comic-btn.yellow:hover { background: var(--comic-yellow); color: #261B14; border-color: var(--comic-yellow); }
+    .comic-btn.yellow.active { background: var(--comic-yellow); color: #261B14; border-color: var(--comic-yellow); }
+    .comic-btn.ok { background: var(--ok-bg); color: var(--ok-tx); border-color: var(--ok-bd); }
+    .comic-btn.bad { background: var(--bad-bg); color: var(--bad-tx); border-color: var(--bad-bd); }
+    .comic-btn.sm { padding: 4.5px 10px; font-size: 11.5px; }
+
+    /* Dhokra Brass / Geru Heritage Seal Badge */
+    .comic-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2.5px 9px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; border: 1px solid rgba(217, 155, 38, 0.45); border-radius: 999px;
+      background: var(--comic-yellow-bg); color: #7C4F08;
+    }
+    html.dark .comic-badge { color: #F3CB72; border-color: rgba(229, 175, 68, 0.4); }
+    .comic-badge::before { content: "◆"; font-size: 8px; opacity: 0.8; }
+
+    /* Gond-framed Examiner Trap Callout */
+    .speech-bubble {
+      background: var(--comic-yellow-bg);
+      border: 1px solid rgba(181, 68, 42, 0.30);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px; font-size: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+    .speech-bubble::before {
+      content: "◆ EXAMINER TRAP";
+      background: var(--comic-red); color: #FFFDF8; font-size: 9.5px; font-weight: 800;
+      letter-spacing: 0.07em; padding: 2px 7px; border-radius: 999px;
+      border: none; margin-right: 8px;
+    }
+
+    /* Soften inner primitives across all 11 tabs */
+    .drawer, .facts-box, .vs-box, .unit-tile, .opt-btn, .ans-box, .modal-box,
+    .syl-modal-box, .db-card, .trap-card, .chart-card, .q-card, .vault-card,
+    .drain-card, .js-day-hero, .js-card {
+      border-width: 1px !important;
+      border-color: var(--border-soft) !important;
+      box-shadow: var(--shadow-sm) !important;
+      border-radius: 13px;
+    }
+    .q-card, .modal-box, .syl-modal-box, .chart-card {
+      box-shadow: var(--shadow-md) !important;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .mcq-grid .mcq-opt {
+      border: 1px solid var(--border-soft) !important;
+      border-radius: 12px !important;
+      background: var(--bg-card) !important;
+      color: var(--text-primary) !important;
+      font-weight: 600 !important;
+      box-shadow: var(--shadow-sm) !important;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.14s ease;
+    }
+    .mcq-grid .mcq-opt:hover {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 4px 12px rgba(42, 30, 23, 0.10) !important;
+    }
+    .mcq-grid .mcq-opt:active {
+      transform: translateY(0) !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+    .mcq-grid .mcq-opt.correct { background: var(--ok-bg) !important; color: var(--ok-tx) !important; border-color: var(--ok-bd) !important; }
+    .mcq-grid .mcq-opt.wrong { background: var(--bad-bg) !important; color: var(--bad-tx) !important; border-color: var(--bad-bd) !important; }
+    .opt-btn.correct { background: var(--ok-bg) !important; border-color: var(--ok-bd) !important; color: var(--ok-tx); }
+    .opt-btn.wrong { background: var(--bad-bg) !important; border-color: var(--bad-bd) !important; color: var(--bad-tx); }
+    .opt-key {
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 7px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .unit-tile { background: var(--bg-elev); }
+    .unit-tile:hover { border-color: var(--accent) !important; background: var(--accent-soft); transform: translateY(-1px); }
+    .unit-tile.active { background: var(--accent-soft); border-color: var(--accent) !important; }
+    .prog-track { border: 1px solid var(--border-soft) !important; background: var(--bg-elev-2); }
+    .prog-fill { background: var(--forest); }
+    .vs-mid {
+      background: var(--accent) !important; color: #FFFDF8;
+      border: 2px solid var(--bg-card) !important;
+      box-shadow: var(--shadow-sm);
+    }
+    .field input, .field select, .note-box, #dbSearch, #vaultSearch, #distQuickSearch {
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 9px !important;
+      background: var(--bg-elev);
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .note-box:focus, #dbSearch:focus, #vaultSearch:focus, #distQuickSearch:focus {
+      outline: none;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .db-summary {
+      border-bottom: 1px solid var(--border-soft) !important;
+      background: var(--bg-elev);
+    }
+    table.db-tbl th {
+      background: #2A1E17 !important; color: #F7F1E6 !important;
+      font-weight: 700;
+    }
+    html.dark table.db-tbl th { background: #332720 !important; color: #F6EFE6 !important; }
+    .db-note { border-top: 1px solid var(--border-soft) !important; background: var(--comic-yellow-bg); }
+    .stat-chip {
+      border: 1px solid var(--border-soft) !important;
+      border-radius: 999px !important;
+      background: var(--bg-elev);
+      font-weight: 600;
+      padding: 4px 11px;
+    }
+    .toast {
+      background: #2A1E17 !important; color: #FFFDF8 !important;
+      border: 1px solid var(--comic-yellow) !important;
+      border-radius: 999px !important;
+      box-shadow: var(--shadow-float) !important;
+      font-weight: 600;
+    }
+    html.dark .toast { background: var(--comic-yellow) !important; color: #261B14 !important; border-color: transparent !important; }
+    kbd { border: 1px solid var(--border-strong) !important; box-shadow: 0 1px 0 var(--border-soft); }
+
+    /* Maheshwari / Bagh Geometric Tribal Trim */
+    .mp-tribal-band {
+      height: 5px;
+      width: 100%;
+      background-image: var(--tribal-band);
+      background-repeat: repeat-x;
+      background-size: 48px 5px;
+      display: block;
+    }
+
+    /* ==================== 5-PILLAR HEADER & SUB-MODE STRIP ==================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: none;
+      padding: 0;
+      box-shadow: 0 4px 18px rgba(42, 30, 23, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1380px; margin: 0 auto;
+      padding: 9px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; min-width: 0; }
+    .brand-medallion {
+      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, #B5442A, #8C2D19);
+      border: 1px solid rgba(217, 155, 38, 0.65);
+      box-shadow: 0 3px 10px rgba(181, 68, 42, 0.28);
+      color: #FDE9B5;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 800; font-size: 16px; line-height: 1.05;
+      color: var(--text-primary); letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 10.5px; font-weight: 600; color: var(--text-muted);
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+
+    /* Segmented 5-Pillar Pill Bar */
+    .pillar-nav {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      box-shadow: inset 0 1px 2px rgba(42, 30, 23, 0.05);
+      flex-shrink: 0;
+    }
+    .pillar-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .pillar-btn svg { width: 14px; height: 14px; opacity: 0.78; flex-shrink: 0; }
+    .pillar-btn:hover { color: var(--text-primary); background: rgba(181, 68, 42, 0.08); }
+    .pillar-btn.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      border-color: var(--border-soft);
+      box-shadow: 0 2px 6px rgba(42, 30, 23, 0.10);
+    }
+    .pillar-btn.active svg { opacity: 1; }
+
+    /* Topbar Right Actions */
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; z-index: 65; }
+    .cmd-trigger-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 13px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 12.5px; font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .cmd-trigger-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+    .gear-btn {
+      width: 36px !important; height: 36px !important; padding: 0 !important;
+      border-radius: 999px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: var(--bg-elev) !important;
+      box-shadow: none !important;
+      display: inline-flex !important; align-items: center; justify-content: center;
+      color: var(--text-primary);
+    }
+    .gear-btn:hover { border-color: var(--accent) !important; background: var(--accent-soft) !important; }
+    .gear-menu {
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 14px !important;
+      box-shadow: var(--shadow-float) !important;
+      background: var(--bg-card) !important;
+      min-width: 205px;
+      z-index: 95;
+    }
+    .gear-item {
+      border-radius: 9px !important; border: 1px solid transparent !important;
+      font-weight: 600 !important;
+    }
+    .gear-item:hover { background: var(--accent-soft) !important; border-color: var(--border-soft) !important; }
+
+    /* Sub-Mode Strip */
+    .subnav-bar {
+      border-top: 1px solid var(--border-soft);
+      background: rgba(242, 233, 219, 0.52);
+    }
+    html.dark .subnav-bar { background: rgba(39, 32, 28, 0.55); }
+    .subnav-inner {
+      max-width: 1380px; margin: 0 auto;
+      padding: 5px 16px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .subnav-inner::-webkit-scrollbar { display: none; }
+    .subnav-pill {
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 11.8px; font-weight: 700;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      white-space: nowrap; flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .subnav-pill:hover { color: var(--text-primary); background: var(--bg-card); border-color: var(--border-soft); }
+    .subnav-pill.active {
+      background: var(--accent); color: #FFFDF8; border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(181, 68, 42, 0.28);
+    }
+
+    /* Mastery Stats & Backup Card (now inside #tab-trends) */
+    .mastery-backup-card {
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--forest) !important;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .mastery-backup-card .stat-chips { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    /* Main Container */
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 14px 16px 64px; }
+
+    /* ==================== UPGRADE #1: 3-PANE FLOATING MP MAP ==================== */
+    #tab-map .map-layout {
+      display: grid;
+      grid-template-columns: 178px minmax(0, 1fr) 332px;
+      gap: 12px;
+      align-items: stretch;
+      position: relative;
+    }
+    #tab-map .map-layout.full-stage {
+      grid-template-columns: 178px minmax(0, 1fr);
+    }
+    #tab-map .map-layout.full-stage #districtDossier { display: none; }
+
+    /* Col 1: Left Theme Rail */
+    .map-theme-rail {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 12px 10px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: 640px; overflow-y: auto;
+    }
+    .map-rail-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4px 6px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .map-rail-title {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+    .map-rail-close {
+      display: none; width: 26px; height: 26px; border-radius: 999px;
+      border: 1px solid var(--border-soft); background: var(--bg-elev);
+      align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+    }
+    #mapLayerBtns {
+      display: flex; flex-direction: column; gap: 4px; flex: 1;
+    }
+    #mapLayerBtns button[data-mode] {
+      width: 100%; justify-content: flex-start;
+      border-radius: 9px; border: 1px solid transparent;
+      background: transparent; box-shadow: none;
+      color: var(--text-secondary);
+      font-size: 12px; font-weight: 600;
+      padding: 7px 10px;
+    }
+    #mapLayerBtns button[data-mode]:hover {
+      background: var(--bg-elev); color: var(--text-primary);
+      border-color: var(--border-soft); transform: none;
+    }
+    #mapLayerBtns button[data-mode].active {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: rgba(181, 68, 42, 0.35);
+      border-left: 3px solid var(--accent);
+      font-weight: 700;
+    }
+    .map-rail-actions {
+      display: flex; flex-direction: column; gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .map-rail-actions .comic-btn {
+      width: 100%; justify-content: center; border-radius: 10px; font-size: 11.5px;
+    }
+
+    /* Col 2: Center Dominant Map Stage */
+    #tab-map .map-stage {
+      position: relative;
+      height: 640px;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    #tab-map .map-svg {
+      width: 100%; height: 100%; flex: 1; min-height: 0;
+      display: block;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(217, 155, 38, 0.08), transparent 62%),
+        radial-gradient(circle at 18% 82%, rgba(31, 94, 75, 0.07), transparent 48%),
+        var(--bg-card);
+    }
+    html.dark #tab-map .map-svg {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(224, 107, 79, 0.09), transparent 62%),
+        radial-gradient(circle at 18% 82%, rgba(63, 163, 132, 0.07), transparent 48%),
+        #181411;
+    }
+    #mapStatus {
+      position: absolute; inset: 0; z-index: 25;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--glass-bg);
+    }
+
+    /* Tribal Compass Rose Watermark */
+    .mp-compass-rose {
+      position: absolute; right: 16px; bottom: 70px;
+      width: 78px; height: 78px;
+      pointer-events: none; z-index: 4;
+      opacity: 0.16; color: var(--ink);
+    }
+
+    /* Floating Top-Left Legend Card */
+    #tab-map .map-legend-bar {
+      position: absolute; top: 12px; left: 12px; z-index: 16;
+      max-width: 185px; max-height: 225px; overflow-y: auto;
+      padding: 8px 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
+      font-size: 10.6px; font-weight: 600;
+      display: flex; flex-direction: column; gap: 4px; align-items: flex-start;
+    }
+    #tab-map .map-legend-bar > span { display: inline-flex; align-items: center; gap: 3px; line-height: 1.25; }
+
+    /* Floating Top-Right Zoom & Full-Stage Controls */
+    .map-zoom-fabs {
+      position: absolute; top: 12px; right: 12px; z-index: 17;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .map-zoom-fabs button {
+      width: 32px; height: 32px;
+      border: 1px solid var(--border-strong); border-radius: 9px;
+      background: var(--glass-bg); backdrop-filter: blur(8px);
+      color: var(--text-primary); font-weight: 700; font-size: 15px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.14s ease;
+    }
+    .map-zoom-fabs button:hover { background: var(--accent); color: #FFFDF8; border-color: var(--accent); }
+    #btnMapFullStage { font-size: 13px; }
+    #btnMapFullStage.active { background: var(--accent); color: #FFFDF8; border-color: var(--accent); }
+
+    /* Top-Center Floating Banners (Tropic Stepper & Quiz) — clear of Legend & Zoom */
+    .map-float-banners {
+      position: absolute; top: 12px; left: 206px; right: 56px;
+      margin: 0 auto; max-width: 460px;
+      z-index: 19;
+      display: flex; flex-direction: column; gap: 6px;
+      pointer-events: none;
+    }
+    .map-float-banners > * { pointer-events: auto; }
+    .map-float-banners .tropic-stepper-bar,
+    .map-float-banners #mapQuizBar {
+      margin: 0 !important;
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--accent) !important;
+      border-radius: 12px !important;
+      box-shadow: var(--shadow-float) !important;
+      padding: 8px 11px !important;
+    }
+
+    /* Bottom-Center Floating Overlays Dock + Upward Drawer */
+    .map-float-dock-wrap {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 20; max-width: calc(100% - 20px);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .map-float-dock {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 6px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      overflow-x: auto; max-width: 100%; scrollbar-width: none;
+    }
+    .map-float-dock::-webkit-scrollbar { display: none; }
+    .dock-pill {
+      padding: 4.5px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+      flex-shrink: 0;
+    }
+    .dock-pill:hover { background: var(--bg-elev); color: var(--text-primary); }
+    .dock-pill.active {
+      background: var(--forest); color: #FFFDF8; border-color: var(--forest);
+    }
+    .dock-sep { width: 1px; height: 18px; background: var(--border-soft); margin: 0 2px; flex-shrink: 0; }
+    .dock-layers-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(181, 68, 42, 0.35);
+      font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    }
+    .dock-layers-btn.active, .dock-layers-btn:hover { background: var(--accent); color: #FFFDF8; border-color: var(--accent); }
+
+    /* Upward-Opening Layers & Pins Floating Popover */
+    #mapLayersDrawer.map-drawer {
+      margin: 0;
+      width: min(640px, calc(100vw - 36px));
+      max-height: 55vh; overflow-y: auto;
+      padding: 13px 15px;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 14px !important;
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-float) !important;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px;
+    }
+    .map-drawer-grp h5 {
+      font-size: 10px; font-weight: 800; color: var(--accent);
+      letter-spacing: 0.08em; margin-bottom: 6px;
+    }
+    .map-tooltip {
+      background: rgba(38, 27, 20, 0.95) !important;
+      color: #F7F1E6 !important;
+      border: 1px solid rgba(229, 175, 68, 0.6) !important;
+      box-shadow: var(--shadow-float) !important;
+    }
+
+    /* Mobile-only map triggers */
+    .map-mobile-bar {
+      display: none;
+      position: absolute; top: 10px; left: 10px; z-index: 18;
+      gap: 6px; align-items: center;
+    }
+    .map-mobile-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px;
+      background: var(--glass-bg); backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 11.5px; font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-mobile-pill.primary { background: var(--accent); color: #FFFDF8; border-color: var(--accent); }
+    .map-mobile-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 68;
+      background: rgba(20, 17, 15, 0.45); backdrop-filter: blur(2px);
+    }
+    .map-mobile-backdrop.open { display: block; }
+
+    /* Col 3: Right District Dossier with Maheshwari top edge */
+    #tab-map .dossier-panel {
+      position: relative;
+      padding: 15px 15px 18px;
+      max-height: 640px;
+      overflow-y: auto;
+      border-top: none !important;
+    }
+    #tab-map .dossier-panel::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background-image: var(--tribal-band); background-repeat: repeat-x; background-size: 48px 5px;
+    }
+    .dossier-mobile-close {
+      display: none; width: 28px; height: 28px; border-radius: 999px;
+      border: 1px solid var(--border-soft); background: var(--bg-elev);
+      align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ==================== UPGRADE #3: GLOBAL COMMAND PALETTE ==================== */
+    .cmd-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(20, 17, 15, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 11vh 16px 24px;
+    }
+    .cmd-box {
+      width: min(620px, 100%);
+      max-height: 76vh;
+      display: flex; flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+    }
+    .cmd-box::before {
+      content: ""; height: 4px; width: 100%; display: block;
+      background-image: var(--tribal-band); background-repeat: repeat-x; background-size: 48px 4px;
+    }
+    .cmd-input-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-card);
+    }
+    .cmd-input-row svg { color: var(--accent); flex-shrink: 0; }
+    #cmdInput {
+      flex: 1; min-width: 0; border: 0; outline: 0;
+      background: transparent; color: var(--text-primary);
+      font-size: 15px; font-weight: 600;
+    }
+    #cmdInput::placeholder { color: var(--text-muted); font-weight: 500; }
+    .cmd-close-btn {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border-soft);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .cmd-close-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .cmd-results {
+      overflow-y: auto; padding: 8px; flex: 1;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .cmd-group-lbl {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-muted); padding: 7px 10px 3px;
+    }
+    .cmd-item {
+      width: 100%; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 11px; border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent; color: var(--text-primary);
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .cmd-item:hover, .cmd-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(181, 68, 42, 0.28);
+    }
+    .cmd-item-main { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+    .cmd-item-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmd-item-sub { font-size: 11.2px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmd-tag {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 8px; border-radius: 999px; flex-shrink: 0;
+      border: 1px solid var(--border-soft); background: var(--bg-elev); color: var(--text-secondary);
+    }
+    .cmd-tag.district { background: var(--accent-soft); color: var(--accent); border-color: rgba(181, 68, 42, 0.25); }
+    .cmd-tag.pin { background: var(--forest-soft); color: var(--forest); border-color: rgba(31, 94, 75, 0.25); }
+    .cmd-tag.river { background: var(--pill-yr-bg); color: var(--pill-yr-tx); border-color: transparent; }
+    .cmd-tag.vault { background: var(--comic-yellow-bg); color: #7C4F08; border-color: rgba(217, 155, 38, 0.35); }
+    html.dark .cmd-tag.vault { color: #F3CB72; }
+    .cmd-tag.syllabus { background: var(--pill-kw-bg); color: var(--pill-kw-tx); border-color: transparent; }
+    .cmd-tag.pyq { background: var(--ink); color: var(--bg-card); border-color: transparent; }
+    .cmd-footer {
+      padding: 8px 14px; border-top: 1px solid var(--border-soft);
+      background: var(--bg-elev); font-size: 11px; color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* River card highlight pulse from Command Palette jump */
+    @keyframes mpRiverPulse {
+      0% { box-shadow: 0 0 0 0 rgba(181, 68, 42, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(181, 68, 42, 0); }
+      100% { box-shadow: var(--shadow-sm); }
+    }
+    .drain-card.cmd-pulse { border-color: var(--accent) !important; animation: mpRiverPulse 1.1s ease 2; }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1020px) {
+      .topbar-inner { flex-wrap: wrap; row-gap: 8px; }
+      .pillar-nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+      .pillar-nav::-webkit-scrollbar { display: none; }
+      .pillar-btn { flex: 1 1 auto; justify-content: center; padding: 6px 8px; font-size: 11.8px; }
+    }
+    @media (max-width: 960px) {
+      #tab-map .map-layout,
+      #tab-map .map-layout.full-stage {
+        grid-template-columns: 1fr;
+      }
+      #tab-map .map-stage {
+        height: min(68vh, 520px);
+        min-height: 390px;
+      }
+      #tab-map .map-legend-bar {
+        display: none;
+      }
+      .map-mobile-bar { display: flex; }
+      .map-float-banners {
+        top: 52px; left: 10px; right: 54px;
+        width: auto; max-width: none; margin: 0;
+      }
+      .mp-compass-rose { width: 56px; height: 56px; bottom: 60px; right: 10px; opacity: 0.12; }
+      #mapLayersDrawer.map-drawer {
+        width: calc(100vw - 28px);
+        max-height: 48vh;
+        grid-template-columns: 1fr;
+      }
+      .map-theme-rail {
+        position: fixed; top: 0; left: 0; bottom: 0; z-index: 75;
+        width: 240px; max-width: 82vw; max-height: 100vh;
+        border-radius: 0 16px 16px 0;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+        box-shadow: var(--shadow-float);
+      }
+      .map-theme-rail.mobile-open { transform: translateX(0); }
+      .map-rail-close { display: inline-flex; }
+      #tab-map .dossier-panel,
+      #tab-map .map-layout.full-stage #districtDossier {
+        display: block;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 76;
+        max-height: 78vh;
+        border-radius: 18px 18px 0 0;
+        transform: translateY(105%);
+        transition: transform 0.24s cubic-bezier(.2,.8,.2,1);
+        box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.28);
+      }
+      #tab-map .dossier-panel.mobile-open { transform: translateY(0); }
+      .dossier-mobile-close { display: inline-flex; }
+      #btnMapFullStage { display: none; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 8px 11px; gap: 8px; }
+      .brand-sub { display: none; }
+      .brand-medallion { width: 32px; height: 32px; border-radius: 9px; }
+      .brand-title { font-size: 14.5px; }
+      .cmd-trigger-btn .cmd-lbl { display: none; }
+      .cmd-trigger-btn { width: 34px; height: 34px; padding: 0; justify-content: center; }
+      .gear-btn { width: 34px !important; height: 34px !important; }
+      .pillar-btn { padding: 5px 6px; font-size: 11px; gap: 4px; }
+      .pillar-btn svg { display: none; }
+      .wrap { padding: 11px 11px 56px; }
+      .map-float-dock { padding: 4px 5px; gap: 3px; }
+      .dock-pill { padding: 4px 8px; font-size: 10.5px; }
+      .dock-layers-btn { padding: 4.5px 9px; font-size: 10.5px; }
+      .map-float-dock [data-quick-ov="new2023"],
+      .map-float-dock [data-quick-ov="blank"] { display: none; }
+    }
+
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-logo">MPPSC MASTER ⚡</span>
+        <span class="brand-medallion" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,3 20,12 29,16 20,20 16,29 12,20 3,16 12,12" stroke="currentColor" stroke-width="1.6" fill="rgba(253,233,181,0.16)"/>
+            <polygon points="16,9 23,16 16,23 9,16" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+            <circle cx="16" cy="6.2" r="1" fill="currentColor"/>
+            <circle cx="16" cy="25.8" r="1" fill="currentColor"/>
+            <circle cx="6.2" cy="16" r="1" fill="currentColor"/>
+            <circle cx="25.8" cy="16" r="1" fill="currentColor"/>
+          </svg>
+        </span>
         <div>
-          <div style="font-weight:900;font-size:13.5px;line-height:1.1">2018–2026 PYQ &amp; Map Vault</div>
-          <div class="brand-sub">Jumpstarter • 450 Theme Bank • 900 PYQs • Visual Atlas</div>
+          <div class="brand-title">MPPSC Atlas</div>
+          <div class="brand-sub">Heart of India · PYQ &amp; Map Vault</div>
         </div>
       </div>
-      <div class="nav-compact-right is-collapsed" id="navCompactWrap">
-        <div class="nav-compact-bar">
-          <button type="button" class="nav-pill active nav-cycle-btn" id="btnNavCycle" title="Switch to next tab">PYQ Bank (900)</button>
-          <button type="button" class="js-gt-btn" id="btnNavGt" aria-label="Show all tabs" aria-expanded="false"><svg class="js-gt-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
-          <div class="gear-wrap">
-            <button type="button" class="comic-btn sm gear-btn" id="btnGear" aria-label="Settings" aria-expanded="false" title="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-            <div class="gear-menu hidden" id="gearMenu" role="menu">
-              <button type="button" class="gear-item" id="btnTheme" role="menuitem">☾ Dark Theme</button>
-              <button type="button" class="gear-item" id="btnStatsToggle" role="menuitem">📊 Stats &amp; Backup</button>
-              <button type="button" class="gear-item" id="btnShortcuts" role="menuitem">⌨ Shortcuts</button>
-              <div class="gear-sep"></div>
-              <button type="button" class="gear-item accent hidden" id="btnPwaInstall" role="menuitem">⬇ Install App</button>
-            </div>
+
+      <nav class="pillar-nav" id="pillarNav" aria-label="Primary sections">
+        <button type="button" class="pillar-btn active" data-pillar="practice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Practice
+        </button>
+        <button type="button" class="pillar-btn" data-pillar="atlas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          Atlas
+        </button>
+        <button type="button" class="pillar-btn" data-pillar="vault">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Vault
+        </button>
+        <button type="button" class="pillar-btn" data-pillar="memory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          Memory
+        </button>
+        <button type="button" class="pillar-btn" data-pillar="mastery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          Mastery
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="cmd-trigger-btn" id="btnCmdPalette" aria-label="Search MPPSC Atlas">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="cmd-lbl">Search</span>
+        </button>
+        <div class="gear-wrap">
+          <button type="button" class="comic-btn sm gear-btn" id="btnGear" aria-label="Settings" aria-expanded="false" title="Settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <div class="gear-menu hidden" id="gearMenu" role="menu">
+            <button type="button" class="gear-item" id="btnTheme" role="menuitem">☾ Dark Theme</button>
+            <button type="button" class="gear-item" id="btnStatsToggle" role="menuitem">📊 Mastery &amp; Backup</button>
+            <button type="button" class="gear-item" id="btnShortcuts" role="menuitem">⌨ Shortcuts</button>
+            <div class="gear-sep"></div>
+            <button type="button" class="gear-item accent hidden" id="btnPwaInstall" role="menuitem">⬇ Install App</button>
           </div>
         </div>
-        <div class="col-body"><div class="col-inner">
-          <nav class="nav-tabs" id="mainNav">
-            <button class="nav-pill" data-tab="jumpstarter">🚀 Jumpstarter (4-Day)</button>
-            <button class="nav-pill" data-tab="syllabus">📜 Syllabus (10)</button>
-            <button class="nav-pill active" data-tab="pyq">PYQ Bank (900)</button>
-            <button class="nav-pill" data-tab="themebank">🎯 Theme Bank (450)</button>
-            <button class="nav-pill" data-tab="drill">2027 Drill (25)</button>
-            <button class="nav-pill" data-tab="traps">Trap Arena (24)</button>
-            <button class="nav-pill" data-tab="trends">Trends &amp; Radar</button>
-            <button class="nav-pill" data-tab="databank">Data Bank (12)</button>
-            <button class="nav-pill" data-tab="vault">MP Vault (23)</button>
-            <button class="nav-pill" data-tab="map">MP Map (55)</button>
-            <button class="nav-pill" data-tab="drainage">Drainage (8)</button>
-          </nav>
-        </div></div>
       </div>
     </div>
-  </header>
-
-  <!-- Collapsible Stats & Persistence Bar -->
-  <div id="statsBar" class="comic-panel stats-bar hidden">
-    <div class="stat-chips" id="statsChips"></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button class="comic-btn sm" id="btnExport">⬇ Export JSON</button>
-      <label class="comic-btn sm" style="cursor:pointer;">⬆ Import JSON<input type="file" id="inpImport" accept=".json" class="hidden" /></label>
-      <button class="comic-btn sm bad" id="btnResetModal">↺ Reset</button>
+    <div class="subnav-bar" id="subNavBar">
+      <div class="subnav-inner" id="subNavInner"></div>
     </div>
-  </div>
+    <div class="mp-tribal-band" aria-hidden="true"></div>
+  </header>
 
   <main class="wrap" id="appRoot">
     <!-- ==================== TAB 0: 4-DAY JUMPSTARTER & VISUAL ATLAS ==================== -->
@@ -3127,6 +3988,14 @@
 
     <!-- ==================== TAB 4: TRENDS & WEAK-UNIT RADAR ==================== -->
     <section id="tab-trends" class="hidden">
+      <div id="statsBar" class="comic-panel mastery-backup-card">
+        <div class="stat-chips" id="statsChips"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="comic-btn sm" id="btnExport">⬇ Export JSON</button>
+          <label class="comic-btn sm" style="cursor:pointer;">⬆ Import JSON<input type="file" id="inpImport" accept=".json" class="hidden" /></label>
+          <button type="button" class="comic-btn sm bad" id="btnResetModal">↺ Reset</button>
+        </div>
+      </div>
       <div class="comic-panel tab-hero-col col-row" data-collapse-id="trends-hero">
         <div class="col-head" data-col-toggle="trends-hero" role="button" tabindex="0" aria-expanded="true">
           <div class="col-head-main">
@@ -3225,142 +4094,180 @@
 
         <!-- ==================== TAB 7: LAYERED INTERACTIVE MP MAP (55 DISTRICTS + 51 SITES) ==================== -->
     <section id="tab-map" class="hidden">
-      <div class="comic-panel map-theme-shell col-row" data-collapse-id="map-themes">
-        <div class="col-head" data-col-toggle="map-themes" role="button" tabindex="0" aria-expanded="true">
-          <div class="col-head-main">
-            <span class="map-grp-label">THEME</span>
-            <span class="col-summary-pill" id="mapThemeSummary">Divisions</span>
-          </div>
-          <div class="col-head-actions map-action-strip">
-            <button class="comic-btn sm" id="btnMapDrawerToggle" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-3px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Layers &amp; UI</button>
-            <button class="comic-btn sm" id="btnTropicStepperToggle">☀ Tropic W→E</button>
-            <button class="comic-btn sm yellow" id="btnMapQuizToggle">🎯 Quiz</button>
-            <button class="comic-btn sm" id="btnMapFullStage">⛶ Full-Stage</button>
-            <button type="button" class="col-toggle-btn" aria-label="Toggle theme row" aria-expanded="true"><svg class="col-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-          </div>
-        </div>
-        <div class="col-body"><div class="col-inner">
-          <div class="map-theme-strip" id="mapLayerBtns">
-            <button class="comic-btn sm active" data-mode="divisions">Divisions</button>
-            <button class="comic-btn sm" data-mode="physio">Physio</button>
-            <button class="comic-btn sm" data-mode="tropic">Tropic</button>
-            <button class="comic-btn sm" data-mode="st">ST %</button>
-            <button class="comic-btn sm" data-mode="pvtg">Tribes</button>
-            <button class="comic-btn sm" data-mode="borders">Borders</button>
-            <button class="comic-btn sm" data-mode="isfr">ISFR</button>
-            <button class="comic-btn sm" data-mode="pyqheat">🔥 PYQ Heat</button>
-            <button class="comic-btn sm" data-mode="history">History</button>
-            <button class="comic-btn sm" data-mode="culture">Culture</button>
-            <button class="comic-btn sm" data-mode="economy">Economy</button>
-          </div>
-        </div></div>
-
-        <!-- Collapsible Layers & UI Drawer -->
-        <div id="mapLayersDrawer" class="map-drawer hidden">
-          <div class="map-drawer-grp">
-            <h5>Map Overlays</h5>
-            <div class="map-toggle-grid" id="mapOverlayBtns">
-              <button class="comic-btn sm" data-ov="lines">Tropic &amp; IST</button>
-              <button class="comic-btn sm" data-ov="rivers">Rivers (9)</button>
-              <button class="comic-btn sm" data-ov="riverAnim">Flow Anim</button>
-              <button class="comic-btn sm" data-ov="labels">District Labels</button>
-              <button class="comic-btn sm" data-ov="states">Neighbor States</button>
-              <button class="comic-btn sm" data-ov="new2023">★ 2023 Splits (3)</button>
-              <button class="comic-btn sm" data-ov="divMesh">Division Mesh</button>
-              <button class="comic-btn sm" data-ov="blank">Blank Recall</button>
-            </div>
-          </div>
-          <div class="map-drawer-grp">
-            <h5>Geo Pins (51 Sites)</h5>
-            <div class="map-toggle-grid" id="mapPinBtns">
-              <button class="comic-btn sm" data-pinlayer="history"><span class="layer-swatch" style="background:#d97706"></span>History (13)</button>
-              <button class="comic-btn sm" data-pinlayer="geo"><span class="layer-swatch triangle" style="color:#2563eb"></span>Peaks/Dams (8)</button>
-              <button class="comic-btn sm" data-pinlayer="wildlife"><span class="layer-swatch ring" style="border-color:#059669"></span>Wildlife (10)</button>
-              <button class="comic-btn sm" data-pinlayer="minerals"><span class="layer-swatch diamond" style="background:#7c3aed"></span>Minerals (5)</button>
-              <button class="comic-btn sm" data-pinlayer="economy"><span class="layer-swatch diamond" style="background:#0284c7"></span>Economy (9)</button>
-              <button class="comic-btn sm" data-pinlayer="tribes"><span class="layer-swatch circle" style="background:#e11d48"></span>Tribes (6)</button>
-              <button class="comic-btn sm" id="btnMapPinsAll">All</button>
-              <button class="comic-btn sm" id="btnMapPinsClear">Clear</button>
-            </div>
-          </div>
-          <div class="map-drawer-grp">
-            <h5>UI Elements</h5>
-            <div class="map-toggle-grid" id="mapUiBtns">
-              <button class="comic-btn sm" data-ui="legend">Legend Bar</button>
-              <button class="comic-btn sm" data-ui="zoom">Zoom Buttons</button>
-              <button class="comic-btn sm" data-ui="dossier">Dossier Sidebar</button>
-              <button class="comic-btn sm" id="btnMapResetAll">↺ Reset View</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tropic of Cancer W->E Stepper Bar -->
-        <div id="tropicStepperBar" class="tropic-stepper-bar hidden">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="comic-badge" style="background:#DC2626;color:#fff;">23.5°N W → E</span>
-            <strong id="tropicStepText" style="font-size:12.5px;">1 / 14 — Ratlam</strong>
-            <span class="dos-meta-pill" style="background:#FEE2E2;color:#991B1B;border-color:#DC2626;">TRAP: Shajapur excluded (2013 split)</span>
-          </div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button class="comic-btn sm" id="btnTropicPrev">◀ Prev</button>
-            <button class="comic-btn sm yellow" id="btnTropicPlay">▶ Play</button>
-            <button class="comic-btn sm" id="btnTropicNext">Next ▶</button>
-            <button class="comic-btn sm" id="btnTropicReset">↺ Reset</button>
-          </div>
-        </div>
-
-        <!-- Map Quiz Banner (Enrichment #5) -->
-        <div id="mapQuizBar" class="hidden" style="margin-top:10px;padding:10px 12px;background:var(--comic-yellow-bg);border:2px solid var(--ink);border-radius:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div>
-              <span class="comic-badge" style="background:var(--comic-red);color:#fff;">ENRICHMENT #5 • MAP QUIZ</span>
-              <span style="font-weight:800;font-size:13px;margin-left:8px;" id="mqStreak">Streak: 0 | Best: 0</span>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="comic-btn sm" id="btnMqSkip">Skip Clue →</button>
-              <button class="comic-btn sm" id="btnMqHint">💡 Reveal District</button>
-            </div>
-          </div>
-          <p id="mqClue" style="font-size:14.5px;font-weight:800;margin-top:8px;color:var(--text-primary);"></p>
-          <p id="mqFeedback" style="font-size:12.5px;font-weight:700;margin-top:4px;"></p>
-        </div>
-      </div>
-
+      <div class="map-mobile-backdrop" id="mapMobileBackdrop"></div>
       <div class="map-layout" id="mapLayout">
-        <div class="map-stage" id="mapStage">
-          <div id="mapStatus" style="padding:16px;font-weight:800;font-size:13px;text-align:center;">Loading real Madhya Pradesh district boundaries (TopoJSON)...</div>
-          <div class="map-zoom-fabs" id="mapZoomFabs">
-            <button id="btnZoomIn" title="Zoom In">+</button>
-            <button id="btnZoomOut" title="Zoom Out">−</button>
-            <button id="btnZoomReset" title="Reset View">↺</button>
+        <!-- Col 1: Left Theme Rail (slide-in drawer on mobile) -->
+        <aside class="map-theme-rail" id="mapThemeRail" aria-label="Map Themes">
+          <div class="map-rail-hdr">
+            <span class="map-rail-title">◆ Map Themes</span>
+            <button type="button" class="map-rail-close" id="btnCloseMobileThemes" aria-label="Close themes">✕</button>
           </div>
-          <svg id="mpSvg" class="map-svg" viewBox="0 0 800 540" aria-label="Interactive Layered Madhya Pradesh Map"></svg>
-          <div id="mapTooltip" class="map-tooltip"></div>
+          <div id="mapLayerBtns">
+            <button type="button" class="comic-btn sm active" data-mode="divisions">Divisions</button>
+            <button type="button" class="comic-btn sm" data-mode="physio">Physiography</button>
+            <button type="button" class="comic-btn sm" data-mode="tropic">Tropic of Cancer</button>
+            <button type="button" class="comic-btn sm" data-mode="st">ST Population %</button>
+            <button type="button" class="comic-btn sm" data-mode="pvtg">Tribes &amp; PVTGs</button>
+            <button type="button" class="comic-btn sm" data-mode="borders">State Borders</button>
+            <button type="button" class="comic-btn sm" data-mode="isfr">ISFR Forest</button>
+            <button type="button" class="comic-btn sm" data-mode="pyqheat">PYQ Heat</button>
+            <button type="button" class="comic-btn sm" data-mode="history">History</button>
+            <button type="button" class="comic-btn sm" data-mode="culture">Culture &amp; GI</button>
+            <button type="button" class="comic-btn sm" data-mode="economy">Economy</button>
+          </div>
+          <div class="map-rail-actions">
+            <button type="button" class="comic-btn sm" id="btnTropicStepperToggle">☀ Tropic W→E</button>
+            <button type="button" class="comic-btn sm yellow" id="btnMapQuizToggle">🎯 Quiz</button>
+          </div>
+        </aside>
+
+        <!-- Col 2: Center Dominant Map Stage with Floating Overlays -->
+        <div class="map-stage" id="mapStage">
+          <div id="mapStatus" style="padding:16px;font-weight:700;font-size:13px;text-align:center;">Loading real Madhya Pradesh district boundaries (TopoJSON)...</div>
+
+          <!-- Mobile-only top triggers -->
+          <div class="map-mobile-bar">
+            <button type="button" class="map-mobile-pill" id="btnMobileMapThemes">◆ <span id="mapThemeSummary">Divisions</span></button>
+            <button type="button" class="map-mobile-pill primary" id="btnMobileMapDossier">Dossier</button>
+          </div>
+
+          <!-- Top-Left Floating Legend -->
           <div id="mapLegend" class="map-legend-bar"></div>
+
+          <!-- Top-Right Floating Zoom & Full-Stage -->
+          <div class="map-zoom-fabs" id="mapZoomFabs">
+            <button type="button" id="btnZoomIn" title="Zoom In" aria-label="Zoom In">+</button>
+            <button type="button" id="btnZoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
+            <button type="button" id="btnZoomReset" title="Reset View" aria-label="Reset View">↺</button>
+            <button type="button" id="btnMapFullStage" title="Toggle Dossier" aria-label="Toggle Dossier">⛶</button>
+          </div>
+
+          <!-- Top-Center Floating Banners (Tropic Stepper & Quiz) -->
+          <div class="map-float-banners">
+            <div id="tropicStepperBar" class="tropic-stepper-bar hidden">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="comic-badge" style="background:var(--accent);color:#FFFDF8;border-color:transparent;">23.5°N W→E</span>
+                <strong id="tropicStepText" style="font-size:12px;">1 / 14 — Ratlam</strong>
+                <span class="dos-meta-pill" style="background:var(--bad-bg);color:var(--bad-tx);border-color:var(--bad-bd);">Trap: Shajapur out</span>
+              </div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;">
+                <button type="button" class="comic-btn sm" id="btnTropicPrev">◀ Prev</button>
+                <button type="button" class="comic-btn sm yellow" id="btnTropicPlay">▶ Play</button>
+                <button type="button" class="comic-btn sm" id="btnTropicNext">Next ▶</button>
+                <button type="button" class="comic-btn sm" id="btnTropicReset">↺ Reset</button>
+              </div>
+            </div>
+
+            <div id="mapQuizBar" class="hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="comic-badge" style="background:var(--accent);color:#FFFDF8;border-color:transparent;">Map Quiz</span>
+                  <span style="font-weight:700;font-size:12px;" id="mqStreak">Streak: 0 | Best: 0</span>
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="comic-btn sm" id="btnMqSkip">Skip →</button>
+                  <button type="button" class="comic-btn sm" id="btnMqHint">Reveal</button>
+                </div>
+              </div>
+              <p id="mqClue" style="font-size:13px;font-weight:700;margin-top:5px;color:var(--text-primary);"></p>
+              <p id="mqFeedback" style="font-size:11.5px;font-weight:600;margin-top:3px;"></p>
+            </div>
+          </div>
+
+          <svg id="mpSvg" class="map-svg" viewBox="0 0 800 540" aria-label="Interactive Layered Madhya Pradesh Map"></svg>
+
+          <!-- Subtle MP Tribal Compass Rose Watermark -->
+          <svg class="mp-compass-rose" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="1"/>
+            <polygon points="50,6 56,44 94,50 56,56 50,94 44,56 6,50 44,44" fill="currentColor" opacity="0.25"/>
+            <polygon points="50,12 54,46 50,50 46,46" fill="currentColor"/>
+            <polygon points="50,88 54,54 50,50 46,54" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="50" y="5" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor">N</text>
+          </svg>
+
+          <div id="mapTooltip" class="map-tooltip"></div>
+
+          <!-- Bottom-Center Floating Overlays Dock + Upward Layers Drawer -->
+          <div class="map-float-dock-wrap" id="mapDockWrap">
+            <div id="mapLayersDrawer" class="map-drawer hidden">
+              <div class="map-drawer-grp">
+                <h5>Map Overlays</h5>
+                <div class="map-toggle-grid" id="mapOverlayBtns">
+                  <button type="button" class="comic-btn sm" data-ov="lines">Tropic &amp; IST</button>
+                  <button type="button" class="comic-btn sm" data-ov="rivers">Rivers (9)</button>
+                  <button type="button" class="comic-btn sm" data-ov="riverAnim">Flow Anim</button>
+                  <button type="button" class="comic-btn sm" data-ov="labels">District Labels</button>
+                  <button type="button" class="comic-btn sm" data-ov="states">Neighbor States</button>
+                  <button type="button" class="comic-btn sm" data-ov="new2023">★ 2023 Splits</button>
+                  <button type="button" class="comic-btn sm" data-ov="divMesh">Division Mesh</button>
+                  <button type="button" class="comic-btn sm" data-ov="blank">Blank Recall</button>
+                </div>
+              </div>
+              <div class="map-drawer-grp">
+                <h5>Geo Pins (51 Sites)</h5>
+                <div class="map-toggle-grid" id="mapPinBtns">
+                  <button type="button" class="comic-btn sm" data-pinlayer="history"><span class="layer-swatch" style="background:#d97706"></span>History (13)</button>
+                  <button type="button" class="comic-btn sm" data-pinlayer="geo"><span class="layer-swatch triangle" style="color:#2563eb"></span>Peaks/Dams (8)</button>
+                  <button type="button" class="comic-btn sm" data-pinlayer="wildlife"><span class="layer-swatch ring" style="border-color:#059669"></span>Wildlife (10)</button>
+                  <button type="button" class="comic-btn sm" data-pinlayer="minerals"><span class="layer-swatch diamond" style="background:#7c3aed"></span>Minerals (5)</button>
+                  <button type="button" class="comic-btn sm" data-pinlayer="economy"><span class="layer-swatch diamond" style="background:#0284c7"></span>Economy (9)</button>
+                  <button type="button" class="comic-btn sm" data-pinlayer="tribes"><span class="layer-swatch circle" style="background:#e11d48"></span>Tribes (6)</button>
+                  <button type="button" class="comic-btn sm" id="btnMapPinsAll">All</button>
+                  <button type="button" class="comic-btn sm" id="btnMapPinsClear">Clear</button>
+                </div>
+              </div>
+              <div class="map-drawer-grp">
+                <h5>Display</h5>
+                <div class="map-toggle-grid" id="mapUiBtns">
+                  <button type="button" class="comic-btn sm" data-ui="legend">Legend</button>
+                  <button type="button" class="comic-btn sm" data-ui="zoom">Zoom</button>
+                  <button type="button" class="comic-btn sm" data-ui="dossier">Dossier</button>
+                  <button type="button" class="comic-btn sm" id="btnMapResetAll">↺ Reset View</button>
+                </div>
+              </div>
+            </div>
+            <div class="map-float-dock" id="mapQuickDock">
+              <button type="button" class="dock-pill" data-quick-ov="lines">Tropic</button>
+              <button type="button" class="dock-pill" data-quick-ov="rivers">Rivers</button>
+              <button type="button" class="dock-pill" data-quick-ov="labels">Labels</button>
+              <button type="button" class="dock-pill" data-quick-ov="new2023">2023</button>
+              <button type="button" class="dock-pill" data-quick-ov="blank">Recall</button>
+              <span class="dock-sep" aria-hidden="true"></span>
+              <button type="button" class="dock-layers-btn" id="btnMapDrawerToggle" aria-expanded="false">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                Layers &amp; Pins
+              </button>
+            </div>
+          </div>
         </div>
 
+        <!-- Col 3: Right District Dossier (slide-up bottom sheet on mobile) -->
         <aside class="comic-panel dossier-panel" id="districtDossier">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <span class="comic-badge" id="dosDiv">BHOPAL DIVISION</span>
-            <span style="font-size:11px;font-weight:800;color:var(--text-muted);" id="dosTypeLbl">District Dossier</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);" id="dosTypeLbl">District Dossier</span>
+              <button type="button" class="dossier-mobile-close" id="btnCloseMobileDossier" aria-label="Close dossier">✕</button>
+            </div>
           </div>
-          <h2 id="dosTitle" style="font-size:20px;font-weight:900;margin-top:6px;">Bhopal</h2>
+          <h2 id="dosTitle" style="font-size:21px;font-weight:800;margin-top:6px;">Bhopal</h2>
           <div id="dosMetaPills" class="dos-meta-pills"></div>
-          <p id="dosIsfr" style="font-size:12px;font-weight:700;color:var(--comic-green);margin:3px 0 8px;"></p>
+          <p id="dosIsfr" style="font-size:12px;font-weight:700;color:var(--forest);margin:3px 0 8px;"></p>
           <div id="dosGallery" class="dos-gallery hidden"></div>
           <div id="dosLayers"></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-            <button class="comic-btn primary" id="btnJumpDistPyq" style="flex:1;justify-content:center;">🔍 Filter PYQs</button>
-            <button class="comic-btn sm yellow hidden" id="btnJumpVaultCard">📘 Open Vault Note →</button>
+            <button type="button" class="comic-btn primary" id="btnJumpDistPyq" style="flex:1;justify-content:center;">Filter PYQs</button>
+            <button type="button" class="comic-btn sm yellow hidden" id="btnJumpVaultCard">Open Vault Note →</button>
           </div>
-          <div style="margin-top:14px;border-top:1.5px dashed var(--ink);padding-top:10px;">
+          <div style="margin-top:14px;border-top:1px dashed var(--border-strong);padding-top:10px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <span style="font-size:11px;font-weight:900;text-transform:uppercase;color:var(--text-muted);">Search 51 Sites, 9 Rivers &amp; 55 Districts</span>
-              <span style="font-size:10.5px;font-weight:800;color:var(--text-muted);" id="dirCountLbl"></span>
+              <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">51 Sites, 9 Rivers &amp; 55 Districts</span>
+              <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);" id="dirCountLbl"></span>
             </div>
-            <input type="text" id="distQuickSearch" placeholder="e.g., Narmada, Bhimbetka, Mauganj, Panna..." style="width:100%;padding:5px 8px;border:1.5px solid var(--ink);border-radius:7px;background:var(--bg-elev);color:var(--text-primary);font-size:12px;" />
+            <input type="text" id="distQuickSearch" placeholder="e.g., Narmada, Bhimbetka, Mauganj, Panna..." style="width:100%;padding:6px 10px;font-size:12px;" />
             <div class="dir-list" id="dirSiteList"></div>
-            <div style="font-size:10.5px;font-weight:900;text-transform:uppercase;color:var(--text-muted);margin:10px 0 4px;">Quick-Jump All 55 Districts</div>
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:10px 0 4px;">Quick-Jump All 55 Districts</div>
             <div class="dist-chip-list" id="distChipList"></div>
           </div>
         </aside>
@@ -3455,6 +4362,22 @@
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
         <button class="comic-btn sm" id="btnResetAnsOnly">Reset Answers Only</button>
         <button class="comic-btn sm bad" id="btnResetFull">Full Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Command Palette Modal -->
+  <div id="cmdPaletteModal" class="cmd-backdrop hidden" role="dialog" aria-modal="true" aria-label="Search MPPSC Atlas">
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="cmdInput" placeholder="Jump to district, river, tribe, fort, syllabus topic, or PYQ..." autocomplete="off" />
+        <button type="button" class="cmd-close-btn" id="btnCmdClose" aria-label="Close search">✕</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <span>55 districts · 51 pins · 8 rivers · 23 vault · 175 syllabus · 900 PYQs</span>
+        <span>MPPSC Atlas</span>
       </div>
     </div>
   </div>
@@ -3997,7 +4920,7 @@
       document.documentElement.classList.toggle('dark', !!state.dark);
       document.getElementById('btnTheme').textContent = state.dark ? '☀ Light Theme' : '☾ Dark Theme';
       const mtc = document.getElementById('metaThemeColor');
-      if (mtc) mtc.setAttribute('content', state.dark ? '#0D111D' : '#F5F2E8');
+      if (mtc) mtc.setAttribute('content', state.dark ? '#14110F' : '#F7F1E6');
       if (state.tab === 'trends') renderAllCharts();
       if (state.tab === 'map' && mpGeoFeatures) renderMapLayers();
     }
@@ -4557,7 +5480,7 @@
         const lbtHtml = r.lbt.map(t => `<span class="drain-trib-pill">${t}</span>`).join('<span style="color:var(--text-muted);">&rarr;</span>');
         const factsHtml = r.facts.map(f => `<li>${f}</li>`).join('');
         return `
-          <article class="drain-card basin-${r.basin}">
+          <article class="drain-card basin-${r.basin}" id="drain-card-${r.slug}">
             <div class="drain-card-hdr">
               <div class="drain-title-wrap">
                 <span class="drain-num">${r.num}</span>
@@ -4595,17 +5518,71 @@
       });
     }
 
+    const PILLARS = {
+      practice: {
+        label: 'Practice',
+        tabs: [
+          { id: 'pyq', label: 'PYQ Bank · 900' },
+          { id: 'themebank', label: 'Theme Bank · 450' },
+          { id: 'drill', label: '2027 Drill · 25' }
+        ]
+      },
+      atlas: {
+        label: 'Atlas',
+        tabs: [
+          { id: 'map', label: 'MP Map · 55' },
+          { id: 'drainage', label: 'Drainage · 8' }
+        ]
+      },
+      vault: {
+        label: 'Vault',
+        tabs: [
+          { id: 'jumpstarter', label: 'Jumpstarter · 4-Day' },
+          { id: 'syllabus', label: 'Syllabus · 10' },
+          { id: 'vault', label: 'MP Vault · 23' }
+        ]
+      },
+      memory: {
+        label: 'Memory',
+        tabs: [
+          { id: 'traps', label: 'Trap Arena · 24' },
+          { id: 'databank', label: 'Data Bank · 12' }
+        ]
+      },
+      mastery: {
+        label: 'Mastery',
+        tabs: [
+          { id: 'trends', label: 'Trends & Radar' }
+        ]
+      }
+    };
+    const TAB_TO_PILLAR = {};
+    Object.entries(PILLARS).forEach(([pk, pv]) => pv.tabs.forEach(t => { TAB_TO_PILLAR[t.id] = pk; }));
+    const pillarLastTab = { practice: 'pyq', atlas: 'map', vault: 'vault', memory: 'traps', mastery: 'trends' };
+
+    function renderSubNav(pillarKey, activeTab) {
+      const bar = document.getElementById('subNavBar');
+      const inner = document.getElementById('subNavInner');
+      if (!bar || !inner) return;
+      const p = PILLARS[pillarKey];
+      if (!p || p.tabs.length <= 1) { bar.classList.add('hidden'); inner.innerHTML = ''; return; }
+      bar.classList.remove('hidden');
+      inner.innerHTML = p.tabs.map(t => `<button type="button" class="subnav-pill${t.id === activeTab ? ' active' : ''}" data-subtab="${t.id}">${t.label}</button>`).join('');
+      inner.querySelectorAll('.subnav-pill').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.subtab));
+      });
+    }
+
     function switchTab(tab) {
+      if (!TAB_TO_PILLAR[tab]) tab = 'pyq';
       state.tab = tab;
       saveState();
-      let activeNavLbl = '';
-      document.querySelectorAll('#mainNav .nav-pill').forEach(b => {
-        const on = b.dataset.tab === tab;
-        b.classList.toggle('active', on);
-        if (on) activeNavLbl = b.textContent.trim();
+      const pillar = TAB_TO_PILLAR[tab] || 'practice';
+      pillarLastTab[pillar] = tab;
+      document.querySelectorAll('#pillarNav .pillar-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.pillar === pillar);
       });
-      const ncb = document.getElementById('btnNavCycle');
-      if (ncb && activeNavLbl) ncb.textContent = activeNavLbl;
+      renderSubNav(pillar, tab);
       let activeEl = null;
       ['jumpstarter','syllabus','pyq','themebank','drill','traps','trends','databank','vault','map','drainage'].forEach(t => {
         const el = document.getElementById('tab-' + t);
@@ -5788,11 +6765,16 @@
       document.querySelectorAll('#mapUiBtns button[data-ui]').forEach(b => {
         b.classList.toggle('active', ui[b.dataset.ui] !== false);
       });
+      document.querySelectorAll('#mapQuickDock button[data-quick-ov]').forEach(b => {
+        b.classList.toggle('active', !!ov[b.dataset.quickOv]);
+      });
       const fullStage = ui.dossier === false;
       document.getElementById('mapLayout').classList.toggle('full-stage', fullStage);
       document.getElementById('mapStage').classList.toggle('full-stage', fullStage);
-      document.getElementById('btnMapFullStage').classList.toggle('active', fullStage);
-      document.getElementById('btnMapFullStage').textContent = fullStage ? '◧ Show Sidebar' : '⛶ Full-Stage';
+      const fsBtn = document.getElementById('btnMapFullStage');
+      fsBtn.classList.toggle('active', fullStage);
+      fsBtn.textContent = fullStage ? '◧' : '⛶';
+      fsBtn.title = fullStage ? 'Show District Dossier' : 'Expand Map Canvas';
       document.getElementById('mapZoomFabs').classList.toggle('hidden', ui.zoom === false);
       document.getElementById('btnTropicStepperToggle').classList.toggle('active', tropicStepOn);
     }
@@ -6111,6 +7093,7 @@
         showToast(`${distName} (${d ? d.div + ' Div' : ''} • ${pyqC} PYQs)`);
       }
       renderDistrictDossier(distName);
+      openMobileMapDossier();
     }
 
     function renderMapQuiz() {
@@ -6253,6 +7236,7 @@
                 renderMapLayers();
               } else {
                 renderRiverDossier(r.name);
+                openMobileMapDossier();
               }
             });
 
@@ -6357,6 +7341,7 @@
                 activeRiverName = null;
                 renderBorderStateDossier(st.code);
                 renderMapLayers();
+                openMobileMapDossier();
               }
             });
           ng.append('rect').attr('x', -w / 2).attr('y', -9).attr('width', w).attr('height', 18).attr('rx', 9);
@@ -6401,6 +7386,7 @@
             ev.stopPropagation();
             renderPinDossier(pin);
             renderMapDirectory();
+            openMobileMapDossier();
           });
         });
       }
@@ -6494,38 +7480,89 @@
     
 
     // ==================== GLOBAL EVENTS & KEYBOARD SHORTCUTS ====================
-    document.querySelectorAll('#mainNav .nav-pill').forEach(b => b.addEventListener('click', () => {
-      switchTab(b.dataset.tab);
-      const nw = document.getElementById('navCompactWrap');
-      const ng = document.getElementById('btnNavGt');
-      if (nw) nw.classList.add('is-collapsed');
-      if (ng) ng.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('#pillarNav .pillar-btn').forEach(b => b.addEventListener('click', () => {
+      const pk = b.dataset.pillar;
+      const target = pillarLastTab[pk] || (PILLARS[pk] && PILLARS[pk].tabs[0].id) || 'pyq';
+      switchTab(target);
     }));
-    (function () {
-      const nw = document.getElementById('navCompactWrap');
-      const ng = document.getElementById('btnNavGt');
-      const nc = document.getElementById('btnNavCycle');
-      if (ng && nw) {
-        ng.addEventListener('click', () => {
-          const collapsed = nw.classList.toggle('is-collapsed');
-          ng.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        });
-      }
-      if (nc) {
-        nc.addEventListener('click', () => {
-          const pills = Array.from(document.querySelectorAll('#mainNav .nav-pill'));
-          const idx = pills.findIndex(p => p.classList.contains('active'));
-          const next = pills[(idx + 1) % pills.length];
-          if (next) switchTab(next.dataset.tab);
-          nc.classList.remove('anim-pop');
-          void nc.offsetWidth;
-          nc.classList.add('anim-pop');
-          nc.addEventListener('animationend', () => nc.classList.remove('anim-pop'), { once: true });
-        });
-      }
-    })();
     document.getElementById('btnTheme').addEventListener('click', () => { state.dark = !state.dark; saveState(); applyTheme(); });
-    document.getElementById('btnStatsToggle').addEventListener('click', () => document.getElementById('statsBar').classList.toggle('hidden'));
+    document.getElementById('btnStatsToggle').addEventListener('click', () => switchTab('trends'));
+
+    // Mobile Map Drawers (Theme Rail & Slide-Over Dossier)
+    function closeMobileMapDrawers() {
+      const tr = document.getElementById('mapThemeRail');
+      const ds = document.getElementById('districtDossier');
+      const bd = document.getElementById('mapMobileBackdrop');
+      if (tr) tr.classList.remove('mobile-open');
+      if (ds) ds.classList.remove('mobile-open');
+      if (bd) bd.classList.remove('open');
+    }
+    function openMobileMapDossier() {
+      if (window.innerWidth > 960) return;
+      const ds = document.getElementById('districtDossier');
+      const tr = document.getElementById('mapThemeRail');
+      const bd = document.getElementById('mapMobileBackdrop');
+      if (tr) tr.classList.remove('mobile-open');
+      if (ds) ds.classList.add('mobile-open');
+      if (bd) bd.classList.add('open');
+    }
+    document.getElementById('btnMobileMapThemes').addEventListener('click', () => {
+      const tr = document.getElementById('mapThemeRail');
+      const ds = document.getElementById('districtDossier');
+      const bd = document.getElementById('mapMobileBackdrop');
+      if (ds) ds.classList.remove('mobile-open');
+      if (tr) tr.classList.add('mobile-open');
+      if (bd) bd.classList.add('open');
+    });
+    document.getElementById('btnMobileMapDossier').addEventListener('click', openMobileMapDossier);
+    document.getElementById('btnCloseMobileThemes').addEventListener('click', closeMobileMapDrawers);
+    document.getElementById('btnCloseMobileDossier').addEventListener('click', closeMobileMapDrawers);
+    document.getElementById('mapMobileBackdrop').addEventListener('click', closeMobileMapDrawers);
+
+    // Floating quick dock overlay toggles
+    document.querySelectorAll('#mapQuickDock button[data-quick-ov]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.mapOverlays = Object.assign({ lines: true, rivers: true, riverAnim: true, labels: false, states: true, new2023: true, divMesh: true, blank: false }, state.mapOverlays);
+        state.mapOverlays[b.dataset.quickOv] = !state.mapOverlays[b.dataset.quickOv];
+        saveState(); recolorMap();
+      });
+    });
+
+    // Close map Layers & Pins popover on outside click
+    document.addEventListener('click', (e) => {
+      const dr = document.getElementById('mapLayersDrawer');
+      const bt = document.getElementById('btnMapDrawerToggle');
+      if (dr && !dr.classList.contains('hidden') && !e.target.closest('#mapDockWrap')) {
+        dr.classList.add('hidden');
+        if (bt) { bt.setAttribute('aria-expanded', 'false'); bt.classList.remove('active'); }
+      }
+    });
+
+    // Auto-close mobile theme rail when selecting a theme on narrow screens
+    document.querySelectorAll('#mapLayerBtns button[data-mode]').forEach(b => {
+      b.addEventListener('click', () => { if (window.innerWidth <= 960) closeMobileMapDrawers(); });
+    });
+
+    // Modal backdrop outside-click & Escape hygiene for all modals
+    ['modalShortcuts', 'modalReset', 'modalSyllabus'].forEach(mid => {
+      const el = document.getElementById(mid);
+      if (el) el.addEventListener('click', (e) => { if (e.target === el) el.classList.add('hidden'); });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['modalShortcuts', 'modalReset'].forEach(mid => {
+          const el = document.getElementById(mid);
+          if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
+        });
+        const dr = document.getElementById('mapLayersDrawer');
+        const bt = document.getElementById('btnMapDrawerToggle');
+        if (dr && !dr.classList.contains('hidden')) {
+          dr.classList.add('hidden');
+          if (bt) { bt.setAttribute('aria-expanded', 'false'); bt.classList.remove('active'); }
+        }
+        closeMobileMapDrawers();
+      }
+    });
     document.getElementById('btnShortcuts').addEventListener('click', () => document.getElementById('modalShortcuts').classList.remove('hidden'));
     document.getElementById('btnResetModal').addEventListener('click', () => document.getElementById('modalReset').classList.remove('hidden'));
     document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.close).classList.add('hidden')));
@@ -8603,10 +9640,239 @@
 
       // Support ?tab= query param for PWA shortcuts
       const qp = new URLSearchParams(location.search).get('tab');
-      const validTabs = ['jumpstarter','pyq','themebank','drill','traps','trends','databank','vault','map'];
+      const validTabs = ['jumpstarter','syllabus','pyq','themebank','drill','traps','trends','databank','vault','map','drainage'];
       if (qp && validTabs.includes(qp)) {
         state.tab = qp;
       }
+    })();
+
+    // ==================== UPGRADE #3: GLOBAL COMMAND PALETTE ====================
+    (function setupCommandPalette() {
+      const modal = document.getElementById('cmdPaletteModal');
+      const input = document.getElementById('cmdInput');
+      const resultsEl = document.getElementById('cmdResults');
+      const btnOpen = document.getElementById('btnCmdPalette');
+      const btnClose = document.getElementById('btnCmdClose');
+      if (!modal || !input || !resultsEl) return;
+
+      let activeIdx = 0;
+      let currentItems = [];
+
+      function detectThemeFromQuery(q) {
+        if (/\b(isfr|forest|canopy|tree)\b/i.test(q)) return 'isfr';
+        if (/\b(tribe|tribal|bhil|gond|baiga|bharia|sahariya|korku|kol|pvtg)\b/i.test(q)) return 'pvtg';
+        if (/\b(tropic|cancer|23\.5)\b/i.test(q)) return 'tropic';
+        if (/\b(border|neighbor|up|rj|mh|cg|gj)\b/i.test(q)) return 'borders';
+        if (/\b(history|fort|stupa|rock|cave|dynasty|edict|khajuraho|sanchi|bhimbetka)\b/i.test(q)) return 'history';
+        if (/\b(culture|gi|odop|dance|fair|festival|gharana|painting|gond art)\b/i.test(q)) return 'culture';
+        if (/\b(economy|mineral|power|diamond|coal|copper|soybean|industrial)\b/i.test(q)) return 'economy';
+        return null;
+      }
+
+      const QUICK_JUMPS = [
+        { type: 'district', tag: 'District', title: 'Bhopal', sub: 'Capital · Lakes, Van Vihar & Taj-ul-Masajid', run: () => jumpDistrict('Bhopal') },
+        { type: 'district', tag: 'ISFR', title: 'Balaghat · #1 Forest & Copper', sub: 'Opens MP Map on ISFR Forest theme', run: () => jumpDistrict('Balaghat', 'isfr') },
+        { type: 'pin', tag: 'Site', title: 'Bhimbetka Rock Shelters', sub: 'UNESCO Paleolithic–Mesolithic · Raisen', run: () => jumpPinByName('Bhimbetka') },
+        { type: 'river', tag: 'River', title: 'Narmada River System', sub: 'Drainage schematic · RBT/LBT order & mnemonic', run: () => jumpRiver('narmada') },
+        { type: 'district', tag: 'Tribes', title: 'Mandla & Dindori · Baiga Belt', sub: 'Opens MP Map on Tribes & PVTGs theme', run: () => jumpDistrict('Mandla', 'pvtg') },
+        { type: 'vault', tag: 'Vault', title: '2027 Predictable Drill (25)', sub: 'High-probability MPPSC 2027 practice set', run: () => switchTab('drill') },
+        { type: 'syllabus', tag: 'Atlas', title: 'Trap Arena · 24 Look-Alike Duels', sub: 'Confusable MPPSC examiner traps', run: () => switchTab('traps') }
+      ];
+
+      function jumpDistrict(name, modeOverride) {
+        if (modeOverride) state.mapMode = modeOverride;
+        activeBorderState = null; activeRiverName = null;
+        switchTab('map');
+        syncMapControls();
+        if (mpGeoFeatures) renderMapLayers();
+        renderDistrictDossier(name);
+        openMobileMapDossier();
+      }
+      function jumpPinByName(namePart) {
+        const pin = (MAP_PINS || []).find(p => p.name.toLowerCase().includes(namePart.toLowerCase()));
+        if (!pin) return jumpDistrict('Raisen', 'history');
+        state.mapPinLayers = state.mapPinLayers || {};
+        state.mapPinLayers[pin.layer] = true;
+        switchTab('map');
+        syncMapControls();
+        if (mpGeoFeatures) renderMapLayers();
+        renderPinDossier(pin);
+        openMobileMapDossier();
+      }
+      function jumpRiver(slug) {
+        _drainFilter = 'all';
+        document.querySelectorAll('#drainFilters .drain-chip').forEach(b => b.classList.toggle('active', b.dataset.basin === 'all'));
+        switchTab('drainage');
+        setTimeout(() => {
+          const el = document.getElementById('drain-card-' + slug);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.remove('cmd-pulse');
+            void el.offsetWidth;
+            el.classList.add('cmd-pulse');
+          }
+        }, 70);
+      }
+
+      function buildResults(rawQ) {
+        const q = rawQ.trim();
+        if (!q) return [{ group: 'High-Yield Quick Jumps', items: QUICK_JUMPS }];
+        const ql = q.toLowerCase();
+        const themeHint = detectThemeFromQuery(q);
+        const groups = [];
+
+        // 1. Districts (55)
+        const toTxt = (v) => Array.isArray(v) ? v.join(' ') : (v || '');
+        const distHits = Object.keys(DATA.districts || {}).filter(n => {
+          const d = DATA.districts[n];
+          const hay = `${n} ${toTxt(d.div)} ${toTxt(d.meta && d.meta.reg)} ${toTxt(d.isfr)} ${toTxt(d.h)} ${toTxt(d.g)} ${toTxt(d.c)} ${toTxt(d.t)} ${toTxt(d.e)}`.toLowerCase();
+          return hay.includes(ql);
+        }).slice(0, 6).map(n => {
+          const d = DATA.districts[n];
+          const mode = themeHint || (n.toLowerCase().includes('balaghat') ? 'isfr' : null);
+          return {
+            type: 'district', tag: mode ? `Map · ${mode.toUpperCase()}` : 'District',
+            title: n, sub: `${d.div} Division${(d.meta && d.meta.reg) ? ' · ' + d.meta.reg : ''}`,
+            run: () => jumpDistrict(n, mode)
+          };
+        });
+        if (distHits.length) groups.push({ group: 'Districts', items: distHits });
+
+        // 2. Geo Pins (51)
+        const pinHits = (MAP_PINS || []).filter(p => `${p.name} ${p.dist} ${p.layer} ${p.note || ''}`.toLowerCase().includes(ql)).slice(0, 5).map(p => ({
+          type: 'pin', tag: p.layer, title: p.name, sub: `${p.dist} · Geo-pinned site`,
+          run: () => {
+            state.mapPinLayers = state.mapPinLayers || {};
+            state.mapPinLayers[p.layer] = true;
+            switchTab('map'); syncMapControls();
+            if (mpGeoFeatures) renderMapLayers();
+            renderPinDossier(p); openMobileMapDossier();
+          }
+        }));
+        if (pinHits.length) groups.push({ group: 'Mapped Sites & Reserves', items: pinHits });
+
+        // 3. Rivers (8)
+        const riverHits = (DRAINAGE_DATA || []).filter(r => `${r.name} ${r.alt} ${r.origin} ${r.rbt.join(' ')} ${r.lbt.join(' ')}`.toLowerCase().includes(ql)).slice(0, 4).map(r => ({
+          type: 'river', tag: 'Drainage', title: `${r.name} (${r.alt})`, sub: `${r.basinLabel} · ${r.flow}`,
+          run: () => jumpRiver(r.slug)
+        }));
+        if (riverHits.length) groups.push({ group: 'Rivers & Drainage', items: riverHits });
+
+        // 4. Vault Modules (23)
+        const vaultHits = (DATA.vaultCards || []).filter(c => `${c.title || ''} ${c.num || ''} ${c.unit || ''} ${c.pyqQuery || ''}`.toLowerCase().includes(ql)).slice(0, 4).map(c => ({
+          type: 'vault', tag: 'Vault', title: c.title || c.id, sub: `${(c.unit || '').toUpperCase()} · Module ${c.num || ''}`.trim(),
+          run: () => openVaultCard(c.id)
+        }));
+        if (vaultHits.length) groups.push({ group: 'MP Vault Modules', items: vaultHits });
+
+        // 5. Syllabus Keywords (175)
+        const sylHits = Object.entries(SYLLABUS_MP_MAP || {}).filter(([k, v]) => `${v.label} ${(v.units || []).join(' ')}`.toLowerCase().includes(ql)).slice(0, 4).map(([k, v]) => ({
+          type: 'syllabus', tag: 'Syllabus', title: v.label, sub: (v.units || []).join(', ') || 'Official Syllabus Dossier',
+          run: () => { switchTab('syllabus'); setTimeout(() => openSyllabusSubtopic(k), 40); }
+        }));
+        if (sylHits.length) groups.push({ group: 'Syllabus Dossiers', items: sylHits });
+
+        // 6. Data Bank Tables (12)
+        const dbHits = (DATA.tables || []).filter(tb => `${tb.title} ${tb.cat || ''}`.toLowerCase().includes(ql)).slice(0, 3).map(tb => ({
+          type: 'vault', tag: 'Data Bank', title: tb.title, sub: tb.cat || 'Reference Table',
+          run: () => {
+            state.dbSearch = q;
+            const inp = document.getElementById('dbSearch');
+            if (inp) inp.value = q;
+            switchTab('databank');
+          }
+        }));
+        if (dbHits.length) groups.push({ group: 'Data Bank Tables', items: dbHits });
+
+        // 7. Always offer theme jump if query matched a map theme word + PYQ search fallback
+        const actions = [];
+        if (themeHint) {
+          actions.push({
+            type: 'district', tag: 'Map Theme', title: `Open MP Map on ${themeHint.toUpperCase()} theme`,
+            sub: 'Switches choropleth layer immediately',
+            run: () => { state.mapMode = themeHint; switchTab('map'); syncMapControls(); if (mpGeoFeatures) renderMapLayers(); }
+          });
+        }
+        actions.push({
+          type: 'pyq', tag: 'PYQ Bank', title: `Search 900 PYQs for "${q}"`,
+          sub: 'Filter PYQ Bank questions, answers & facts',
+          run: () => {
+            state.fSearch = q; state.fUnit = 'ALL'; state.fYear = 'ALL'; state.fStatus = 'ALL';
+            state.hlOnly = false; state.reaskOnly = false; state.pyqIndex = 0; state.pyqPage = 0;
+            const fEl = document.getElementById('fSearch');
+            if (fEl) fEl.value = q;
+            saveState(); switchTab('pyq');
+          }
+        });
+        groups.push({ group: 'Direct Actions', items: actions });
+        return groups;
+      }
+
+      function renderPalette() {
+        const groups = buildResults(input.value);
+        currentItems = [];
+        let html = '';
+        let flatIdx = 0;
+        groups.forEach(g => {
+          html += `<div class="cmd-group-lbl">${esc(g.group)}</div>`;
+          g.items.forEach(it => {
+            currentItems.push(it);
+            html += `<button type="button" class="cmd-item${flatIdx === activeIdx ? ' active' : ''}" data-cidx="${flatIdx}">
+              <span class="cmd-item-main">
+                <span class="cmd-item-title">${esc(it.title)}</span>
+                <span class="cmd-item-sub">${esc(it.sub)}</span>
+              </span>
+              <span class="cmd-tag ${it.type}">${esc(it.tag)}</span>
+            </button>`;
+            flatIdx++;
+          });
+        });
+        if (!currentItems.length) html = `<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">No matching items found.</div>`;
+        resultsEl.innerHTML = html;
+        resultsEl.querySelectorAll('.cmd-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.cidx, 10);
+            const item = currentItems[idx];
+            closePalette();
+            if (item && item.run) item.run();
+          });
+        });
+        const activeBtn = resultsEl.querySelector('.cmd-item.active');
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+      }
+
+      function openPalette() {
+        modal.classList.remove('hidden');
+        input.value = '';
+        activeIdx = 0;
+        renderPalette();
+        setTimeout(() => input.focus(), 20);
+      }
+      function closePalette() { modal.classList.add('hidden'); }
+
+      if (btnOpen) btnOpen.addEventListener('click', openPalette);
+      if (btnClose) btnClose.addEventListener('click', closePalette);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closePalette(); });
+      input.addEventListener('input', () => { activeIdx = 0; renderPalette(); });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (currentItems.length) { activeIdx = (activeIdx + 1) % currentItems.length; renderPalette(); } }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); if (currentItems.length) { activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length; renderPalette(); } }
+        else if (e.key === 'Enter') {
+          e.preventDefault();
+          const item = currentItems[activeIdx];
+          closePalette();
+          if (item && item.run) item.run();
+        } else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const isCmdK = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
+        const isSlash = e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+        if (isCmdK || isSlash) {
+          e.preventDefault();
+          if (modal.classList.contains('hidden')) openPalette(); else closePalette();
+        }
+      });
     })();
 
     // Init
