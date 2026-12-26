@@ -2810,6 +2810,143 @@
     .dos-stat strong, .dos-stat b {
       font-weight: 400;
     }
+  
+    /* ==================== DRAINAGE ATLAS TAB ==================== */
+    .drain-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .drain-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .drain-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .drain-chip:hover { border-color: var(--accent); color: var(--text-primary); }
+    .drain-chip.active {
+      background: var(--ink);
+      color: var(--bg-card);
+      border-color: var(--ink);
+    }
+    .drain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
+      gap: 18px;
+    }
+    .drain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-left: 4px solid #1B5FB8;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .drain-card.basin-west { border-left-color: #197A6B; }
+    .drain-card.basin-yamuna { border-left-color: #1B5FB8; }
+    .drain-card.basin-ganga { border-left-color: #C24E35; }
+    .drain-card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .drain-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .drain-num {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--ink); color: var(--bg-card);
+      font-weight: 800; font-size: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .drain-name { font-size: 1.08rem; font-weight: 800; color: var(--text-primary); line-height: 1.15; }
+    .drain-sub { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+    .drain-basin-tag {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: var(--bg-elev); color: var(--text-secondary);
+      border: 1px solid var(--border-soft); white-space: nowrap;
+    }
+    .drain-img-btn {
+      display: block; width: 100%; border: 0; padding: 0; margin: 0;
+      background: #FAF9F6; cursor: zoom-in; position: relative;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .drain-img-btn img {
+      display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain;
+    }
+    .drain-zoom-hint {
+      position: absolute; right: 10px; bottom: 8px;
+      background: rgba(24, 30, 52, 0.78); color: #fff;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
+      pointer-events: none;
+    }
+    .drain-body { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .drain-meta-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px;
+      font-size: 0.78rem; color: var(--text-secondary);
+    }
+    .drain-meta-grid strong { color: var(--text-primary); }
+    .drain-bank-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.75rem; }
+    .drain-bank-lbl {
+      font-weight: 800; padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; margin-right: 2px;
+    }
+    .drain-bank-lbl.rbt { background: #E6F4F1; color: #197A6B; border: 1px solid #9BD0C6; }
+    .drain-bank-lbl.lbt { background: #FBECE8; color: #C24E35; border: 1px solid #E8B4A7; }
+    .drain-trib-pill {
+      padding: 2px 7px; border-radius: 6px; background: var(--bg-elev);
+      color: var(--text-primary); border: 1px solid var(--border-soft); font-weight: 600;
+    }
+    .drain-mnem-box {
+      background: var(--bg-elev); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 7px 10px; font-size: 0.76rem; color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .drain-facts {
+      margin: 0; padding-left: 16px; font-size: 0.78rem; color: var(--text-secondary);
+      display: flex; flex-direction: column; gap: 3px; line-height: 1.4;
+    }
+    .drain-lightbox {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 19, 28, 0.88);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .drain-lightbox.hidden { display: none; }
+    .drain-lightbox-inner {
+      max-width: 1220px; width: 100%; position: relative;
+      background: #FAF9F6; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .drain-lightbox-inner img { display: block; width: 100%; height: auto; }
+    .drain-lightbox-close {
+      position: absolute; top: 10px; right: 10px;
+      width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.12); background: #fff; color: #1E242B;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    @media (max-width: 640px) {
+      .drain-meta-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -2849,6 +2986,7 @@
             <button class="nav-pill" data-tab="databank">Data Bank (12)</button>
             <button class="nav-pill" data-tab="vault">MP Vault (23)</button>
             <button class="nav-pill" data-tab="map">MP Map (55)</button>
+            <button class="nav-pill" data-tab="drainage">Drainage (8)</button>
           </nav>
         </div></div>
       </div>
@@ -3228,6 +3366,46 @@
         </aside>
       </div>
     </section>
+
+  
+    <!-- ==================== TAB 11: DRAINAGE (8 MAJOR RIVERS) ==================== -->
+    <section id="tab-drainage" class="hidden">
+      <div class="comic-panel" style="padding:16px 18px;margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;font-weight:800;color:var(--text-primary);">MP Drainage Atlas (8 Major Rivers)</h2>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">
+              Exact upstream-to-downstream RBT (Teal) &amp; LBT (Coral) tributary order with exam mnemonics and faint real MP outline. Tap any map to enlarge.
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.74rem;font-weight:700;">
+            <span style="padding:3px 9px;border-radius:999px;background:#E8F1FC;color:#1B5FB8;border:1px solid #A7C8F0;">Main River</span>
+            <span style="padding:3px 9px;border-radius:999px;background:#E6F4F1;color:#197A6B;border:1px solid #9BD0C6;">RBT (Right Bank)</span>
+            <span style="padding:3px 9px;border-radius:999px;background:#FBECE8;color:#C24E35;border:1px solid #E8B4A7;">LBT (Left Bank)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drain-toolbar">
+        <div class="drain-filters" id="drainFilters">
+          <button class="drain-chip active" data-basin="all">All Rivers (8)</button>
+          <button class="drain-chip" data-basin="west">West-Flowing (3)</button>
+          <button class="drain-chip" data-basin="yamuna">Yamuna System (4)</button>
+          <button class="drain-chip" data-basin="ganga">Ganga Direct (1)</button>
+        </div>
+      </div>
+
+      <div class="drain-grid" id="drainGrid"></div>
+    </section>
+
+    <div id="drainLightbox" class="drain-lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged river tributary map">
+      <div class="drain-lightbox-inner">
+        <button class="drain-lightbox-close" id="drainLightboxClose" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <img id="drainLightboxImg" src="" alt="" />
+      </div>
+    </div>
 
   </main>
 
@@ -4335,6 +4513,88 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m && !m.classList.contains('hidden')) m.classList.add('hidden'); });
     })();
 
+    
+    // ==================== DRAINAGE ATLAS (8 MAJOR RIVERS) ====================
+    const DRAINAGE_DATA = [{"slug":"narmada","num":1,"name":"Narmada","alt":"Reva / Lifeline of MP","basin":"west","basinLabel":"West-Flowing (Arabian Sea)","flow":"East -> West","length":"1,312 km (1,077 km in MP)","origin":"Amarkantak Plateau (Anuppur, Maikal Hills)","mouth":"Gulf of Khambhat (Estuary, Bharuch, GJ)","largest":"Tawa (LBT)","rbt":["Hiran","Tendoni","Barna","Kolar","Man","Uri","Hatni","Orsang"],"lbt":["Burhner","Banjar","Sher","Shakkar","Dudhi","Tawa","Ganjal","Chhota Tawa","Kundi","Goi","Karjan"],"rbtMnem":"HiTeBaKo MUHO","lbtMnem":"BBSS D-T G-CT K-G-K","facts":["41 total tributaries (19 Right Bank, 22 Left Bank).","Flows through a Rift Valley between Vindhya (North) and Satpura (South).","Major dams: Bargi (Jabalpur), Indira Sagar (Khandwa), Omkareshwar, Maheshwar, Sardar Sarovar (GJ).","Key waterfalls: Kapildhara, Dugdhadhara (Amarkantak), Dhuandhar (Bhedaghat), Sahastradhara (Maheshwar)."]},{"slug":"chambal","num":2,"name":"Chambal","alt":"Charmanvati","basin":"yamuna","basinLabel":"Yamuna System","flow":"S -> N -> E","length":"965 km","origin":"Janapav Hill (Mhow, Indore, Vindhya)","mouth":"Yamuna at Pachnada (Etawah, UP)","largest":"Banas (LBT)","rbt":["Shipra","Kali Sindh","Parbati","Kuno","Seep"],"lbt":["Banas","Mej"],"rbtMnem":"SKP KS","lbtMnem":"BM","facts":["Mixed confluence order (upstream -> downstream): Shipra (R) -> Banas (L) -> Kali Sindh (R) -> Parbati (R) -> Mej (L) -> Kuno (R).","Famous for Chambal Ravines (Badland topography) in Morena, Bhind & Sheopur.","Major dams: Gandhi Sagar (Mandsaur, MP), Rana Pratap Sagar & Jawahar Sagar (RJ), Kota Barrage.","National Chambal Gharial Sanctuary protects Gharials & Gangetic Dolphins."]},{"slug":"betwa","num":3,"name":"Betwa","alt":"Vetravati / Ganga of MP","basin":"yamuna","basinLabel":"Yamuna System","flow":"SW -> NE","length":"590 km","origin":"Kumra Gaon (Raisen, Vindhya)","mouth":"Yamuna near Hamirpur (UP)","largest":"Dhasan (RBT)","rbt":["Bina","Jamni","Dhasan"],"lbt":["Kaliyasoth","Halali","Bah","Orr"],"rbtMnem":"BJD","lbtMnem":"KHBO","facts":["Known as 'Ganga of Madhya Pradesh' (pollution-based title).","Forms a natural boundary between MP and UP; Orchha sits on a Betwa island.","Major dams: Rajghat (Rani Laxmibai), Matatila, Parichha; Halali Dam on Halali tributary.","Part of the Ken-Betwa River Interlinking Project (first in India)."]},{"slug":"son","num":4,"name":"Son","alt":"Swarna Nadi / Hiranyabahu","basin":"ganga","basinLabel":"Ganga Direct","flow":"SE -> N -> E","length":"784 km","origin":"Amarkantak Plateau (Anuppur, near Narmada)","mouth":"Ganga at Maner (Patna, Bihar)","largest":"Rihand / North Koel (RBT)","rbt":["Banas","Gopad","Rihand","Kanhar","North Koel"],"lbt":["Johilla","Chhoti Mahanadi","Ghaghar"],"rbtMnem":"BGR KN","lbtMnem":"JCG","facts":["Only major MP river joining the Ganga directly as a right-bank tributary.","Radial drainage from Amarkantak: Narmada flows West, Son flows North-East, Johilla flows North-West.","Bansagar Dam (Deolond, Shahdol) is a joint MP-UP-Bihar project on Son.","Rihand Dam creates Govind Ballabh Pant Sagar (largest artificial lake in India)."]},{"slug":"tapti","num":5,"name":"Tapti (Tapi)","alt":"Suryaputri","basin":"west","basinLabel":"West-Flowing (Arabian Sea)","flow":"East -> West","length":"724 km","origin":"Multai (Betul, Satpura Range)","mouth":"Gulf of Khambhat (Estuary, Surat, GJ)","largest":"Purna (LBT) / Aner (RBT)","rbt":["Aner","Arunavati","Gomai"],"lbt":["Sipna","Purna","Waghur","Girna","Bori","Panjhara"],"rbtMnem":"AAG","lbtMnem":"SPW GBP","facts":["Second longest west-flowing river in India after Narmada; flows in a rift valley south of Satpura.","Burhanpur (MP) and Surat (GJ) sit on the Tapti bank; does NOT form a delta.","Major projects: Ukai Dam & Kakrapar Dam (both in Gujarat).","Purna is the largest left-bank tributary; Aner is the largest right-bank tributary."]},{"slug":"mahi","num":6,"name":"Mahi","alt":"Prithviputri","basin":"west","basinLabel":"West-Flowing (Arabian Sea)","flow":"N -> U-turn SW","length":"583 km","origin":"Minda / Sardarshahr (Dhar, Vindhya, MP)","mouth":"Gulf of Khambhat (Gujarat)","largest":"Som / Anas","rbt":["Som","Jakham","Moran"],"lbt":["Eru","Anas","Panam"],"rbtMnem":"SJM","lbtMnem":"EAP","facts":["Only river in India that crosses the 23.5 deg N Tropic of Cancer TWICE.","Forms the sacred Beneshwar Triveni Sangam with Som & Jakham (Dungarpur, RJ).","Major dams: Mahi Bajaj Sagar (Banswara, RJ) & Kadana Dam (GJ).","Flows through MP (Dhar, Jhabua, Ratlam) -> Rajasthan -> Gujarat."]},{"slug":"sindh","num":7,"name":"Sindh","alt":"Gird Region River","basin":"yamuna","basinLabel":"Yamuna System","flow":"S -> N -> NE","length":"470 km","origin":"Sironj Plateau (Vidisha, MP)","mouth":"Yamuna at Pachnada (Etawah, UP)","largest":"Pahuj (RBT)","rbt":["Mahuar","Pahuj"],"lbt":["Kwari"],"rbtMnem":"MP","lbtMnem":"K (Kwari only)","facts":["Divides the Malwa Plateau (west) and Bundelkhand Plateau (east) / Guna district in two.","Upstream -> Downstream order: Mahuar (RBT) -> Pahuj (RBT) -> Kwari (LBT).","Key dams: Manikheda (Atal Sagar, Shivpuri) & Gopikrishna Sagar (Guna).","Datia & Bhind districts lie in the Sindh basin; joins Yamuna near Pachnada."]},{"slug":"ken","num":8,"name":"Ken","alt":"Karnavati / Shuktimati","basin":"yamuna","basinLabel":"Yamuna System","flow":"S -> N -> NE","length":"427 km","origin":"Kaimur Hills (Katni, MP)","mouth":"Yamuna at Chilla (Banda, UP)","largest":"Sonar (LBT)","rbt":["Bearma","Kopra","Patne"],"lbt":["Sonar","Baink","Bawas"],"rbtMnem":"BKP","lbtMnem":"SBB","facts":["Flows through Panna Tiger Reserve; forms the famous Raneh Falls canyon (crystalline granite).","Famous for Shajar semiprecious stones found in its riverbed (Banda).","Ken-Betwa Link transfers surplus Ken water (Daudhan Dam) to Betwa basin.","Sonar is the largest tributary of Ken (left bank)."]}];
+    let _drainFilter = 'all';
+    let _drainWired = false;
+
+    function openDrainLightbox(src, alt) {
+      const lb = document.getElementById('drainLightbox');
+      const img = document.getElementById('drainLightboxImg');
+      if (!lb || !img) return;
+      img.src = src;
+      img.alt = alt;
+      lb.classList.remove('hidden');
+    }
+    function closeDrainLightbox() {
+      const lb = document.getElementById('drainLightbox');
+      if (lb) lb.classList.add('hidden');
+    }
+
+    function renderDrainage() {
+      const grid = document.getElementById('drainGrid');
+      if (!grid) return;
+      if (!_drainWired) {
+        _drainWired = true;
+        document.querySelectorAll('#drainFilters .drain-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            _drainFilter = btn.dataset.basin;
+            document.querySelectorAll('#drainFilters .drain-chip').forEach(b => b.classList.toggle('active', b === btn));
+            renderDrainage();
+          });
+        });
+        const lb = document.getElementById('drainLightbox');
+        const cb = document.getElementById('drainLightboxClose');
+        if (cb) cb.addEventListener('click', closeDrainLightbox);
+        if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeDrainLightbox(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrainLightbox(); });
+      }
+      const items = _drainFilter === 'all' ? DRAINAGE_DATA : DRAINAGE_DATA.filter(r => r.basin === _drainFilter);
+      grid.innerHTML = items.map(r => {
+        const imgSrc = `assets/images/drainage_${r.slug}.webp`;
+        const rbtHtml = r.rbt.map(t => `<span class="drain-trib-pill">${t}</span>`).join('<span style="color:var(--text-muted);">&rarr;</span>');
+        const lbtHtml = r.lbt.map(t => `<span class="drain-trib-pill">${t}</span>`).join('<span style="color:var(--text-muted);">&rarr;</span>');
+        const factsHtml = r.facts.map(f => `<li>${f}</li>`).join('');
+        return `
+          <article class="drain-card basin-${r.basin}">
+            <div class="drain-card-hdr">
+              <div class="drain-title-wrap">
+                <span class="drain-num">${r.num}</span>
+                <div>
+                  <div class="drain-name">${r.name} <span style="font-weight:600;font-size:0.78rem;color:var(--text-muted);">(${r.alt})</span></div>
+                  <div class="drain-sub">${r.flow} &middot; ${r.length}</div>
+                </div>
+              </div>
+              <span class="drain-basin-tag">${r.basinLabel}</span>
+            </div>
+            <button type="button" class="drain-img-btn" data-zoom-src="${imgSrc}" data-zoom-alt="${r.name} River Tributary Map">
+              <img src="${imgSrc}" alt="${r.name} tributary map with RBT and LBT order" loading="lazy" decoding="async" />
+              <span class="drain-zoom-hint">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                Zoom
+              </span>
+            </button>
+            <div class="drain-body">
+              <div class="drain-meta-grid">
+                <div><strong>Origin:</strong> ${r.origin}</div>
+                <div><strong>Mouth:</strong> ${r.mouth}</div>
+                <div><strong>Largest Trib:</strong> ${r.largest}</div>
+                <div><strong>Direction:</strong> ${r.flow}</div>
+              </div>
+              <div class="drain-bank-row"><span class="drain-bank-lbl rbt">RBT</span>${rbtHtml}</div>
+              <div class="drain-bank-row"><span class="drain-bank-lbl lbt">LBT</span>${lbtHtml}</div>
+              <div class="drain-mnem-box"><strong>Mnemonic:</strong> RBT <code>${r.rbtMnem}</code> &nbsp;|&nbsp; LBT <code>${r.lbtMnem}</code></div>
+              <ul class="drain-facts">${factsHtml}</ul>
+            </div>
+          </article>
+        `;
+      }).join('');
+      grid.querySelectorAll('.drain-img-btn').forEach(btn => {
+        btn.addEventListener('click', () => openDrainLightbox(btn.dataset.zoomSrc, btn.dataset.zoomAlt));
+      });
+    }
+
     function switchTab(tab) {
       state.tab = tab;
       saveState();
@@ -4347,7 +4607,7 @@
       const ncb = document.getElementById('btnNavCycle');
       if (ncb && activeNavLbl) ncb.textContent = activeNavLbl;
       let activeEl = null;
-      ['jumpstarter','syllabus','pyq','themebank','drill','traps','trends','databank','vault','map'].forEach(t => {
+      ['jumpstarter','syllabus','pyq','themebank','drill','traps','trends','databank','vault','map','drainage'].forEach(t => {
         const el = document.getElementById('tab-' + t);
         if (el) {
           const hide = t !== tab;
@@ -4365,6 +4625,7 @@
       if (tab === 'databank') renderDataBank();
       if (tab === 'vault') renderVault();
       if (tab === 'map') initMapOnce();
+      if (tab === 'drainage') renderDrainage();
       if (activeEl) { wireCollapsibleRows(activeEl); triggerViewAnim(activeEl); }
     }
 
