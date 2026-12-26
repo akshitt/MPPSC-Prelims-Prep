@@ -2698,6 +2698,39 @@
       flex-wrap: wrap;
       min-width: 0;
     }
+    .js-ctrl-combo-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .js-ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .js-ctrl-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border-soft);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+    .js-ctrl-trays > .js-subrow {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    .js-ctrl-trays > .js-subrow:not(.is-collapsed) {
+      border-top: 1px dashed var(--border-soft);
+      margin-top: 6px;
+      padding-top: 6px;
+    }
+    .js-ctrl-trays > .js-subrow > .col-body {
+      margin-top: 0;
+    }
     .js-subrow > .col-body {
       margin-top: 6px;
     }
@@ -3418,9 +3451,18 @@
     .subnav-dd-item.active::after {
       content: ""; width: 6px; height: 6px; border-radius: 999px; background: #FFFDF8; flex-shrink: 0;
     }
+    .subnav-dd-lbl { overflow: hidden; text-overflow: ellipsis; max-width: 148px; }
+    @media (max-width: 1260px) {
+      .topbar-inner { gap: 8px; padding: 9px 12px; }
+      .pillar-btn { padding: 6px 10px; font-size: 12px; gap: 5px; }
+      .cmd-trigger-btn { padding: 0 10px; }
+      .cmd-trigger-btn .cmd-lbl { display: none; }
+      .cmd-trigger-btn { width: 36px; justify-content: center; }
+      .subnav-dd-lbl { max-width: 116px; }
+    }
     @media (max-width: 760px) {
-      .subnav-dd-btn { height: 34px; padding: 0 10px; font-size: 11.4px; max-width: 148px; }
-      .subnav-dd-lbl { overflow: hidden; text-overflow: ellipsis; }
+      .subnav-dd-btn { height: 34px; padding: 0 10px; font-size: 11.4px; max-width: 138px; }
+      .subnav-dd-lbl { max-width: 102px; }
     }
 
     /* Mastery Stats & Backup Card (now inside #tab-trends) */
@@ -8801,27 +8843,16 @@
           <div class="js-map-split">
           <div class="js-left-col">
           <div class="comic-panel js-ctrl-strip">
-            <div class="js-subrow ${baseOpen ? '' : 'is-collapsed'}">
-              <div class="js-subrow-bar">
+            <div class="js-ctrl-combo-bar">
+              <div class="js-ctrl-group">
                 <span class="js-layer-lbl">Base Layer:</span>
                 <button type="button" class="js-cycle-pill ${baseMeta.cls}" data-d1-base-cycle="1" title="Tap to switch base layer">
                   <span class="js-cycle-text">${esc(baseMeta.lbl)}</span>
                 </button>
                 <button type="button" class="js-gt-btn" data-js-gt="base" aria-label="Show all base layers" aria-expanded="${baseOpen ? 'true' : 'false'}">${GT_SVG}</button>
-                <div class="js-subrow-end">
-                  <button type="button" class="comic-btn sm yellow js-map-full-btn" onclick="state.mapMode='physio';state.mapOverlays.rivers=true;switchTab('map');">Open Full Map →</button>
-                </div>
               </div>
-              <div class="col-body"><div class="col-inner">
-                <div class="js-layer-row">
-                  <button class="js-chip ${base==='regions'?'on':''}" data-d1-base="regions">7 Physiographic Regions</button>
-                  <button class="js-chip ${base==='soils'?'on-warn':''}" data-d1-base="soils">Soil Belts</button>
-                  <button class="js-chip ${base==='rainfall'?'on':''}" data-d1-base="rainfall">Rainfall Zones</button>
-                </div>
-              </div></div>
-            </div>
-            <div class="js-subrow ${ovOpen ? '' : 'is-collapsed'}">
-              <div class="js-subrow-bar">
+              <span class="js-ctrl-sep" aria-hidden="true"></span>
+              <div class="js-ctrl-group">
                 <span class="js-layer-lbl">Overlays:</span>
                 <button type="button" class="js-cycle-pill ${curOv.cls}" data-d1-ov-cycle="${curOvKey}" title="Tap to cycle overlay">
                   ${curOv.dot ? `<span class="js-chip-dot" style="background:${curOv.dot};border-color:#fff;"></span>` : ''}
@@ -8830,18 +8861,34 @@
                 </button>
                 <button type="button" class="js-gt-btn" data-js-gt="ov" aria-label="Show all overlays" aria-expanded="${ovOpen ? 'true' : 'false'}">${GT_SVG}</button>
               </div>
-              <div class="col-body"><div class="col-inner">
-                <div class="js-layer-row">
-                  <button class="js-chip ${L.west?'on':''}" data-d1-tog="west"><span class="js-chip-dot" style="background:#0369A1"></span>West Rivers (3)</button>
-                  <button class="js-chip ${L.north?'on':''}" data-d1-tog="north"><span class="js-chip-dot" style="background:#2563EB"></span>North Rivers (5)</button>
-                  <button class="js-chip ${L.east?'on-warn':''}" data-d1-tog="east"><span class="js-chip-dot" style="background:#EA580C"></span>East/South (3)</button>
-                  <button class="js-chip ${L.peaks?'on-red':''}" data-d1-tog="peaks">▲ Peaks (6)</button>
-                  <button class="js-chip ${L.waterfalls?'on-violet':''}" data-d1-tog="waterfalls">◆ Waterfalls (12)</button>
-                  <button class="js-chip ${L.dams?'on-ok':''}" data-d1-tog="dams">■ Dams (12)</button>
-                  <button class="js-chip ${L.distLbl?'on':''}" data-d1-tog="distLbl">District Names</button>
-                  <button class="js-chip ${L.pinLbl?'on':''}" data-d1-tog="pinLbl">Pin Labels</button>
-                </div>
-              </div></div>
+              <div class="js-subrow-end">
+                <button type="button" class="comic-btn sm yellow js-map-full-btn" onclick="state.mapMode='physio';state.mapOverlays.rivers=true;switchTab('map');">Open Full Map →</button>
+              </div>
+            </div>
+            <div class="js-ctrl-trays">
+              <div class="js-subrow ${baseOpen ? '' : 'is-collapsed'}">
+                <div class="col-body"><div class="col-inner">
+                  <div class="js-layer-row">
+                    <button class="js-chip ${base==='regions'?'on':''}" data-d1-base="regions">7 Physiographic Regions</button>
+                    <button class="js-chip ${base==='soils'?'on-warn':''}" data-d1-base="soils">Soil Belts</button>
+                    <button class="js-chip ${base==='rainfall'?'on':''}" data-d1-base="rainfall">Rainfall Zones</button>
+                  </div>
+                </div></div>
+              </div>
+              <div class="js-subrow ${ovOpen ? '' : 'is-collapsed'}">
+                <div class="col-body"><div class="col-inner">
+                  <div class="js-layer-row">
+                    <button class="js-chip ${L.west?'on':''}" data-d1-tog="west"><span class="js-chip-dot" style="background:#0369A1"></span>West Rivers (3)</button>
+                    <button class="js-chip ${L.north?'on':''}" data-d1-tog="north"><span class="js-chip-dot" style="background:#2563EB"></span>North Rivers (5)</button>
+                    <button class="js-chip ${L.east?'on-warn':''}" data-d1-tog="east"><span class="js-chip-dot" style="background:#EA580C"></span>East/South (3)</button>
+                    <button class="js-chip ${L.peaks?'on-red':''}" data-d1-tog="peaks">▲ Peaks (6)</button>
+                    <button class="js-chip ${L.waterfalls?'on-violet':''}" data-d1-tog="waterfalls">◆ Waterfalls (12)</button>
+                    <button class="js-chip ${L.dams?'on-ok':''}" data-d1-tog="dams">■ Dams (12)</button>
+                    <button class="js-chip ${L.distLbl?'on':''}" data-d1-tog="distLbl">District Names</button>
+                    <button class="js-chip ${L.pinLbl?'on':''}" data-d1-tog="pinLbl">Pin Labels</button>
+                  </div>
+                </div></div>
+              </div>
             </div>
           </div>
             <div class="comic-panel js-mini-map-box">
