@@ -4617,32 +4617,176 @@
   
     <!-- ==================== TAB 11: DRAINAGE (8 MAJOR RIVERS) ==================== -->
     <section id="tab-drainage" class="hidden">
-      <div class="comic-panel" style="padding:16px 18px;margin-bottom:16px;">
+      <style>
+        #tab-drainage .vmap-shell { display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:16px; align-items:start; }
+        @media (max-width: 900px) { #tab-drainage .vmap-shell { grid-template-columns:1fr; } }
+        #tab-drainage .vmap-canvas {
+          background-color: var(--bg-card);
+          background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+          background-size: 20px 20px;
+          border: 1px solid var(--border-soft);
+          border-radius: 16px;
+          padding: 12px 14px;
+          overflow-x: auto;
+        }
+        #tab-drainage .vmap-legend {
+          display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+          padding-bottom:8px; margin-bottom:8px; border-bottom:1px solid var(--border-soft);
+          font-size:0.74rem; color:var(--text-muted); font-weight:600;
+        }
+        #tab-drainage .vmap-legend-items { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+        #tab-drainage .vmap-swatch { display:inline-block; width:12px; height:3px; border-radius:999px; margin-right:5px; vertical-align:middle; }
+        #tab-drainage svg text { font-family: inherit; user-select: none; }
+        #tab-drainage .vmap-path { fill:none; stroke-linecap:round; stroke-linejoin:round; transition:opacity .2s ease, stroke-width .2s ease; cursor:pointer; }
+        #tab-drainage .vmap-label { cursor:pointer; transition:opacity .2s ease; }
+        #tab-drainage .vmap-dim { opacity: 0.14 !important; }
+        #tab-drainage .vmap-side { display:flex; flex-direction:column; gap:12px; }
+        #tab-drainage .vmap-card {
+          background: var(--bg-card);
+          border: 1px solid var(--border-soft);
+          border-radius: 16px;
+          padding: 14px 16px;
+        }
+        #tab-drainage .vmap-badge {
+          display:inline-block; font-size:0.68rem; font-weight:700; padding:2px 9px; border-radius:999px;
+          letter-spacing:0.02em;
+        }
+        #tab-drainage .vmap-seq-title {
+          font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em;
+          color:var(--text-muted); margin:0 0 6px 0;
+        }
+        #tab-drainage .vmap-seq-row { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+        #tab-drainage .vmap-seq-pill {
+          font-size:0.71rem; font-weight:700; padding:3px 8px; border-radius:999px;
+          border:1px solid var(--border-soft); background:var(--bg-elev); color:var(--text-primary);
+          cursor:pointer; transition:all .15s ease;
+        }
+        #tab-drainage .vmap-seq-pill:hover { border-color:var(--accent); }
+        #tab-drainage .vmap-seq-pill.is-active { background:var(--ink); color:var(--bg-card); border-color:var(--ink); }
+        #tab-drainage .vmap-seq-arrow { font-size:0.68rem; color:var(--text-muted); }
+      </style>
+
+      <div class="comic-panel" style="padding:14px 18px;margin-bottom:14px;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
           <div>
-            <h2 style="margin:0;font-size:1.3rem;font-weight:800;color:var(--text-primary);">MP Drainage Atlas (8 Major Rivers)</h2>
-            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">
-              Exact upstream-to-downstream RBT (Teal) &amp; LBT (Coral) tributary order with exam mnemonics and faint real MP outline. Tap any map to enlarge.
+            <h2 style="margin:0;font-size:1.25rem;font-weight:800;color:var(--text-primary);">MP Rivers — Interactive Vector Map</h2>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">
+              Single-glance drainage atlas: West &rarr; East order &middot; Narmada Right (N) vs Left (S) banks &middot; Click any river for details.
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.74rem;font-weight:700;">
-            <span style="padding:3px 9px;border-radius:999px;background:#E8F1FC;color:#1B5FB8;border:1px solid #A7C8F0;">Main River</span>
-            <span style="padding:3px 9px;border-radius:999px;background:#E6F4F1;color:#197A6B;border:1px solid #9BD0C6;">RBT (Right Bank)</span>
-            <span style="padding:3px 9px;border-radius:999px;background:#FBECE8;color:#C24E35;border:1px solid #E8B4A7;">LBT (Left Bank)</span>
+          <div class="drain-filters" id="drainFilters" style="margin:0;">
+            <button type="button" class="drain-chip active" data-basin="all">All Rivers</button>
+            <button type="button" class="drain-chip" data-basin="ganga">Ganga–Yamuna (W&rarr;E)</button>
+            <button type="button" class="drain-chip" data-basin="narmada">Narmada (Banks)</button>
+            <button type="button" class="drain-chip" data-basin="south">Tapti &middot; Mahi &middot; Godavari</button>
           </div>
         </div>
       </div>
 
-      <div class="drain-toolbar">
-        <div class="drain-filters" id="drainFilters">
-          <button class="drain-chip active" data-basin="all">All Rivers (8)</button>
-          <button class="drain-chip" data-basin="west">West-Flowing (3)</button>
-          <button class="drain-chip" data-basin="yamuna">Yamuna System (4)</button>
-          <button class="drain-chip" data-basin="ganga">Ganga Direct (1)</button>
+      <div class="vmap-shell">
+        <div class="vmap-canvas">
+          <div class="vmap-legend">
+            <div class="vmap-legend-items">
+              <span><span class="vmap-swatch" style="background:#0ea5e9;"></span>Ganga–Yamuna</span>
+              <span><span class="vmap-swatch" style="background:#059669;height:4px;"></span>Narmada Main</span>
+              <span><span class="vmap-swatch" style="background:#14b8a6;"></span>Right Bank (N)</span>
+              <span><span class="vmap-swatch" style="background:#65a30d;"></span>Left Bank (S)</span>
+              <span><span class="vmap-swatch" style="background:#f59e0b;"></span>Tapti / Mahi</span>
+              <span><span class="vmap-swatch" style="background:#f43f5e;"></span>Godavari</span>
+            </div>
+            <span style="font-family:ui-monospace,monospace;font-size:0.7rem;padding:2px 6px;border-radius:6px;background:var(--bg-elev);border:1px solid var(--border-soft);">W &larr; &middot; &rarr; E</span>
+          </div>
+
+          <svg id="mpVectorMap" viewBox="0 0 820 500" style="width:100%;min-width:540px;height:auto;display:block;" role="img" aria-label="Interactive vector map of Madhya Pradesh rivers and tributaries">
+            <defs>
+              <marker id="vmArrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9" />
+              </marker>
+              <marker id="vmArrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+              </marker>
+              <marker id="vmArrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+              </marker>
+              <marker id="vmArrowRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+              </marker>
+            </defs>
+
+            <!-- Stylized MP Outline -->
+            <path d="M 335,45 L 368,38 L 405,62 L 430,86 L 415,108 L 428,136 L 460,152 L 502,162 L 548,166 L 605,155 L 655,148 L 710,164 L 748,195 L 728,235 L 705,270 L 665,286 L 642,320 L 610,362 L 560,392 L 525,378 L 485,382 L 438,395 L 395,388 L 350,405 L 302,418 L 252,402 L 210,378 L 165,370 L 118,358 L 92,325 L 76,282 L 88,242 L 105,212 L 122,180 L 152,158 L 185,168 L 205,136 L 238,118 L 278,125 L 308,95 L 320,65 Z"
+                  fill="var(--bg-elev)" fill-opacity="0.55"
+                  stroke="var(--border-soft)" stroke-width="2" stroke-linejoin="round" />
+
+            <!-- Surrounding state cues -->
+            <text x="152" y="136" font-size="11" fill="var(--text-muted)" opacity="0.7" font-weight="700">RAJASTHAN</text>
+            <text x="485" y="92" font-size="11" fill="var(--text-muted)" opacity="0.7" font-weight="700">UTTAR PRADESH</text>
+            <text x="26" y="310" font-size="11" fill="var(--text-muted)" opacity="0.7" font-weight="700">GUJARAT</text>
+            <text x="315" y="458" font-size="11" fill="var(--text-muted)" opacity="0.7" font-weight="700">MAHARASHTRA</text>
+            <text x="690" y="340" font-size="11" fill="var(--text-muted)" opacity="0.7" font-weight="700">CHHATTISGARH</text>
+
+            <!-- Region cues: Malwa vs Bundelkhand -->
+            <text x="242" y="218" font-size="10" fill="var(--text-muted)" opacity="0.55" font-weight="700" letter-spacing="1.5">MALWA PLATEAU</text>
+            <text x="448" y="152" font-size="10" fill="var(--text-muted)" opacity="0.55" font-weight="700" letter-spacing="1.5">BUNDELKHAND</text>
+
+            <!-- Yamuna / Ganga outside MP -->
+            <path d="M 355,22 Q 470,70 580,108 T 745,118" fill="none" stroke="#0ea5e9" stroke-opacity="0.38" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="492" y="64" font-size="11" fill="#0ea5e9" opacity="0.85" font-style="italic">Yamuna (UP)</text>
+            <text x="695" y="108" font-size="11" fill="#0ea5e9" opacity="0.85" font-style="italic">&rarr; Ganga</text>
+
+            <!-- Vindhya & Satpura water divides -->
+            <path d="M 155,268 Q 330,248 530,222" fill="none" stroke="var(--text-muted)" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="2 6" />
+            <text x="285" y="242" font-size="10.5" fill="var(--text-muted)" opacity="0.75" letter-spacing="2">VINDHYA RANGE</text>
+            <path d="M 165,332 Q 360,348 565,316" fill="none" stroke="var(--text-muted)" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="2 6" />
+            <text x="330" y="352" font-size="10.5" fill="var(--text-muted)" opacity="0.75" letter-spacing="2">SATPURA RANGE</text>
+
+            <g id="vmRiversLayer"></g>
+            <g id="vmPointsLayer"></g>
+            <g id="vmLabelsLayer"></g>
+          </svg>
+        </div>
+
+        <div class="vmap-side">
+          <div class="vmap-card" id="vmDetailCard">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div>
+                <span id="vmBadge" class="vmap-badge" style="background:#D1FAE5;color:#065F46;">Narmada Basin</span>
+                <h3 id="vmName" style="margin:6px 0 0;font-size:1.08rem;font-weight:800;color:var(--text-primary);">Narmada</h3>
+              </div>
+              <span id="vmLen" style="font-family:ui-monospace,monospace;font-size:0.74rem;padding:2px 8px;border-radius:8px;background:var(--bg-elev);border:1px solid var(--border-soft);color:var(--text-primary);white-space:nowrap;">1,312 km</span>
+            </div>
+            <div style="font-size:0.78rem;line-height:1.5;color:var(--text-secondary);display:flex;flex-direction:column;gap:5px;">
+              <div><strong style="color:var(--text-primary);">Flow:</strong> <span id="vmFlow">East &rarr; West (Rift Valley &rarr; Arabian Sea)</span></div>
+              <div><strong style="color:var(--text-primary);">Origin:</strong> <span id="vmOrigin">Amarkantak (Anuppur, Maikal Range)</span></div>
+              <div><strong style="color:var(--text-primary);">Bank / Basin:</strong> <span id="vmBank">Main river &mdash; 41 tributaries (22 Left, 19 Right)</span></div>
+              <div id="vmNote" style="margin-top:4px;padding-top:8px;border-top:1px solid var(--border-soft);color:var(--text-primary);">
+                Mnemonic <strong>Ve-Nu-S</strong>: <strong>V</strong>indhya (North / Right Bank) &middot; <strong>N</strong>armada &middot; <strong>S</strong>atpura (South / Left Bank).
+              </div>
+            </div>
+          </div>
+
+          <div class="vmap-card" style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div class="vmap-seq-title">Ganga&ndash;Yamuna System (West &rarr; East)</div>
+              <div class="vmap-seq-row" id="vmSeqGanga"></div>
+            </div>
+            <div style="padding-top:10px;border-top:1px solid var(--border-soft);">
+              <div class="vmap-seq-title">Narmada Right Bank / North (West &rarr; East)</div>
+              <div class="vmap-seq-row" id="vmSeqNarmadaR"></div>
+            </div>
+            <div style="padding-top:10px;border-top:1px solid var(--border-soft);">
+              <div class="vmap-seq-title">Narmada Left Bank / South (West &rarr; East)</div>
+              <div class="vmap-seq-row" id="vmSeqNarmadaL"></div>
+            </div>
+            <div style="padding-top:10px;border-top:1px solid var(--border-soft);font-size:0.74rem;color:var(--text-secondary);line-height:1.45;">
+              <div class="vmap-seq-title">Key Origin Hubs</div>
+              <div><strong style="color:var(--text-primary);">&bull; Amarkantak:</strong> Narmada, Son, Johilla</div>
+              <div><strong style="color:var(--text-primary);">&bull; Indore / Dewas:</strong> Chambal, Kshipra, Kalisindh</div>
+              <div><strong style="color:var(--text-primary);">&bull; Betul / Seoni:</strong> Tapti, Tawa, Wainganga</div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="drain-grid" id="drainGrid"></div>
     </section>
 
     <div id="drainLightbox" class="drain-lightbox hidden" role="dialog" aria-modal="true" aria-label="Enlarged river tributary map">
@@ -5795,67 +5939,238 @@
       if (lb) lb.classList.add('hidden');
     }
 
+    const VMAP_RIVERS = [
+      // Ganga-Yamuna System (West -> East)
+      { id:'chambal', name:'Chambal', group:'ganga', color:'#0ea5e9', width:3.2, marker:'vmArrowBlue',
+        d:'M 205,252 Q 192,208 210,165 T 236,120 Q 268,94 316,74 T 386,52', lx:204, ly:146, len:'965 km',
+        flow:'North -> Northeast (into Yamuna, UP)', origin:'Janapao Hills (Mhow, Indore)',
+        bank:'Right-bank tributary of Yamuna', note:'Westernmost major MP river. Drains Malwa Plateau; forms ravines in Morena-Bhind.' },
+      { id:'kshipra', name:'Kshipra', group:'ganga', color:'#38bdf8', width:2.2,
+        d:'M 224,254 Q 230,222 216,184 T 212,158', lx:234, ly:208, len:'195 km',
+        flow:'North (joins Chambal)', origin:'Kakra Bardi Hills (Indore)',
+        bank:'Right-bank tributary of Chambal', note:'Ganga of Malwa. Ujjain (Simhastha Kumbh) sits on its bank.' },
+      { id:'kalisindh', name:'Kalisindh', group:'ganga', color:'#38bdf8', width:2.2,
+        d:'M 262,254 Q 272,204 268,158 T 256,112', lx:274, ly:182, len:'150+ km',
+        flow:'North (joins Chambal in Rajasthan)', origin:'Bagli (Dewas)',
+        bank:'Right-bank tributary of Chambal', note:'Drains Malwa. Lies east of Kshipra and west of Parbati.' },
+      { id:'parbati', name:'Parbati', group:'ganga', color:'#38bdf8', width:2.2,
+        d:'M 308,248 Q 312,196 300,152 T 292,102', lx:312, ly:162, len:'470 km',
+        flow:'North (joins Chambal in Rajasthan)', origin:'Ashta (Sehore, Vindhya)',
+        bank:'Right-bank tributary of Chambal', note:'Easternmost of the major Malwa tributaries joining Chambal.' },
+      { id:'sindh', name:'Sindh', group:'ganga', color:'#0ea5e9', width:2.5, marker:'vmArrowBlue',
+        d:'M 358,224 Q 368,178 378,136 T 396,86 L 412,62', lx:372, ly:122, len:'470 km',
+        flow:'North (joins Yamuna near Etawah, UP)', origin:'Sironj (Vidisha)',
+        bank:'Direct right-bank tributary of Yamuna', note:'Divides the Malwa Plateau from Bundelkhand.' },
+      { id:'betwa', name:'Betwa', group:'ganga', color:'#0284c7', width:3.0, marker:'vmArrowBlue',
+        d:'M 382,254 Q 402,212 420,178 T 456,120 L 486,84', lx:422, ly:194, len:'480 km',
+        flow:'Northeast (joins Yamuna at Hamirpur, UP)', origin:'Kumragaon (Raisen, east edge of Malwa)',
+        bank:'Direct right-bank tributary of Yamuna', note:'Flows via Vidisha/Sanchi into Bundelkhand (Orchha, Jhansi). Tribs: Bina, Dhasan, Jamni.' },
+      { id:'ken', name:'Ken', group:'ganga', color:'#0ea5e9', width:2.6, marker:'vmArrowBlue',
+        d:'M 526,238 Q 528,198 532,162 T 540,104', lx:536, ly:186, len:'427 km',
+        flow:'North (joins Yamuna in Banda, UP)', origin:'Kaimur Hills (Katni)',
+        bank:'Direct right-bank tributary of Yamuna', note:'Does NOT cross Malwa. Flows north through Bundelkhand (Panna, Chhatarpur).' },
+      { id:'tons', name:'Tons', group:'ganga', color:'#0ea5e9', width:2.4, marker:'vmArrowBlue',
+        d:'M 594,218 Q 618,186 638,154 T 668,118', lx:626, ly:170, len:'320 km',
+        flow:'Northeast (joins Ganga directly at Sirsa, UP)', origin:'Kaimur Range (Satna)',
+        bank:'Direct right-bank tributary of Ganga (NOT Yamuna)', note:'MPPSC trap: joins Ganga directly, bypassing Yamuna.' },
+      { id:'son', name:'Son', group:'ganga', color:'#0369a1', width:3.2, marker:'vmArrowBlue',
+        d:'M 664,274 Q 656,232 676,198 T 718,156 L 758,128', lx:688, ly:204, len:'780 km',
+        flow:'North -> Northeast (joins Ganga near Patna)', origin:'Amarkantak (Anuppur)',
+        bank:'Direct right-bank tributary of Ganga', note:'Easternmost major river. Bansagar Dam; key trib: Johilla.' },
+      // Narmada System
+      { id:'narmada', name:'Narmada', group:'narmada', color:'#059669', width:4.5, marker:'vmArrowGreen',
+        d:'M 662,276 Q 608,288 548,278 T 456,288 Q 378,296 302,304 T 192,312 Q 134,314 78,308', lx:318, ly:318, len:'1,312 km',
+        flow:'East -> West (Rift Valley -> Gulf of Khambhat)', origin:'Amarkantak (Anuppur, 1,077 km in MP)',
+        bank:'Main river — 41 tributaries (22 Left, 19 Right)', note:'Forms an estuary. Ve-Nu-S: Vindhya (N / Right) · Narmada · Satpura (S / Left).' },
+      { id:'hatni', name:'Hatni', group:'narmada', color:'#14b8a6', width:1.9,
+        d:'M 148,266 Q 150,288 152,310', lx:140, ly:262, len:'~80 km',
+        flow:'South (joins Narmada)', origin:'Alirajpur / Dhar (Vindhya)',
+        bank:'Right Bank (North)', note:'Westmost major right-bank tributary in MP.' },
+      { id:'uri', name:'Uri', group:'narmada', color:'#14b8a6', width:1.9,
+        d:'M 188,266 Q 190,288 192,310', lx:184, ly:262, len:'Short',
+        flow:'South (joins Narmada)', origin:'Dhar (Vindhya)',
+        bank:'Right Bank (North)', note:'Between Hatni (west) and Man (east).' },
+      { id:'man', name:'Man', group:'narmada', color:'#14b8a6', width:1.9,
+        d:'M 226,268 Q 226,288 228,308', lx:226, ly:264, len:'~90 km',
+        flow:'South (joins Narmada)', origin:'Dhar (Vindhya)',
+        bank:'Right Bank (North)', note:'East of Uri, west of Kolar.' },
+      { id:'kolar', name:'Kolar', group:'narmada', color:'#14b8a6', width:2.1,
+        d:'M 332,262 Q 332,282 328,300', lx:332, ly:258, len:'~101 km',
+        flow:'South (joins Narmada)', origin:'Sehore (Vindhya)',
+        bank:'Right Bank (North)', note:'Kolar Dam supplies water to Bhopal.' },
+      { id:'barna', name:'Barna', group:'narmada', color:'#14b8a6', width:2.1,
+        d:'M 404,256 Q 402,276 400,294', lx:404, ly:252, len:'~105 km',
+        flow:'South (joins Narmada)', origin:'Raisen (Vindhya)',
+        bank:'Right Bank (North)', note:'Barna Dam in Raisen district.' },
+      { id:'tendoni', name:'Tendoni', group:'narmada', color:'#14b8a6', width:1.9,
+        d:'M 454,252 Q 452,270 450,288', lx:454, ly:248, len:'Short',
+        flow:'South (joins Narmada)', origin:'Raisen / Sagar border',
+        bank:'Right Bank (North)', note:'Between Barna (west) and Hiran (east).' },
+      { id:'hiran', name:'Hiran', group:'narmada', color:'#14b8a6', width:2.2,
+        d:'M 526,248 Q 520,264 514,280', lx:526, ly:244, len:'188 km',
+        flow:'Southwest (joins Narmada)', origin:'Kundam (Jabalpur)',
+        bank:'Right Bank (North)', note:'Easternmost major right-bank tributary.' },
+      { id:'goi', name:'Goi', group:'narmada', color:'#65a30d', width:1.9,
+        d:'M 176,348 Q 178,330 182,312', lx:170, ly:360, len:'~129 km',
+        flow:'North (joins Narmada)', origin:'Barwani (Satpura)',
+        bank:'Left Bank (South)', note:'Westmost major left-bank tributary in MP.' },
+      { id:'kundi', name:'Kundi', group:'narmada', color:'#65a30d', width:1.9,
+        d:'M 228,348 Q 228,328 232,308', lx:226, ly:360, len:'~120 km',
+        flow:'North (joins Narmada)', origin:'Khargone (Satpura)',
+        bank:'Left Bank (South)', note:'Flows through Khargone.' },
+      { id:'ctawa', name:'Chhota Tawa', group:'narmada', color:'#65a30d', width:2.0,
+        d:'M 284,344 Q 282,324 278,306', lx:274, ly:356, len:'~169 km',
+        flow:'North (joins Narmada)', origin:'Khandwa (Satpura)',
+        bank:'Left Bank (South)', note:'Distinct from larger Tawa further east.' },
+      { id:'tawa', name:'Tawa', group:'narmada', color:'#4d7c0f', width:2.8,
+        d:'M 378,358 Q 374,328 368,296', lx:382, ly:344, len:'172 km',
+        flow:'Northwest (joins at Bandrabhan)', origin:'Mahadeo Hills (Pachmarhi)',
+        bank:'Left Bank (South) — LARGEST', note:'Largest tributary of Narmada. Tawa Dam in Narmadapuram.' },
+      { id:'dudhi', name:'Dudhi', group:'narmada', color:'#65a30d', width:1.9,
+        d:'M 432,334 Q 428,314 424,292', lx:432, ly:345, len:'~129 km',
+        flow:'North (joins Narmada)', origin:'Chhindwara (Satpura)',
+        bank:'Left Bank (South)', note:'Between Tawa (west) and Shakkar (east).' },
+      { id:'shakkar', name:'Shakkar', group:'narmada', color:'#65a30d', width:1.9,
+        d:'M 472,334 Q 468,312 466,286', lx:472, ly:345, len:'~161 km',
+        flow:'North (joins Narmada)', origin:'Chhindwara (Satpura)',
+        bank:'Left Bank (South)', note:'Flows through Narsinghpur.' },
+      { id:'sher', name:'Sher', group:'narmada', color:'#65a30d', width:1.9,
+        d:'M 512,328 Q 508,308 504,282', lx:512, ly:339, len:'~129 km',
+        flow:'North (joins Narmada)', origin:'Seoni (Satpura)',
+        bank:'Left Bank (South)', note:'Joins Narmada in Narsinghpur.' },
+      { id:'banjar', name:'Banjar', group:'narmada', color:'#65a30d', width:2.0,
+        d:'M 570,336 Q 568,310 564,280', lx:570, ly:347, len:'~184 km',
+        flow:'North (joins near Mandla)', origin:'Balaghat / Kanha',
+        bank:'Left Bank (South)', note:'Flows through Kanha National Park.' },
+      { id:'burhner', name:'Burhner', group:'narmada', color:'#65a30d', width:1.9,
+        d:'M 616,326 Q 612,304 606,284', lx:616, ly:337, len:'~177 km',
+        flow:'Northwest (joins in Mandla)', origin:'Maikal Range (Dindori)',
+        bank:'Left Bank (South)', note:'Easternmost major left-bank tributary.' },
+      // Tapti, Mahi, Godavari
+      { id:'mahi', name:'Mahi', group:'south', color:'#f59e0b', width:2.8, marker:'vmArrowAmber',
+        d:'M 156,286 Q 128,262 110,224 T 94,186 Q 78,224 62,262', lx:84, ly:204, len:'583 km',
+        flow:'Inverted U -> Arabian Sea', origin:'Sardarpura / Amjhera (Dhar)',
+        bank:'Independent west-flowing', note:'Crosses the Tropic of Cancer TWICE.' },
+      { id:'tapti', name:'Tapti', group:'south', color:'#f59e0b', width:3.2, marker:'vmArrowAmber',
+        d:'M 342,388 Q 272,394 206,386 T 118,374 L 68,366', lx:196, ly:400, len:'724 km',
+        flow:'East -> West (Gulf of Khambhat)', origin:'Multai (Betul)',
+        bank:'Main river — Purna, Aner, Girna', note:'Runs parallel to Narmada south of Satpura. Forms estuary.' },
+      { id:'wainganga', name:'Wainganga', group:'south', color:'#f43f5e', width:2.8, marker:'vmArrowRose',
+        d:'M 516,356 Q 528,386 520,420 L 516,442', lx:534, ly:412, len:'569 km',
+        flow:'South (joins Wardha -> Pranhita -> Godavari)', origin:'Paraswada Plateau (Seoni)',
+        bank:'Godavari Basin', note:'Joins Wardha to form Pranhita in Maharashtra.' },
+      { id:'pench', name:'Pench', group:'south', color:'#fb7185', width:2.0,
+        d:'M 468,358 Q 486,382 518,402', lx:454, ly:392, len:'~274 km',
+        flow:'Southeast (joins Kanhan -> Wainganga)', origin:'Chhindwara (Satpura)',
+        bank:'Godavari Basin tributary', note:'Flows through Pench National Park.' }
+    ];
+
+    function vmSelectRiver(id) {
+      const r = VMAP_RIVERS.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('vmName').textContent = r.name;
+      document.getElementById('vmLen').textContent = r.len;
+      document.getElementById('vmFlow').textContent = r.flow;
+      document.getElementById('vmOrigin').textContent = r.origin;
+      document.getElementById('vmBank').textContent = r.bank;
+      document.getElementById('vmNote').textContent = r.note;
+      const badge = document.getElementById('vmBadge');
+      const labels = { ganga:'Ganga–Yamuna Basin', narmada:'Narmada Basin', south:'Tapti · Mahi · Godavari' };
+      badge.textContent = labels[r.group] || r.group;
+      badge.style.background = r.color + '22';
+      badge.style.color = r.color;
+      document.querySelectorAll('#mpVectorMap .vmap-path').forEach(node => {
+        const meta = VMAP_RIVERS.find(x => x.id === node.dataset.id);
+        node.setAttribute('stroke-width', node.dataset.id === id ? (meta.width + 2) : meta.width);
+      });
+      document.querySelectorAll('#tab-drainage .vmap-seq-pill').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.id === id);
+      });
+    }
+
+    function vmApplyFilter(filter) {
+      document.querySelectorAll('#drainFilters .drain-chip').forEach(b => {
+        b.classList.toggle('active', b.dataset.basin === filter);
+      });
+      document.querySelectorAll('#mpVectorMap .vmap-path, #mpVectorMap .vmap-label').forEach(n => {
+        const show = filter === 'all' || n.dataset.group === filter;
+        n.classList.toggle('vmap-dim', !show);
+      });
+    }
+
     function renderDrainage() {
-      const grid = document.getElementById('drainGrid');
-      if (!grid) return;
+      const rLayer = document.getElementById('vmRiversLayer');
+      if (!rLayer) return;
       if (!_drainWired) {
         _drainWired = true;
+        const pLayer = document.getElementById('vmPointsLayer');
+        const lLayer = document.getElementById('vmLabelsLayer');
+        const NS = 'http://www.w3.org/2000/svg';
+        const mk = (tag, attrs) => {
+          const el = document.createElementNS(NS, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+          return el;
+        };
+        VMAP_RIVERS.forEach(r => {
+          const path = mk('path', { d: r.d, stroke: r.color, 'stroke-width': r.width, class: 'vmap-path', 'data-id': r.id, 'data-group': r.group });
+          if (r.marker) path.setAttribute('marker-end', `url(#${r.marker})`);
+          path.addEventListener('click', () => vmSelectRiver(r.id));
+          rLayer.appendChild(path);
+
+          const g = mk('g', { class: 'vmap-label', 'data-id': r.id, 'data-group': r.group });
+          g.addEventListener('click', () => vmSelectRiver(r.id));
+          const t = mk('text', {
+            x: r.lx, y: r.ly, 'text-anchor': 'middle',
+            'font-size': ['narmada','chambal','son','betwa','tapti'].includes(r.id) ? '11.5' : '10',
+            'font-weight': ['narmada','chambal','son','betwa','tapti'].includes(r.id) ? '800' : '700',
+            fill: r.color, stroke: 'var(--bg-card)', 'stroke-width': '3.5', 'paint-order': 'stroke'
+          });
+          t.textContent = r.name;
+          g.appendChild(t);
+          lLayer.appendChild(g);
+        });
+        [
+          { label:'Amarkantak', x:662, y:276 },
+          { label:'Indore/Mhow', x:214, y:254 },
+          { label:'Multai', x:342, y:388 }
+        ].forEach(o => {
+          pLayer.appendChild(mk('circle', { cx:o.x, cy:o.y, r:4.5, fill:'var(--bg-card)', stroke:'var(--ink)', 'stroke-width':2 }));
+          const lbl = mk('text', { x:o.x, y:o.y - 8, 'text-anchor':'middle', 'font-size':'10', 'font-weight':'800', fill:'var(--text-primary)', stroke:'var(--bg-card)', 'stroke-width':'3', 'paint-order':'stroke' });
+          lbl.textContent = o.label;
+          pLayer.appendChild(lbl);
+        });
+        const fillSeq = (cid, ids) => {
+          const box = document.getElementById(cid);
+          if (!box) return;
+          ids.forEach((id, i) => {
+            const r = VMAP_RIVERS.find(x => x.id === id);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vmap-seq-pill';
+            btn.dataset.id = id;
+            btn.textContent = r ? r.name : id;
+            btn.addEventListener('click', () => { vmApplyFilter(r.group); vmSelectRiver(id); });
+            box.appendChild(btn);
+            if (i < ids.length - 1) {
+              const s = document.createElement('span');
+              s.className = 'vmap-seq-arrow';
+              s.innerHTML = '&rarr;';
+              box.appendChild(s);
+            }
+          });
+        };
+        fillSeq('vmSeqGanga', ['chambal','kshipra','kalisindh','parbati','sindh','betwa','ken','tons','son']);
+        fillSeq('vmSeqNarmadaR', ['hatni','uri','man','kolar','barna','tendoni','hiran']);
+        fillSeq('vmSeqNarmadaL', ['goi','kundi','ctawa','tawa','dudhi','shakkar','sher','banjar','burhner']);
         document.querySelectorAll('#drainFilters .drain-chip').forEach(btn => {
           btn.addEventListener('click', () => {
             _drainFilter = btn.dataset.basin;
-            document.querySelectorAll('#drainFilters .drain-chip').forEach(b => b.classList.toggle('active', b === btn));
-            renderDrainage();
+            vmApplyFilter(_drainFilter);
           });
         });
-        const lb = document.getElementById('drainLightbox');
-        const cb = document.getElementById('drainLightboxClose');
-        if (cb) cb.addEventListener('click', closeDrainLightbox);
-        if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeDrainLightbox(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrainLightbox(); });
+        vmSelectRiver('narmada');
       }
-      const items = _drainFilter === 'all' ? DRAINAGE_DATA : DRAINAGE_DATA.filter(r => r.basin === _drainFilter);
-      grid.innerHTML = items.map(r => {
-        const imgSrc = `assets/images/drainage_${r.slug}.webp`;
-        const rbtHtml = r.rbt.map(t => `<span class="drain-trib-pill">${t}</span>`).join('<span style="color:var(--text-muted);">&rarr;</span>');
-        const lbtHtml = r.lbt.map(t => `<span class="drain-trib-pill">${t}</span>`).join('<span style="color:var(--text-muted);">&rarr;</span>');
-        const factsHtml = r.facts.map(f => `<li>${f}</li>`).join('');
-        return `
-          <article class="drain-card basin-${r.basin}" id="drain-card-${r.slug}">
-            <div class="drain-card-hdr">
-              <div class="drain-title-wrap">
-                <span class="drain-num">${r.num}</span>
-                <div>
-                  <div class="drain-name">${r.name} <span style="font-weight:600;font-size:0.78rem;color:var(--text-muted);">(${r.alt})</span></div>
-                  <div class="drain-sub">${r.flow} &middot; ${r.length}</div>
-                </div>
-              </div>
-              <span class="drain-basin-tag">${r.basinLabel}</span>
-            </div>
-            <button type="button" class="drain-img-btn" data-zoom-src="${imgSrc}" data-zoom-alt="${r.name} River Tributary Map">
-              <img src="${imgSrc}" alt="${r.name} tributary map with RBT and LBT order" loading="lazy" decoding="async" />
-              <span class="drain-zoom-hint">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
-                Zoom
-              </span>
-            </button>
-            <div class="drain-body">
-              <div class="drain-meta-grid">
-                <div><strong>Origin:</strong> ${r.origin}</div>
-                <div><strong>Mouth:</strong> ${r.mouth}</div>
-                <div><strong>Largest Trib:</strong> ${r.largest}</div>
-                <div><strong>Direction:</strong> ${r.flow}</div>
-              </div>
-              <div class="drain-bank-row"><span class="drain-bank-lbl rbt">RBT</span>${rbtHtml}</div>
-              <div class="drain-bank-row"><span class="drain-bank-lbl lbt">LBT</span>${lbtHtml}</div>
-              <div class="drain-mnem-box"><strong>Mnemonic:</strong> RBT <code>${r.rbtMnem}</code> &nbsp;|&nbsp; LBT <code>${r.lbtMnem}</code></div>
-              <ul class="drain-facts">${factsHtml}</ul>
-            </div>
-          </article>
-        `;
-      }).join('');
-      grid.querySelectorAll('.drain-img-btn').forEach(btn => {
-        btn.addEventListener('click', () => openDrainLightbox(btn.dataset.zoomSrc, btn.dataset.zoomAlt));
-      });
+      vmApplyFilter(_drainFilter === 'west' || _drainFilter === 'yamuna' ? 'all' : _drainFilter);
     }
 
     const PILLARS = {
@@ -5871,7 +6186,7 @@
         label: 'Atlas',
         tabs: [
           { id: 'map', label: 'MP Map · 55' },
-          { id: 'drainage', label: 'Drainage · 8' }
+          { id: 'drainage', label: 'Drainage Map' }
         ]
       },
       vault: {
@@ -10286,15 +10601,11 @@
       }
       function jumpRiver(slug) {
         _drainFilter = 'all';
-        document.querySelectorAll('#drainFilters .drain-chip').forEach(b => b.classList.toggle('active', b.dataset.basin === 'all'));
         switchTab('drainage');
         setTimeout(() => {
-          const el = document.getElementById('drain-card-' + slug);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.classList.remove('cmd-pulse');
-            void el.offsetWidth;
-            el.classList.add('cmd-pulse');
+          if (typeof vmSelectRiver === 'function') {
+            vmApplyFilter('all');
+            vmSelectRiver(slug);
           }
         }, 70);
       }
