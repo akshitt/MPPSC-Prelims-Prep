@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MPPSC Prep" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=3" />
   <title>MP Prelims Prep — 4-Day Jumpstarter, 450 Theme Bank, 900 PYQs &amp; Offline MP Map</title>
   <script src="assets/vendor/d3.min.js"></script>
   <script src="assets/vendor/topojson-client.min.js"></script>
@@ -2847,8 +2847,11 @@
     }
     .drain-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 680px) {
+      .drain-grid { grid-template-columns: 1fr; }
     }
     .drain-card {
       background: var(--bg-card);
@@ -3793,6 +3796,214 @@
       .map-float-dock [data-quick-ov="blank"] { display: none; }
     }
 
+
+    /* ==================== HORIZONTAL COLLAPSIBLE THEMES BAR + FULL-WIDTH OVERLAY DOSSIER ==================== */
+    .map-theme-bar {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-left: 4px solid var(--accent) !important;
+      background: var(--bg-card);
+    }
+    .map-theme-bar-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .map-theme-bar-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 3px 6px 3px 2px; border-radius: 999px;
+      cursor: pointer; background: transparent; border: none;
+      transition: background 0.14s ease;
+    }
+    .map-theme-bar-toggle:hover { background: var(--bg-elev); }
+    .map-active-theme-pill {
+      display: inline-flex; align-items: center;
+      padding: 2.5px 10px; border-radius: 999px;
+      font-size: 11.2px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(181, 68, 42, 0.30);
+    }
+    .map-bar-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .map-legend-toggle {
+      padding: 3px 9px !important;
+      border: 1px solid var(--border-soft) !important;
+      background: var(--bg-elev) !important;
+    }
+    .map-legend-toggle[aria-expanded="false"] .map-leg-chev { transform: rotate(-90deg); }
+    .map-legend-toggle[aria-expanded="true"] {
+      border-color: rgba(31, 94, 75, 0.35) !important;
+      background: var(--forest-soft) !important;
+    }
+    .map-legend-toggle[aria-expanded="true"] .map-rail-title { color: var(--forest); }
+    .map-legend-collapse {
+      display: grid; grid-template-rows: 1fr;
+      transition: grid-template-rows 0.2s ease, opacity 0.18s ease, margin-top 0.18s ease;
+      margin-top: 6px; opacity: 1;
+    }
+    .map-legend-collapse.is-collapsed {
+      grid-template-rows: 0fr; opacity: 0; margin-top: 0;
+    }
+    .map-legend-inner { overflow: hidden; }
+    .map-legend-inline {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 4px 10px;
+      padding: 5px 10px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 10.6px; font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+    .map-legend-inline > span {
+      display: inline-flex; align-items: center; gap: 3px;
+      white-space: nowrap;
+    }
+    .map-legend-inline .layer-swatch {
+      width: 8px; height: 8px; border-radius: 2px; margin-right: 1px;
+      border: 1px solid rgba(42, 30, 23, 0.45);
+    }
+    #tab-map .map-float-banners {
+      left: 16px; right: 60px; max-width: 520px; margin: 0 auto;
+    }
+    #tab-map .map-stage.dossier-open .map-float-banners {
+      right: 416px;
+    }
+    .map-bar-chev {
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    .map-theme-bar.is-collapsed .map-bar-chev { transform: rotate(-90deg); }
+    .map-bar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .map-theme-bar-body {
+      display: grid; grid-template-rows: 1fr;
+      transition: grid-template-rows 0.22s ease, opacity 0.2s ease, margin-top 0.2s ease;
+      margin-top: 8px; opacity: 1;
+    }
+    .map-theme-bar.is-collapsed .map-theme-bar-body {
+      grid-template-rows: 0fr; opacity: 0; margin-top: 0;
+    }
+    .map-theme-bar-inner { overflow: hidden; }
+    #mapLayerBtns.map-theme-pills-row {
+      display: flex !important; flex-direction: row !important;
+      flex-wrap: wrap; gap: 6px; padding: 2px 1px;
+    }
+    #mapLayerBtns.map-theme-pills-row button[data-mode] {
+      width: auto !important;
+      justify-content: center;
+      border-radius: 999px !important;
+      padding: 5px 11px !important;
+      font-size: 11.8px !important;
+      border: 1px solid var(--border-soft) !important;
+      background: var(--bg-elev);
+      color: var(--text-secondary);
+      border-left: 1px solid var(--border-soft) !important;
+    }
+    #mapLayerBtns.map-theme-pills-row button[data-mode]:hover {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: rgba(181, 68, 42, 0.4) !important;
+    }
+    #mapLayerBtns.map-theme-pills-row button[data-mode].active {
+      background: var(--accent) !important; color: #FFFDF8 !important;
+      border-color: var(--accent) !important;
+      border-left: 1px solid var(--accent) !important;
+    }
+
+    /* Full-width Map Layout */
+    #tab-map .map-layout,
+    #tab-map .map-layout.full-stage {
+      display: block !important;
+      grid-template-columns: none !important;
+      position: relative;
+    }
+    #tab-map .map-stage {
+      width: 100%;
+      height: min(76vh, 700px);
+      min-height: 500px;
+    }
+
+    /* Floating Right-Side District Dossier Overlay */
+    #tab-map .dossier-panel.dossier-overlay,
+    #tab-map .map-layout.full-stage #districtDossier {
+      display: block !important;
+      position: absolute;
+      top: 12px; right: 12px; bottom: 12px;
+      width: 344px; max-width: calc(100% - 24px);
+      max-height: none;
+      z-index: 22;
+      background: var(--glass-bg) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong) !important;
+      box-shadow: var(--shadow-float) !important;
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+    }
+    #tab-map .dossier-panel.dossier-overlay.is-collapsed,
+    #tab-map .map-layout.full-stage #districtDossier.is-collapsed {
+      transform: translateX(calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .dossier-close-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 999px;
+      border: 1px solid var(--border-soft); background: var(--bg-elev);
+      color: var(--text-secondary); font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .dossier-close-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    /* Zoom buttons smoothly glide left of the open overlay dossier on desktop */
+    #tab-map .map-zoom-fabs {
+      transition: right 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+      right: 12px;
+    }
+    #tab-map .map-stage.dossier-open .map-zoom-fabs {
+      right: 368px;
+    }
+    #tab-map .map-stage.dossier-open .mp-compass-rose {
+      right: 374px;
+    }
+    #tab-map .mp-compass-rose {
+      transition: right 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Mobile bottom-sheet override for overlay dossier */
+    @media (max-width: 960px) {
+      #tab-map .map-stage {
+        height: min(68vh, 520px);
+        min-height: 400px;
+      }
+      #tab-map .map-stage.dossier-open .map-zoom-fabs { right: 12px; }
+      #tab-map .map-stage.dossier-open .map-float-banners { left: 10px; right: 54px; }
+      #tab-map .map-float-banners { left: 10px; right: 54px; }
+      #tab-map .map-stage.dossier-open .mp-compass-rose { right: 10px; }
+      #tab-map .dossier-panel.dossier-overlay,
+      #tab-map .map-layout.full-stage #districtDossier {
+        position: fixed;
+        top: auto; left: 0; right: 0; bottom: 0;
+        width: 100%; max-width: 100%; max-height: 78vh;
+        border-radius: 18px 18px 0 0;
+        z-index: 76;
+        transform: translateY(105%);
+        opacity: 1;
+        pointer-events: auto;
+        background: var(--bg-card) !important;
+      }
+      #tab-map .dossier-panel.dossier-overlay.is-collapsed {
+        transform: translateY(105%);
+        opacity: 1;
+        pointer-events: none;
+      }
+      #tab-map .dossier-panel.dossier-overlay.mobile-open {
+        transform: translateY(0) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .map-theme-bar { padding: 7px 10px; margin-bottom: 8px; }
+      .map-bar-actions .comic-btn.sm { padding: 4px 8px; font-size: 11px; }
+    }
+
   </style>
 </head>
 <body>
@@ -4095,51 +4306,62 @@
         <!-- ==================== TAB 7: LAYERED INTERACTIVE MP MAP (55 DISTRICTS + 51 SITES) ==================== -->
     <section id="tab-map" class="hidden">
       <div class="map-mobile-backdrop" id="mapMobileBackdrop"></div>
-      <div class="map-layout" id="mapLayout">
-        <!-- Col 1: Left Theme Rail (slide-in drawer on mobile) -->
-        <aside class="map-theme-rail" id="mapThemeRail" aria-label="Map Themes">
-          <div class="map-rail-hdr">
-            <span class="map-rail-title">◆ Map Themes</span>
-            <button type="button" class="map-rail-close" id="btnCloseMobileThemes" aria-label="Close themes">✕</button>
+
+      <!-- Horizontal Collapsible Map Themes + Legend Bar -->
+      <div class="comic-panel map-theme-bar" id="mapThemeBar" aria-label="Map Themes and Legend">
+        <div class="map-theme-bar-hdr" id="mapThemeBarHdr">
+          <div class="map-bar-left">
+            <button type="button" class="map-theme-bar-toggle" id="btnToggleThemeBar" aria-expanded="true" aria-controls="mapThemeBarBody" title="Toggle Map Themes">
+              <span class="map-rail-title">◆ Map Themes</span>
+              <span class="map-active-theme-pill" id="mapThemeSummary">Divisions</span>
+              <svg class="map-bar-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <button type="button" class="map-theme-bar-toggle map-legend-toggle" id="btnToggleLegendBar" aria-expanded="true" aria-controls="mapLegendWrap" title="Toggle Legend">
+              <span class="map-rail-title">Legend</span>
+              <svg class="map-bar-chev map-leg-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
           </div>
-          <div id="mapLayerBtns">
-            <button type="button" class="comic-btn sm active" data-mode="divisions">Divisions</button>
-            <button type="button" class="comic-btn sm" data-mode="physio">Physiography</button>
-            <button type="button" class="comic-btn sm" data-mode="tropic">Tropic of Cancer</button>
-            <button type="button" class="comic-btn sm" data-mode="st">ST Population %</button>
-            <button type="button" class="comic-btn sm" data-mode="pvtg">Tribes &amp; PVTGs</button>
-            <button type="button" class="comic-btn sm" data-mode="borders">State Borders</button>
-            <button type="button" class="comic-btn sm" data-mode="isfr">ISFR Forest</button>
-            <button type="button" class="comic-btn sm" data-mode="pyqheat">PYQ Heat</button>
-            <button type="button" class="comic-btn sm" data-mode="history">History</button>
-            <button type="button" class="comic-btn sm" data-mode="culture">Culture &amp; GI</button>
-            <button type="button" class="comic-btn sm" data-mode="economy">Economy</button>
-          </div>
-          <div class="map-rail-actions">
+          <div class="map-bar-actions">
             <button type="button" class="comic-btn sm" id="btnTropicStepperToggle">☀ Tropic W→E</button>
             <button type="button" class="comic-btn sm yellow" id="btnMapQuizToggle">🎯 Quiz</button>
+            <button type="button" class="comic-btn sm active" id="btnToggleDossierOverlay" aria-expanded="true">◧ Dossier</button>
           </div>
-        </aside>
+        </div>
+        <div class="map-theme-bar-body" id="mapThemeBarBody">
+          <div class="map-theme-bar-inner">
+            <div id="mapLayerBtns" class="map-theme-pills-row">
+              <button type="button" class="comic-btn sm active" data-mode="divisions">Divisions</button>
+              <button type="button" class="comic-btn sm" data-mode="physio">Physiography</button>
+              <button type="button" class="comic-btn sm" data-mode="tropic">Tropic of Cancer</button>
+              <button type="button" class="comic-btn sm" data-mode="st">ST Population %</button>
+              <button type="button" class="comic-btn sm" data-mode="pvtg">Tribes &amp; PVTGs</button>
+              <button type="button" class="comic-btn sm" data-mode="borders">State Borders</button>
+              <button type="button" class="comic-btn sm" data-mode="isfr">ISFR Forest</button>
+              <button type="button" class="comic-btn sm" data-mode="pyqheat">PYQ Heat</button>
+              <button type="button" class="comic-btn sm" data-mode="history">History</button>
+              <button type="button" class="comic-btn sm" data-mode="culture">Culture &amp; GI</button>
+              <button type="button" class="comic-btn sm" data-mode="economy">Economy</button>
+            </div>
+          </div>
+        </div>
+        <div class="map-legend-collapse" id="mapLegendWrap">
+          <div class="map-legend-inner">
+            <div id="mapLegend" class="map-legend-inline"></div>
+          </div>
+        </div>
+      </div>
 
-        <!-- Col 2: Center Dominant Map Stage with Floating Overlays -->
+      <!-- Full-Width Map Canvas with Floating Dossier Overlay -->
+      <div class="map-layout" id="mapLayout">
         <div class="map-stage" id="mapStage">
           <div id="mapStatus" style="padding:16px;font-weight:700;font-size:13px;text-align:center;">Loading real Madhya Pradesh district boundaries (TopoJSON)...</div>
 
-          <!-- Mobile-only top triggers -->
-          <div class="map-mobile-bar">
-            <button type="button" class="map-mobile-pill" id="btnMobileMapThemes">◆ <span id="mapThemeSummary">Divisions</span></button>
-            <button type="button" class="map-mobile-pill primary" id="btnMobileMapDossier">Dossier</button>
-          </div>
-
-          <!-- Top-Left Floating Legend -->
-          <div id="mapLegend" class="map-legend-bar"></div>
-
-          <!-- Top-Right Floating Zoom & Full-Stage -->
+          <!-- Top-Right Floating Zoom & Full-Stage (shifts left smoothly when Dossier overlay is open) -->
           <div class="map-zoom-fabs" id="mapZoomFabs">
             <button type="button" id="btnZoomIn" title="Zoom In" aria-label="Zoom In">+</button>
             <button type="button" id="btnZoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
             <button type="button" id="btnZoomReset" title="Reset View" aria-label="Reset View">↺</button>
-            <button type="button" id="btnMapFullStage" title="Toggle Dossier" aria-label="Toggle Dossier">⛶</button>
+            <button type="button" id="btnMapFullStage" title="Toggle Dossier Overlay" aria-label="Toggle Dossier Overlay">⛶</button>
           </div>
 
           <!-- Top-Center Floating Banners (Tropic Stepper & Quiz) -->
@@ -4240,37 +4462,37 @@
               </button>
             </div>
           </div>
-        </div>
 
-        <!-- Col 3: Right District Dossier (slide-up bottom sheet on mobile) -->
-        <aside class="comic-panel dossier-panel" id="districtDossier">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span class="comic-badge" id="dosDiv">BHOPAL DIVISION</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);" id="dosTypeLbl">District Dossier</span>
-              <button type="button" class="dossier-mobile-close" id="btnCloseMobileDossier" aria-label="Close dossier">✕</button>
+          <!-- Floating District Dossier Overlay (right edge on desktop, slide-up sheet on mobile) -->
+          <aside class="comic-panel dossier-panel dossier-overlay" id="districtDossier">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="comic-badge" id="dosDiv">BHOPAL DIVISION</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);" id="dosTypeLbl">District Dossier</span>
+                <button type="button" class="dossier-close-btn" id="btnCloseMobileDossier" aria-label="Collapse dossier" title="Collapse Dossier">✕</button>
+              </div>
             </div>
-          </div>
-          <h2 id="dosTitle" style="font-size:21px;font-weight:800;margin-top:6px;">Bhopal</h2>
-          <div id="dosMetaPills" class="dos-meta-pills"></div>
-          <p id="dosIsfr" style="font-size:12px;font-weight:700;color:var(--forest);margin:3px 0 8px;"></p>
-          <div id="dosGallery" class="dos-gallery hidden"></div>
-          <div id="dosLayers"></div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-            <button type="button" class="comic-btn primary" id="btnJumpDistPyq" style="flex:1;justify-content:center;">Filter PYQs</button>
-            <button type="button" class="comic-btn sm yellow hidden" id="btnJumpVaultCard">Open Vault Note →</button>
-          </div>
-          <div style="margin-top:14px;border-top:1px dashed var(--border-strong);padding-top:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-              <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">51 Sites, 9 Rivers &amp; 55 Districts</span>
-              <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);" id="dirCountLbl"></span>
+            <h2 id="dosTitle" style="font-size:21px;font-weight:800;margin-top:6px;">Bhopal</h2>
+            <div id="dosMetaPills" class="dos-meta-pills"></div>
+            <p id="dosIsfr" style="font-size:12px;font-weight:700;color:var(--forest);margin:3px 0 8px;"></p>
+            <div id="dosGallery" class="dos-gallery hidden"></div>
+            <div id="dosLayers"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="comic-btn primary" id="btnJumpDistPyq" style="flex:1;justify-content:center;">Filter PYQs</button>
+              <button type="button" class="comic-btn sm yellow hidden" id="btnJumpVaultCard">Open Vault Note →</button>
             </div>
-            <input type="text" id="distQuickSearch" placeholder="e.g., Narmada, Bhimbetka, Mauganj, Panna..." style="width:100%;padding:6px 10px;font-size:12px;" />
-            <div class="dir-list" id="dirSiteList"></div>
-            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:10px 0 4px;">Quick-Jump All 55 Districts</div>
-            <div class="dist-chip-list" id="distChipList"></div>
-          </div>
-        </aside>
+            <div style="margin-top:14px;border-top:1px dashed var(--border-strong);padding-top:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">51 Sites, 9 Rivers &amp; 55 Districts</span>
+                <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);" id="dirCountLbl"></span>
+              </div>
+              <input type="text" id="distQuickSearch" placeholder="e.g., Narmada, Bhimbetka, Mauganj, Panna..." style="width:100%;padding:6px 10px;font-size:12px;" />
+              <div class="dir-list" id="dirSiteList"></div>
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin:10px 0 4px;">Quick-Jump All 55 Districts</div>
+              <div class="dist-chip-list" id="distChipList"></div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -6769,12 +6991,33 @@
         b.classList.toggle('active', !!ov[b.dataset.quickOv]);
       });
       const fullStage = ui.dossier === false;
+      const stageEl = document.getElementById('mapStage');
+      const dosEl = document.getElementById('districtDossier');
+      const themeBarEl = document.getElementById('mapThemeBar');
+      const themeBarBtn = document.getElementById('btnToggleThemeBar');
+      const dosBtn = document.getElementById('btnToggleDossierOverlay');
       document.getElementById('mapLayout').classList.toggle('full-stage', fullStage);
-      document.getElementById('mapStage').classList.toggle('full-stage', fullStage);
+      if (stageEl) {
+        stageEl.classList.toggle('full-stage', fullStage);
+        stageEl.classList.toggle('dossier-open', !fullStage);
+      }
+      if (dosEl) dosEl.classList.toggle('is-collapsed', fullStage);
+      if (dosBtn) {
+        dosBtn.classList.toggle('active', !fullStage);
+        dosBtn.setAttribute('aria-expanded', String(!fullStage));
+      }
+      const barCollapsed = !!state.mapThemeBarCollapsed;
+      if (themeBarEl) themeBarEl.classList.toggle('is-collapsed', barCollapsed);
+      if (themeBarBtn) themeBarBtn.setAttribute('aria-expanded', String(!barCollapsed));
+      const legCollapsed = !!state.mapLegendCollapsed || ui.legend === false;
+      const legWrap = document.getElementById('mapLegendWrap');
+      const legBtn = document.getElementById('btnToggleLegendBar');
+      if (legWrap) legWrap.classList.toggle('is-collapsed', legCollapsed);
+      if (legBtn) legBtn.setAttribute('aria-expanded', String(!legCollapsed));
       const fsBtn = document.getElementById('btnMapFullStage');
       fsBtn.classList.toggle('active', fullStage);
       fsBtn.textContent = fullStage ? '◧' : '⛶';
-      fsBtn.title = fullStage ? 'Show District Dossier' : 'Expand Map Canvas';
+      fsBtn.title = fullStage ? 'Show District Dossier' : 'Hide District Dossier';
       document.getElementById('mapZoomFabs').classList.toggle('hidden', ui.zoom === false);
       document.getElementById('btnTropicStepperToggle').classList.toggle('active', tropicStepOn);
     }
@@ -7488,35 +7731,66 @@
     document.getElementById('btnTheme').addEventListener('click', () => { state.dark = !state.dark; saveState(); applyTheme(); });
     document.getElementById('btnStatsToggle').addEventListener('click', () => switchTab('trends'));
 
-    // Mobile Map Drawers (Theme Rail & Slide-Over Dossier)
+    // Horizontal Theme Bar & Overlay Dossier Controls (desktop + mobile)
     function closeMobileMapDrawers() {
-      const tr = document.getElementById('mapThemeRail');
       const ds = document.getElementById('districtDossier');
       const bd = document.getElementById('mapMobileBackdrop');
-      if (tr) tr.classList.remove('mobile-open');
       if (ds) ds.classList.remove('mobile-open');
       if (bd) bd.classList.remove('open');
     }
     function openMobileMapDossier() {
       if (window.innerWidth > 960) return;
       const ds = document.getElementById('districtDossier');
-      const tr = document.getElementById('mapThemeRail');
       const bd = document.getElementById('mapMobileBackdrop');
-      if (tr) tr.classList.remove('mobile-open');
       if (ds) ds.classList.add('mobile-open');
       if (bd) bd.classList.add('open');
     }
-    document.getElementById('btnMobileMapThemes').addEventListener('click', () => {
-      const tr = document.getElementById('mapThemeRail');
-      const ds = document.getElementById('districtDossier');
-      const bd = document.getElementById('mapMobileBackdrop');
-      if (ds) ds.classList.remove('mobile-open');
-      if (tr) tr.classList.add('mobile-open');
-      if (bd) bd.classList.add('open');
-    });
-    document.getElementById('btnMobileMapDossier').addEventListener('click', openMobileMapDossier);
-    document.getElementById('btnCloseMobileThemes').addEventListener('click', closeMobileMapDrawers);
-    document.getElementById('btnCloseMobileDossier').addEventListener('click', closeMobileMapDrawers);
+    const btnThemeBar = document.getElementById('btnToggleThemeBar');
+    if (btnThemeBar) {
+      btnThemeBar.addEventListener('click', () => {
+        state.mapThemeBarCollapsed = !state.mapThemeBarCollapsed;
+        saveState();
+        syncMapControls();
+      });
+    }
+    const btnLegBar = document.getElementById('btnToggleLegendBar');
+    if (btnLegBar) {
+      btnLegBar.addEventListener('click', () => {
+        state.mapUi = Object.assign({ legend: true, zoom: true, dossier: true }, state.mapUi);
+        const nextCollapsed = !(!!state.mapLegendCollapsed || state.mapUi.legend === false);
+        state.mapLegendCollapsed = nextCollapsed;
+        state.mapUi.legend = !nextCollapsed;
+        saveState();
+        syncMapControls();
+        updateMapLegend();
+      });
+    }
+    const btnDosOverlay = document.getElementById('btnToggleDossierOverlay');
+    if (btnDosOverlay) {
+      btnDosOverlay.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          const ds = document.getElementById('districtDossier');
+          if (ds && ds.classList.contains('mobile-open')) closeMobileMapDrawers();
+          else openMobileMapDossier();
+        } else {
+          state.mapUi = Object.assign({ legend: true, zoom: true, dossier: true }, state.mapUi);
+          state.mapUi.dossier = state.mapUi.dossier === false;
+          saveState(); syncMapControls();
+        }
+      });
+    }
+    const btnCloseDos = document.getElementById('btnCloseMobileDossier');
+    if (btnCloseDos) {
+      btnCloseDos.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          closeMobileMapDrawers();
+        } else {
+          state.mapUi = Object.assign({ legend: true, zoom: true, dossier: true }, state.mapUi);
+          state.mapUi.dossier = false;
+          saveState(); syncMapControls();
+        }
+      });
+    }
     document.getElementById('mapMobileBackdrop').addEventListener('click', closeMobileMapDrawers);
 
     // Floating quick dock overlay toggles
@@ -7538,9 +7812,11 @@
       }
     });
 
-    // Auto-close mobile theme rail when selecting a theme on narrow screens
+    // Collapse horizontal themes bar on mobile after choosing a theme for maximum map area
     document.querySelectorAll('#mapLayerBtns button[data-mode]').forEach(b => {
-      b.addEventListener('click', () => { if (window.innerWidth <= 960) closeMobileMapDrawers(); });
+      b.addEventListener('click', () => {
+        if (window.innerWidth <= 960) { state.mapThemeBarCollapsed = true; saveState(); syncMapControls(); }
+      });
     });
 
     // Modal backdrop outside-click & Escape hygiene for all modals
