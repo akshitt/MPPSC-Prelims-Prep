@@ -3374,31 +3374,53 @@
     }
     .gear-item:hover { background: var(--accent-soft) !important; border-color: var(--border-soft) !important; }
 
-    /* Sub-Mode Strip */
-    .subnav-bar {
-      border-top: 1px solid var(--border-soft);
-      background: rgba(242, 233, 219, 0.52);
+    /* Sub-Mode Topbar Dropdown (between pillar bar and Search) */
+    .subnav-dd-wrap { position: relative; flex-shrink: 0; }
+    .subnav-dd-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px; padding: 0 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #FFFDF8;
+      font-size: 12.2px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(181, 68, 42, 0.24);
+      transition: all 0.15s ease;
     }
-    html.dark .subnav-bar { background: rgba(39, 32, 28, 0.55); }
-    .subnav-inner {
-      max-width: 1380px; margin: 0 auto;
-      padding: 5px 16px;
-      display: flex; align-items: center; justify-content: center;
-      gap: 6px; overflow-x: auto; scrollbar-width: none;
+    .subnav-dd-btn:hover { filter: brightness(1.06); }
+    .subnav-dd-btn .subnav-dd-chev { transition: transform 0.15s ease; flex-shrink: 0; }
+    .subnav-dd-btn[aria-expanded="true"] .subnav-dd-chev { transform: rotate(180deg); }
+    .subnav-dd-menu {
+      position: absolute; top: calc(100% + 7px); right: 0;
+      min-width: 196px; padding: 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-float);
+      display: flex; flex-direction: column; gap: 2px;
+      z-index: 95;
     }
-    .subnav-inner::-webkit-scrollbar { display: none; }
-    .subnav-pill {
-      padding: 4px 12px; border-radius: 999px;
-      font-size: 11.8px; font-weight: 700;
-      color: var(--text-secondary);
+    .subnav-dd-item {
+      width: 100%; text-align: left;
+      padding: 7px 11px; border-radius: 9px;
       border: 1px solid transparent;
-      white-space: nowrap; flex-shrink: 0;
-      transition: all 0.14s ease;
+      background: transparent; color: var(--text-primary);
+      font-size: 12.5px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: all 0.12s ease;
     }
-    .subnav-pill:hover { color: var(--text-primary); background: var(--bg-card); border-color: var(--border-soft); }
-    .subnav-pill.active {
-      background: var(--accent); color: #FFFDF8; border-color: var(--accent);
-      box-shadow: 0 2px 6px rgba(181, 68, 42, 0.28);
+    .subnav-dd-item:hover { background: var(--accent-soft); border-color: var(--border-soft); }
+    .subnav-dd-item.active {
+      background: var(--accent); color: #FFFDF8; border-color: var(--accent); font-weight: 700;
+    }
+    .subnav-dd-item.active::after {
+      content: ""; width: 6px; height: 6px; border-radius: 999px; background: #FFFDF8; flex-shrink: 0;
+    }
+    @media (max-width: 760px) {
+      .subnav-dd-btn { height: 34px; padding: 0 10px; font-size: 11.4px; max-width: 148px; }
+      .subnav-dd-lbl { overflow: hidden; text-overflow: ellipsis; }
     }
 
     /* Mastery Stats & Backup Card (now inside #tab-trends) */
@@ -4099,6 +4121,13 @@
       </nav>
 
       <div class="topbar-actions">
+        <div class="subnav-dd-wrap" id="subNavDdWrap">
+          <button type="button" class="subnav-dd-btn" id="btnSubNavDd" aria-haspopup="menu" aria-expanded="false" aria-controls="subNavDdMenu">
+            <span class="subnav-dd-lbl" id="subNavDdLabel">MP Map · 55</span>
+            <svg class="subnav-dd-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="subnav-dd-menu hidden" id="subNavDdMenu" role="menu"></div>
+        </div>
         <button type="button" class="cmd-trigger-btn" id="btnCmdPalette" aria-label="Search MPPSC Atlas">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
           <span class="cmd-lbl">Search</span>
@@ -4116,9 +4145,6 @@
           </div>
         </div>
       </div>
-    </div>
-    <div class="subnav-bar" id="subNavBar">
-      <div class="subnav-inner" id="subNavInner"></div>
     </div>
     <div class="mp-tribal-band" aria-hidden="true"></div>
   </header>
@@ -5832,18 +5858,47 @@
     Object.entries(PILLARS).forEach(([pk, pv]) => pv.tabs.forEach(t => { TAB_TO_PILLAR[t.id] = pk; }));
     const pillarLastTab = { practice: 'pyq', atlas: 'map', vault: 'vault', memory: 'traps', mastery: 'trends' };
 
+    function closeSubNavDd() {
+      const menu = document.getElementById('subNavDdMenu');
+      const btn = document.getElementById('btnSubNavDd');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
     function renderSubNav(pillarKey, activeTab) {
-      const bar = document.getElementById('subNavBar');
-      const inner = document.getElementById('subNavInner');
-      if (!bar || !inner) return;
+      const wrap = document.getElementById('subNavDdWrap');
+      const lbl = document.getElementById('subNavDdLabel');
+      const menu = document.getElementById('subNavDdMenu');
+      if (!wrap || !lbl || !menu) return;
+      closeSubNavDd();
       const p = PILLARS[pillarKey];
-      if (!p || p.tabs.length <= 1) { bar.classList.add('hidden'); inner.innerHTML = ''; return; }
-      bar.classList.remove('hidden');
-      inner.innerHTML = p.tabs.map(t => `<button type="button" class="subnav-pill${t.id === activeTab ? ' active' : ''}" data-subtab="${t.id}">${t.label}</button>`).join('');
-      inner.querySelectorAll('.subnav-pill').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.subtab));
+      if (!p || p.tabs.length <= 1) { wrap.classList.add('hidden'); menu.innerHTML = ''; return; }
+      wrap.classList.remove('hidden');
+      const cur = p.tabs.find(t => t.id === activeTab) || p.tabs[0];
+      lbl.textContent = cur.label;
+      menu.innerHTML = p.tabs.map(t => `<button type="button" role="menuitem" class="subnav-dd-item${t.id === activeTab ? ' active' : ''}" data-subtab="${t.id}">${t.label}</button>`).join('');
+      menu.querySelectorAll('.subnav-dd-item').forEach(btn => {
+        btn.addEventListener('click', () => { closeSubNavDd(); switchTab(btn.dataset.subtab); });
       });
     }
+
+    (function setupSubNavDd() {
+      const btn = document.getElementById('btnSubNavDd');
+      const menu = document.getElementById('subNavDdMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('hidden') && !e.target.closest('#subNavDdWrap')) closeSubNavDd();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSubNavDd();
+      });
+    })();
 
     function switchTab(tab) {
       if (!TAB_TO_PILLAR[tab]) tab = 'pyq';
@@ -10038,6 +10093,7 @@
       if (btnGear && menu) {
         btnGear.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (typeof closeSubNavDd === 'function') closeSubNavDd();
           const open = menu.classList.contains('hidden');
           menu.classList.toggle('hidden', !open);
           btnGear.setAttribute('aria-expanded', String(open));
