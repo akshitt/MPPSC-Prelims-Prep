@@ -496,6 +496,21 @@
       filter: drop-shadow(0 1px 1.5px rgba(15,23,42,0.28));
     }
     .split-pill:hover rect { fill: #FACC15; stroke-width: 1.8px; }
+    .dist-path.pesa-full { stroke: #FACC15 !important; stroke-width: 2.3px !important; }
+    .pesa-pill { cursor: pointer; pointer-events: auto; }
+    .pesa-pill rect {
+      fill: rgba(255,255,255,0.94); stroke-width: 1.4px;
+      filter: drop-shadow(0 1px 1.6px rgba(15,23,42,0.32));
+    }
+    .pesa-pill.full rect { fill: #FEF9C3; stroke-width: 1.7px; }
+    .pesa-pill text {
+      font-family: system-ui, -apple-system, 'Segoe UI', Inter, sans-serif;
+      font-size: 7.4px; font-weight: 800; letter-spacing: 0.01em;
+      text-anchor: middle; dominant-baseline: middle;
+    }
+    .pesa-pill:hover rect { fill: #FEF08A; }
+    [data-theme="dark"] .pesa-pill rect { fill: rgba(15,23,42,0.90); }
+    [data-theme="dark"] .pesa-pill.full rect { fill: #3B2F0B; }
     .split-pill text { font-size: 7.4px; font-weight: 900; fill: #181E34; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 
     /* Thick haloed animated rivers */
@@ -694,6 +709,8 @@
     }
     .dos-meta-pill.tropic { background: #FEF3C7; color: #92400E; border-color: #D97706; }
     .dos-meta-pill.pvtg { background: #FFE4E6; color: #9F1239; border-color: #E11D48; }
+    .dos-meta-pill.pesa { background: #EEF2FF; color: #1E3A8A; border-color: #2563EB; }
+    [data-theme="dark"] .dos-meta-pill.pesa { background: #1E293B; color: #93C5FD; border-color: #3B82F6; }
     .dos-meta-pill.heat { background: #FEE2E2; color: #991B1B; border-color: #DC2626; }
     .dir-list { max-height: 180px; overflow-y: auto; margin-top: 7px; display: grid; gap: 4px; }
     .dir-row {
@@ -4451,6 +4468,7 @@
               <button type="button" class="comic-btn sm" data-mode="tropic">Tropic of Cancer</button>
               <button type="button" class="comic-btn sm" data-mode="st">ST Population %</button>
               <button type="button" class="comic-btn sm" data-mode="pvtg">Tribes &amp; PVTGs</button>
+              <button type="button" class="comic-btn sm" data-mode="pesa">PESA (20)</button>
               <button type="button" class="comic-btn sm" data-mode="borders">State Borders</button>
               <button type="button" class="comic-btn sm" data-mode="isfr">ISFR Forest</button>
               <button type="button" class="comic-btn sm" data-mode="pyqheat">PYQ Heat</button>
@@ -7233,6 +7251,44 @@
       }
     ];
 
+    const PESA_TRIBE_COLORS = {
+      'Bhil': '#E11D48',
+      'Gond': '#2563EB',
+      'Korku': '#EA580C',
+      'Kol': '#0891B2',
+      'Sahariya': '#D97706'
+    };
+    const MP_PESA_DATA = {
+      'Alirajpur':    { cov: 'Full',    tribe: 'Bhil',     note: 'Highest ST % (89.0%) in MP' },
+      'Jhabua':       { cov: 'Full',    tribe: 'Bhil',     note: '2nd highest ST % (87.0%)' },
+      'Barwani':      { cov: 'Full',    tribe: 'Bhil',     note: 'Full PESA; 69.4% ST' },
+      'Dindori':      { cov: 'Full',    tribe: 'Gond',     note: 'Gond largest; Baiga PVTG' },
+      'Mandla':       { cov: 'Full',    tribe: 'Gond',     note: 'Gond largest; Baiga PVTG' },
+      'Dhar':         { cov: 'Partial', tribe: 'Bhil',     note: '12 tribal blocks (max in MP)' },
+      'Khargone':     { cov: 'Partial', tribe: 'Bhil',     note: 'West Nimar; Bhil & Bhilala' },
+      'Ratlam':       { cov: 'Partial', tribe: 'Bhil',     note: 'Sailana & Bajna blocks' },
+      'Anuppur':      { cov: 'Partial', tribe: 'Gond',     note: 'Gond largest; Baiga PVTG' },
+      'Balaghat':     { cov: 'Partial', tribe: 'Gond',     note: 'Gond largest; Baiga PVTG' },
+      'Betul':        { cov: 'Partial', tribe: 'Gond',     note: 'Gond largest (+ Korku)' },
+      'Chhindwara':   { cov: 'Partial', tribe: 'Gond',     note: 'Gond largest; Bharia PVTG' },
+      'Narmadapuram': { cov: 'Partial', tribe: 'Gond',     note: 'Kesla block; Gond (+ Korku)' },
+      'Seoni':        { cov: 'Partial', tribe: 'Gond',     note: '5 tribal blocks; Gond core' },
+      'Shahdol':      { cov: 'Partial', tribe: 'Gond',     note: 'PESA launched 15 Nov 2022' },
+      'Umaria':       { cov: 'Partial', tribe: 'Gond',     note: 'Pali block; Gond (+ Baiga)' },
+      'Khandwa':      { cov: 'Partial', tribe: 'Korku',    note: 'East Nimar; Korku belt' },
+      'Burhanpur':    { cov: 'Partial', tribe: 'Korku',    note: 'Khaknar block; Korku belt' },
+      'Sidhi':        { cov: 'Partial', tribe: 'Kol',      note: 'Kusmi block; Kol (+ Gond)' },
+      'Sheopur':      { cov: 'Partial', tribe: 'Sahariya', note: 'Karahal block; Sahariya PVTG' }
+    };
+    const PESA_OFFSETS = {
+      'Alirajpur': [-6, 4],
+      'Jhabua': [4, -4],
+      'Burhanpur': [0, 6],
+      'Khandwa': [0, -2],
+      'Mandla': [-4, 2],
+      'Dindori': [6, 0]
+    };
+
     const RIVER_INFO = {
       'Narmada': {
         origin: 'Amarkantak (Anuppur, Maikal Hills)',
@@ -7407,6 +7463,10 @@
         const mapP = { 'Baiga': '#059669', 'Bharia': '#7C3AED', 'Sahariya': '#D97706', 'Bhil': '#E11D48', 'Gond': '#2563EB', 'Korku': '#EA580C', 'Kol': '#0891B2' };
         return mapP[m.pvtg] || neutral;
       }
+      if (mode === 'pesa') {
+        const pd = MP_PESA_DATA[distName];
+        return pd ? (PESA_TRIBE_COLORS[pd.tribe] || '#2563EB') : neutral;
+      }
       if (mode === 'borders') {
         const b = m.borders || ['Interior'];
         if (b[0] === 'Interior') return isDark ? '#334155' : BORDER_COLORS.Interior;
@@ -7456,6 +7516,11 @@
       else if (mode === 'tropic') items = [['Tropic (14, incl. Agar Malwa)', '#F59E0B'], ['Other (incl. Shajapur trap)', '#ECEAE4']];
       else if (mode === 'st') items = [['60–89%', '#BE123C'], ['40–59%', '#E11D48'], ['25–39%', '#FB7185'], ['12–24%', '#FDA4AF'], ['5–11%', '#FFE4E6'], ['<5%', '#F5F5F4']];
       else if (mode === 'pvtg') items = [['Baiga (PVTG)', '#059669'], ['Bharia (PVTG)', '#7C3AED'], ['Sahariya (PVTG)', '#D97706'], ['Bhil', '#E11D48'], ['Gond', '#2563EB'], ['Korku', '#EA580C'], ['Kol', '#0891B2']];
+      else if (mode === 'pesa') {
+        items = [['Gond (10)', '#2563EB'], ['Bhil (6)', '#E11D48'], ['Korku (2)', '#EA580C'], ['Kol (1)', '#0891B2'], ['Sahariya (1)', '#D97706'], ['Non-PESA', state.dark ? '#242936' : '#ECEAE4']];
+        leg.innerHTML = items.map(([k, v]) => `<span><span class="layer-swatch" style="background:${v}"></span>${esc(k)}</span>`).join('') + '<span>★ = 5 Full PESA</span><span>89 Blocks • + Pandhurna (2023)</span>';
+        return;
+      }
       else if (mode === 'borders') items = [['UP', BORDER_COLORS.UP], ['RJ', BORDER_COLORS.RJ], ['MH', BORDER_COLORS.MH], ['CG', BORDER_COLORS.CG], ['GJ', BORDER_COLORS.GJ], ['Multi-State', BORDER_COLORS.Multi], ['Interior', BORDER_COLORS.Interior]];
       else if (mode === 'pyqheat') items = [['9+ PYQs', '#991B1B'], ['6–8', '#DC2626'], ['4–5', '#F97316'], ['2–3', '#FBBF24'], ['1', '#FEF08A'], ['0', '#F1F5F9']];
       else if (mode === 'isfr') items = [['Top Forest Area/%', '#059669'], ['TR / Major River', '#34D399'], ['Moderate', '#A7F3D0'], ['Lowest Area/%', '#FCA5A5']];
@@ -7543,6 +7608,8 @@
       if (m.borders && m.borders.length) pills.push(`<span class="dos-meta-pill">Borders: ${esc(m.borders.join(', '))}</span>`);
       if (m.tropic) pills.push('<span class="dos-meta-pill tropic">☀ Tropic of Cancer</span>');
       if (m.pvtg && m.pvtg !== 'None') pills.push(`<span class="dos-meta-pill pvtg">Tribe: ${esc(m.pvtg)}</span>`);
+      if (MP_PESA_DATA[name]) { const pd = MP_PESA_DATA[name]; pills.push(`<span class="dos-meta-pill pesa">⚖ PESA (${pd.cov}) · Max: ${pd.tribe}</span>`); }
+      else if (name === 'Pandhurna') pills.push(`<span class="dos-meta-pill pesa">⚖ PESA (21st · from Chhindwara) · Max: Gond</span>`);
       pills.push(`<span class="dos-meta-pill heat">🔥 ${pyqHits} PYQs</span>`);
       document.getElementById('dosMetaPills').innerHTML = pills.join('');
       document.getElementById('dosIsfr').textContent = `🌲 Forest / Geo Profile: ${d.isfr}`;
@@ -7953,6 +8020,7 @@
         .classed('selected', f => !state.mapActivePin && !activeRiverName && !activeRangeName && normDist(f.properties.district) === state.selectedDistrict)
         .classed('border-hi', f => !!(activeBorderSet && activeBorderSet.has(normDist(f.properties.district))))
         .classed('tropic-hi', f => !!(tropicActiveSet && tropicActiveSet.has(normDist(f.properties.district))))
+        .classed('pesa-full', f => state.mapMode === 'pesa' && !ov.blank && (MP_PESA_DATA[normDist(f.properties.district)] || {}).cov === 'Full')
         .classed('dimmed', f => {
           const dn = normDist(f.properties.district);
           if (activeBorderSet) return !activeBorderSet.has(dn);
@@ -8213,6 +8281,38 @@
         });
       }
 
+      // PESA (20) District Max-Tribe Markers
+      if (state.mapMode === 'pesa' && !ov.blank) {
+        const gPesa = mapG.append('g').attr('class', 'layer-dyn pesa-labels');
+        mpGeoFeatures.features.forEach(f => {
+          const dn = normDist(f.properties.district);
+          const pd = MP_PESA_DATA[dn];
+          if (!pd) return;
+          const [cx0, cy0] = mapPathFn.centroid(f);
+          const off = PESA_OFFSETS[dn] || [0, 0];
+          const cx = cx0 + off[0];
+          const cy = cy0 + off[1];
+          const col = PESA_TRIBE_COLORS[pd.tribe] || '#2563EB';
+          const lbl = pd.cov === 'Full' ? `★ ${pd.tribe}` : pd.tribe;
+          const bw = Math.max(28, lbl.length * 4.5 + 10);
+          const dInfo = DATA.districts[dn];
+          const stTxt = (dInfo && dInfo.meta && dInfo.meta.stTxt) ? dInfo.meta.stTxt : '';
+          const pg = gPesa.append('g')
+            .attr('class', 'pesa-pill site-marker-new' + (pd.cov === 'Full' ? ' full' : ''))
+            .attr('data-x', cx).attr('data-y', cy)
+            .attr('transform', `translate(${cx},${cy}) scale(${inv})`)
+            .on('mousemove', ev => {
+              tooltip.innerHTML = `<strong>${esc(dn)}${pd.cov === 'Full' ? ' ★' : ''}</strong> · PESA (${pd.cov})<br>Max tribe: <strong>${esc(pd.tribe)}</strong>${stTxt ? ' • ST ' + esc(stTxt) : ''}<br><span style="opacity:0.85">${esc(pd.note)}</span>`;
+              positionMapTooltip(tooltip, ev);
+            })
+            .on('mouseleave', () => { tooltip.style.display = 'none'; })
+            .on('click', ev => { ev.stopPropagation(); handleDistrictClick(dn); });
+          pg.append('rect').attr('x', -bw / 2).attr('y', -6.8).attr('width', bw).attr('height', 13.6).attr('rx', 6.8)
+            .attr('stroke', col);
+          pg.append('text').attr('fill', col).text(lbl);
+        });
+      }
+
       // 51 Shaped Geo-Pinned Sites
       if (!ov.blank) {
         const visiblePins = MAP_PINS.filter(p => !!pl[p.layer]);
@@ -8327,7 +8427,12 @@
           if ((state.mapOverlays || {}).blank) {
             tooltip.innerHTML = '<strong>? Blank Recall Mode</strong><br>Click to reveal district';
           } else {
-            tooltip.innerHTML = `<strong>${dn}</strong>${d ? '<br>' + d.div + ' Div' + (m.reg ? ' • ' + m.reg : '') + (m.stTxt ? ' • ST ' + m.stTxt : '') + '<br>🔥 ' + pyqC + ' PYQ mentions' : ''}`;
+            if (state.mapMode === 'pesa' && MP_PESA_DATA[dn]) {
+              const pd = MP_PESA_DATA[dn];
+              tooltip.innerHTML = `<strong>${dn}${pd.cov === 'Full' ? ' ★' : ''}</strong> · PESA (${pd.cov})<br>Max tribe: <strong>${pd.tribe}</strong>${m.stTxt ? ' • ST ' + m.stTxt : ''}<br>${esc(pd.note)}<br>🔥 ${pyqC} PYQ mentions`;
+            } else {
+              tooltip.innerHTML = `<strong>${dn}</strong>${d ? '<br>' + d.div + ' Div' + (m.reg ? ' • ' + m.reg : '') + (m.stTxt ? ' • ST ' + m.stTxt : '') + '<br>🔥 ' + pyqC + ' PYQ mentions' : ''}`;
+            }
           }
           positionMapTooltip(tooltip, ev);
         })
@@ -10565,6 +10670,7 @@
 
       function detectThemeFromQuery(q) {
         if (/\b(isfr|forest|canopy|tree)\b/i.test(q)) return 'isfr';
+        if (/\b(pesa|fifth schedule|5th schedule|scheduled area)\b/i.test(q)) return 'pesa';
         if (/\b(tribe|tribal|bhil|gond|baiga|bharia|sahariya|korku|kol|pvtg)\b/i.test(q)) return 'pvtg';
         if (/\b(tropic|cancer|23\.5)\b/i.test(q)) return 'tropic';
         if (/\b(border|neighbor|up|rj|mh|cg|gj)\b/i.test(q)) return 'borders';
@@ -10579,6 +10685,7 @@
         { type: 'district', tag: 'ISFR', title: 'Balaghat · #1 Forest & Copper', sub: 'Opens MP Map on ISFR Forest theme', run: () => jumpDistrict('Balaghat', 'isfr') },
         { type: 'pin', tag: 'Site', title: 'Bhimbetka Rock Shelters', sub: 'UNESCO Paleolithic–Mesolithic · Raisen', run: () => jumpPinByName('Bhimbetka') },
         { type: 'river', tag: 'River', title: 'Narmada River System', sub: 'Drainage schematic · RBT/LBT order & mnemonic', run: () => jumpRiver('narmada') },
+        { type: 'district', tag: 'PESA', title: 'PESA Districts (20) · Max Tribe Map', sub: 'Opens MP Map on PESA (20) theme — 89 blocks', run: () => jumpDistrict('Alirajpur', 'pesa') },
         { type: 'district', tag: 'Tribes', title: 'Mandla & Dindori · Baiga Belt', sub: 'Opens MP Map on Tribes & PVTGs theme', run: () => jumpDistrict('Mandla', 'pvtg') },
         { type: 'vault', tag: 'Vault', title: '2027 Predictable Drill (25)', sub: 'High-probability MPPSC 2027 practice set', run: () => switchTab('drill') },
         { type: 'syllabus', tag: 'Atlas', title: 'Trap Arena · 24 Look-Alike Duels', sub: 'Confusable MPPSC examiner traps', run: () => switchTab('traps') }
